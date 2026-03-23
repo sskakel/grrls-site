@@ -443,6 +443,60 @@
       display: block;
     }
 
+    /* ---- SOCIAL PROOF ---- */
+    .proof-wrapper {
+      border-top: 1px solid #e8e8e8;
+    }
+
+    .proof {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 48px;
+    }
+
+    .proof .section-label {
+      color: var(--coral);
+      margin-bottom: 32px;
+    }
+
+    .proof-stat {
+      margin-bottom: 40px;
+    }
+
+    .proof-stat .number {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .proof-stat .label {
+      font-size: 15px;
+      color: var(--grey);
+      margin-left: 4px;
+    }
+
+    .proof-quotes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .proof-quote {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--black);
+      padding: 24px;
+      background: var(--light-grey);
+      border-radius: 12px;
+    }
+
+    .proof-quote .attribution {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--grey);
+    }
+
     /* ---- WHO WE ARE ---- */
     .who-wrapper {
       border-top: 1px solid #e8e8e8;
@@ -815,6 +869,14 @@
         gap: 32px;
       }
 
+      .proof {
+        padding: 48px 24px;
+      }
+
+      .proof-quotes {
+        grid-template-columns: 1fr;
+      }
+
       .who {
         padding: 48px 24px;
       }
@@ -980,6 +1042,30 @@
       <img src="images/Grrls_01_green.png" alt="Illustration of a person and robot hugging">
     </div>
   </section>
+
+  <!-- Social Proof -->
+  <div class="proof-wrapper">
+    <div class="proof">
+      <div class="section-label">From our first event</div>
+      <div class="proof-stat">
+        <span class="number">4.6</span><span class="label">out of 5 - rated by past attendees</span>
+      </div>
+      <div class="proof-quotes">
+        <div class="proof-quote">
+          "I feel as if today rewired my brain."
+          <span class="attribution">- Past attendee</span>
+        </div>
+        <div class="proof-quote">
+          "My mind is still blown that I created a functional prototype."
+          <span class="attribution">- Past attendee</span>
+        </div>
+        <div class="proof-quote">
+          "This was the most powerful upskilling training I've ever experienced."
+          <span class="attribution">- Past attendee</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Who We Are -->
   <div class="who-wrapper">
