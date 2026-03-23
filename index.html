@@ -842,6 +842,48 @@
       color: #999;
     }
 
+    /* ---- TAKEAWAYS ---- */
+    .takeaways-wrapper {
+      background: var(--white);
+      border-top: 1px solid #e8e8e8;
+    }
+
+    .takeaways {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 48px;
+      text-align: center;
+    }
+
+    .takeaways h2 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 40px;
+    }
+
+    .takeaways-bubbles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .bubble {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--black);
+    }
+
+    .bubble.blue { background: var(--blue-light); }
+    .bubble.coral { background: var(--coral-light); }
+    .bubble.mint { background: var(--mint-light); }
+    .bubble.yellow { background: var(--yellow-light); }
+
     /* ---- CLOSING ---- */
     .closing-wrapper {
       background: var(--coral-light);
@@ -1227,6 +1269,24 @@
       <a href="https://hils.substack.com/" target="_blank" class="soft-cta">Not ready yet? Stay in the loop →</a>
     </div>
   </section>
+
+  <!-- Takeaways -->
+  <div class="takeaways-wrapper">
+    <div class="takeaways">
+      <h2>What past attendees took away from the day.</h2>
+      <div class="takeaways-bubbles">
+        <span class="bubble coral">"Vibe coding is accessible!"</span>
+        <span class="bubble blue">"Be the driver, don't have AI drive."</span>
+        <span class="bubble mint">"The possibilities are endless"</span>
+        <span class="bubble yellow">"Play. Test. We're all figuring it out!"</span>
+        <span class="bubble coral">"It's nowhere near as technically challenging as I thought"</span>
+        <span class="bubble mint">"I should push myself to explore, ideate, and tinker more"</span>
+        <span class="bubble blue">"Holy Moly, I've been playing on hard mode by NOT learning about these technologies."</span>
+        <span class="bubble yellow">"Be really specific with prompts and iterate, iterate, iterate"</span>
+        <span class="bubble coral">"The people in the room are so creative"</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Closing -->
   <div class="closing-wrapper">
