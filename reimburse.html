@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Reimbursed - Grrls in the Loop</title>
+  <meta name="description" content="How to get your company to cover your Grrls in the Loop ticket.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --coral: #F08080;
+      --coral-light: #fce4e4;
+      --yellow: #E8C840;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    nav img { height: 60px; }
+
+    nav a.back {
+      font-size: 14px;
+      color: var(--grey);
+      text-decoration: none;
+    }
+
+    nav a.back:hover { color: var(--black); }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 24px 100px;
+    }
+
+    .page h1 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .page .subtitle {
+      font-size: 18px;
+      color: var(--grey);
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+
+    .page h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 12px;
+    }
+
+    .page p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .page p.grey {
+      color: var(--grey);
+    }
+
+    .email-template {
+      background: var(--light-grey);
+      border-radius: 12px;
+      padding: 32px;
+      margin: 24px 0 32px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--black);
+      position: relative;
+    }
+
+    .email-template p {
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .email-template .subject {
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--white);
+      border: 1px solid #e0e0e0;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--grey);
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    .tip {
+      background: var(--blue-light);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 24px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--black);
+    }
+
+    .tip strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .credential-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--light-grey);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 24px 0;
+      text-decoration: none;
+      color: var(--black);
+      transition: background 0.2s ease;
+    }
+
+    .credential-card:hover {
+      background: #efefed;
+    }
+
+    .credential-card img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .credential-card .info {
+      flex: 1;
+    }
+
+    .credential-card .info strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .credential-card .info span {
+      font-size: 13px;
+      color: var(--grey);
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 16px 0 24px;
+    }
+
+    .checklist li {
+      font-size: 15px;
+      padding: 8px 0;
+      padding-left: 28px;
+      position: relative;
+      color: var(--black);
+    }
+
+    .checklist li::before {
+      content: '\2713';
+      position: absolute;
+      left: 0;
+      color: var(--coral);
+      font-weight: 700;
+    }
+
+    .cta-section {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid #e8e8e8;
+    }
+
+    .cta-section p {
+      font-size: 15px;
+      color: var(--grey);
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--white);
+      background: var(--black);
+      padding: 14px 32px;
+      border-radius: 100px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .page { padding: 40px 20px 80px; }
+      .page h1 { font-size: 28px; }
+      .credential-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html"><img src="images/grrls_logo01.png" alt="Grrls in the Loop"></a>
+    <a href="index.html" class="back">&larr; Back to event</a>
+  </nav>
+
+  <div class="page">
+    <h1>Get your company to cover this.</h1>
+    <p class="subtitle">Most attendees expense Grrls in the Loop through their company's learning and development budget. Here's everything you need to make the case.</p>
+
+    <h2>1. Send this email to your manager</h2>
+    <p class="grey">Frame it as a business investment, not personal development. Managers approve things that solve problems.</p>
+
+    <div class="email-template" id="email-template">
+      <button class="copy-btn" onclick="copyEmail()">Copy</button>
+      <p class="subject">Subject: Professional development request - AI workshop (April 22-23)</p>
+      <p>Hi [Manager],</p>
+      <p>I'd like to attend Grrls in the Loop, a two-day, in-person AI workshop on April 22-23 in Brooklyn. It's a hands-on program where you build real tools and workflows with AI - not just learn about them in theory.</p>
+      <p>The workshop covers practical AI skills I can apply directly to our work: how to identify which problems AI solves well, how to build and deploy AI-powered tools, and how to set up agents that automate recurring tasks. I'd come back with working tools and a clear plan for where AI can save us time.</p>
+      <p>It's led by Hilary Gridley (former Head of Core Product at WHOOP, now teaching AI at Maven) and a team of AI practitioners. Small group, high instructor-to-attendee ratio. Their last event sold out and was rated 9.2/10 by attendees.</p>
+      <p>The cost is $2,300 (early bird, increases to $2,800 after April 6). This includes both days, all materials, and meals.</p>
+      <p>More details: <a href="https://grrlsintheloop.ai">grrlsintheloop.ai</a></p>
+      <p>Happy to discuss - I think this would be a great use of our L&D budget and would pay for itself quickly.</p>
+      <p>Thanks,<br>[Your name]</p>
+    </div>
+
+    <div class="tip">
+      <strong>Tip: Managers approve painkillers, not vitamins.</strong>
+      Customize the email above with a specific problem on your team that AI could help solve. The more concrete, the faster the approval.
+    </div>
+
+    <h2>2. Share credentials</h2>
+    <p class="grey">If your manager wants to vet the program, here's who's behind it.</p>
+
+    <a href="https://www.linkedin.com/in/hilarygridley/" target="_blank" class="credential-card">
+      <img src="images/hilary.jpg" alt="Hilary Gridley">
+      <div class="info">
+        <strong>Hilary Gridley</strong>
+        <span>Former Head of Core Product, WHOOP. Teaches AI at Maven. 3 cohorts, 150+ students, 4.8/5 rating.</span>
+      </div>
+    </a>
+
+    <a href="https://maven.com/hilary-gridley/ai-powered-people-management" target="_blank" class="credential-card">
+      <img src="images/grrls_logo01.png" alt="Maven" style="border-radius: 8px; object-fit: contain; background: var(--light-grey);">
+      <div class="info">
+        <strong>Supermanager with AI - Maven Course</strong>
+        <span>Hilary's online course. 150+ alumni, top-rated on the platform.</span>
+      </div>
+    </a>
+
+    <h2>3. What your company gets</h2>
+    <ul class="checklist">
+      <li>An employee who can identify high-ROI AI opportunities</li>
+      <li>Working AI tools and workflows built during the workshop</li>
+      <li>A personal AI implementation plan for the next 1-3 months</li>
+      <li>Certificate of completion for L&D records</li>
+      <li>Receipt provided immediately after purchase</li>
+    </ul>
+
+    <h2>4. Other ways companies cover this</h2>
+    <p>Even if your company doesn't have a formal L&D budget, there are other paths:</p>
+    <ul class="checklist">
+      <li>Conference or professional development stipend</li>
+      <li>Manager's discretionary budget</li>
+      <li>Team training allocation</li>
+      <li>Innovation or AI-specific budget (increasingly common)</li>
+    </ul>
+
+    <div class="cta-section">
+      <p>Ready to go?</p>
+      <a href="https://buy.stripe.com/8x23co6WC6nedWJ9tibAs06" class="btn">Get Tickets</a>
+    </div>
+  </div>
+
+  <script>
+    function copyEmail() {
+      const template = document.getElementById('email-template');
+      const btn = document.querySelector('.copy-btn');
+      const text = template.innerText.replace('Copy', '').trim();
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
