@@ -527,34 +527,59 @@
     }
 
     .details {
-      text-align: center;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
     }
 
-    .details h2 {
+    .details-text h2 {
       font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
-    .details .location {
+    .details-text .location {
       font-size: 17px;
-      color: var(--grey);
-      margin-bottom: 6px;
+      color: var(--black);
+      font-weight: 500;
+      margin-bottom: 4px;
     }
 
-    .details .format {
+    .details-text .location a {
+      color: var(--black);
+      text-decoration: none;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 1px;
+      transition: border-color 0.2s ease;
+    }
+
+    .details-text .location a:hover {
+      border-color: var(--black);
+    }
+
+    .details-text .address {
       font-size: 15px;
       color: var(--grey);
       margin-bottom: 16px;
     }
 
-    .details .venue-note {
+    .details-text .format {
       font-size: 15px;
-      font-style: italic;
-      color: #999;
-      max-width: 400px;
-      margin: 0 auto;
+      color: var(--grey);
+    }
+
+    .details-map {
+      border-radius: 16px;
+      overflow: hidden;
+      height: 280px;
+    }
+
+    .details-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     /* ---- TICKETS ---- */
@@ -817,6 +842,11 @@
         max-width: 260px;
       }
 
+      .details {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
       .tickets-cta {
         flex-direction: column;
         align-items: flex-start;
@@ -987,10 +1017,15 @@
   <!-- Details -->
   <div class="details-wrapper">
     <section class="details">
-      <h2>April 22-23, 2026</h2>
-      <p class="location">Fabrik / 20 Jay St Suite 218, Brooklyn, NY 11201</p>
-      <p class="format">In person. Hands-on. Bring your laptop.</p>
-      <p class="venue-note">A beautiful space in the heart of Dumbo.</p>
+      <div class="details-text">
+        <h2>April 22-23, 2026</h2>
+        <p class="location"><a href="https://maps.google.com/?q=20+Jay+St+Suite+218+Brooklyn+NY+11201" target="_blank">Fabrik</a></p>
+        <p class="address">20 Jay St, Suite 218, Brooklyn, NY 11201</p>
+        <p class="format">In person. Hands-on. Bring your laptop.</p>
+      </div>
+      <div class="details-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.4!2d-73.9867!3d40.7043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a33ef1a41b1%3A0x2f6381e08c0e2b20!2s20%20Jay%20St%2C%20Brooklyn%2C%20NY%2011201!5e0!3m2!1sen!2sus!4v1" allowfullscreen="" loading="lazy"></iframe>
+      </div>
     </section>
   </div>
 
