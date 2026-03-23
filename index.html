@@ -580,45 +580,116 @@
     }
 
     .ticket-card {
-      background: var(--yellow-light);
-      padding: 32px;
-      border-radius: 16px;
-      max-width: 400px;
+      background: var(--white);
+      border: 1px solid #e8e8e8;
+      border-radius: 20px;
+      padding: 48px;
+      max-width: 560px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ticket-badge {
+      position: absolute;
+      top: 24px;
+      right: -4px;
+      background: var(--coral);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 100px 0 0 100px;
     }
 
     .ticket-name {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 2px;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
-    .ticket-date {
-      font-size: 14px;
+    .ticket-subtitle {
+      font-size: 15px;
       color: var(--grey);
-      margin-bottom: 16px;
+      margin-bottom: 32px;
     }
 
     .ticket-pricing {
-      margin-bottom: 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
     }
 
     .ticket-pricing .current {
-      font-size: 28px;
+      font-size: 48px;
       font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
     .ticket-pricing .original {
-      font-size: 16px;
-      color: #999;
+      font-size: 22px;
+      color: #ccc;
       text-decoration: line-through;
-      margin-left: 8px;
+    }
+
+    .ticket-save {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--coral);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 32px;
     }
 
     .ticket-deadline {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--blue-light);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 32px;
+    }
+
+    .ticket-deadline-date {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+
+    .ticket-deadline-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .ticket-deadline-text span {
       font-size: 13px;
       color: var(--grey);
-      padding-top: 16px;
-      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .ticket-cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--black);
+      padding: 18px 32px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .ticket-cta:hover {
+      opacity: 0.85;
     }
 
     .tickets-cta {
@@ -929,17 +1000,25 @@
     <div class="section-label">Tickets</div>
     <div class="ticket-list">
       <div class="ticket-card">
-        <div class="ticket-name">Two-Day Pass</div>
-        <div class="ticket-date">April 22-23</div>
+        <div class="ticket-badge">Early Bird Pricing</div>
+        <div class="ticket-name">Two-Day Workshop Pass</div>
+        <div class="ticket-subtitle">All sessions, builds, fireside, and panel. April 22-23.</div>
         <div class="ticket-pricing">
           <span class="current">$2,200</span>
           <span class="original">$2,600</span>
         </div>
-        <div class="ticket-deadline">Early bird pricing ends April 6. Save $400.</div>
+        <div class="ticket-save">Save $400</div>
+        <div class="ticket-deadline">
+          <div class="ticket-deadline-date">06</div>
+          <div class="ticket-deadline-text">
+            <strong>Early bird ends April 6</strong>
+            <span>Prices increase to $2,600 after this date.</span>
+          </div>
+        </div>
+        <a href="https://buy.stripe.com/8x23co6WC6nedWJ9tibAs06" class="ticket-cta">Secure Your Spot →</a>
       </div>
     </div>
     <div class="tickets-cta">
-      <a href="https://buy.stripe.com/8x23co6WC6nedWJ9tibAs06" class="btn">Get Early Bird Tickets</a>
       <span class="tickets-note">Limited spots. Questions? <a href="mailto:hilary.gridley@gmail.com">hilary.gridley@gmail.com</a></span>
     </div>
     <div class="tickets-soft">
