@@ -445,56 +445,58 @@
 
     /* ---- SOCIAL PROOF ---- */
     .proof-wrapper {
-      border-top: 1px solid #e8e8e8;
+      background: var(--coral-light);
     }
 
     .proof {
       max-width: 1200px;
       margin: 0 auto;
       padding: 64px 48px;
+      text-align: center;
     }
 
-    .proof .section-label {
-      color: var(--coral);
-      margin-bottom: 32px;
-    }
-
-    .proof-stat {
-      margin-bottom: 40px;
-    }
-
-    .proof-stat .number {
-      font-size: 48px;
+    .proof-headline {
+      font-size: clamp(28px, 3.5vw, 40px);
       font-weight: 700;
       letter-spacing: -0.02em;
+      margin-bottom: 8px;
     }
 
-    .proof-stat .label {
+    .proof-subline {
       font-size: 15px;
       color: var(--grey);
-      margin-left: 4px;
+      margin-bottom: 48px;
     }
 
     .proof-quotes {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+      gap: 24px;
     }
 
     .proof-quote {
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--black);
-      padding: 24px;
-      background: var(--light-grey);
-      border-radius: 12px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: left;
     }
 
-    .proof-quote .attribution {
+    .proof-quote p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--black);
+      font-style: italic;
+    }
+
+    .proof-quote p::before {
+      content: '\201C';
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--coral);
       display: block;
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--grey);
+      margin-bottom: 8px;
+      font-style: normal;
+      line-height: 1;
     }
 
     /* ---- WHO WE ARE ---- */
@@ -875,6 +877,7 @@
 
       .proof-quotes {
         grid-template-columns: 1fr;
+        gap: 16px;
       }
 
       .who {
@@ -1046,22 +1049,17 @@
   <!-- Social Proof -->
   <div class="proof-wrapper">
     <div class="proof">
-      <div class="section-label">From our first event</div>
-      <div class="proof-stat">
-        <span class="number">4.6</span><span class="label">out of 5 - rated by past attendees</span>
-      </div>
+      <div class="proof-headline">97% would recommend to a friend.</div>
+      <div class="proof-subline">From our first event - here's what attendees said.</div>
       <div class="proof-quotes">
         <div class="proof-quote">
-          "I feel as if today rewired my brain."
-          <span class="attribution">- Past attendee</span>
+          <p>I feel as if today rewired my brain. I'm inspired to do many things.</p>
         </div>
         <div class="proof-quote">
-          "My mind is still blown that I created a functional prototype."
-          <span class="attribution">- Past attendee</span>
+          <p>My mind is still blown that I created a functional prototype. I can't wait to keep building.</p>
         </div>
         <div class="proof-quote">
-          "This was the most powerful upskilling training I've ever experienced."
-          <span class="attribution">- Past attendee</span>
+          <p>The most powerful upskilling training I've ever experienced. It was worth far more than the price.</p>
         </div>
       </div>
     </div>
