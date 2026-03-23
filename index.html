@@ -605,6 +605,33 @@
     .ticket-price {
       font-size: 16px;
       font-weight: 600;
+      text-align: right;
+    }
+
+    .ticket-price .original {
+      font-size: 14px;
+      color: #999;
+      text-decoration: line-through;
+      font-weight: 400;
+    }
+
+    .ticket-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--coral);
+      background: var(--coral-light);
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+    }
+
+    .ticket-deadline {
+      font-size: 13px;
+      color: var(--grey);
+      margin-top: 4px;
     }
 
     .ticket-best {
@@ -767,7 +794,7 @@
         <p class="hero-description">Two days of hands-on learning for women who are ready to go beyond chatting with AI. You'll leave with real tools that do real work for you.</p>
         <div class="hero-ctas">
           <a href="https://buy.stripe.com/8x23co6WC6nedWJ9tibAs06" class="btn btn-coral">Get Tickets</a>
-          <span class="hero-price">$2,200 / two-day pass</span>
+          <span class="hero-price">$2,200 early bird / $2,600 after April 6</span>
         </div>
         <a href="https://hils.substack.com/" target="_blank" class="soft-cta">Stay in the loop →</a>
       </div>
@@ -923,17 +950,22 @@
   <section class="tickets" id="tickets">
     <div class="section-label">Tickets</div>
     <div class="ticket-list">
+      <div class="ticket-badge">Early Bird - Save $400</div>
       <div class="ticket-row featured">
         <div>
           <div class="ticket-name">Two-Day Pass</div>
           <div class="ticket-date">April 22-23</div>
+          <div class="ticket-deadline">Early bird pricing ends April 6</div>
         </div>
-        <div class="ticket-price">$2,200</div>
+        <div class="ticket-price">
+          <span class="original">$2,600</span><br>
+          $2,200
+        </div>
       </div>
     </div>
     <div class="tickets-cta">
-      <a href="https://buy.stripe.com/8x23co6WC6nedWJ9tibAs06" class="btn">Get Tickets</a>
-      <span class="tickets-note">Intimate group. Limited spots. Questions? <a href="mailto:hilary.gridley@gmail.com">hilary.gridley@gmail.com</a></span>
+      <a href="https://buy.stripe.com/8x23co6WC6nedWJ9tibAs06" class="btn">Get Early Bird Tickets</a>
+      <span class="tickets-note">Limited spots. Questions? <a href="mailto:hilary.gridley@gmail.com">hilary.gridley@gmail.com</a></span>
     </div>
     <div class="tickets-soft">
       <a href="https://hils.substack.com/" target="_blank" class="soft-cta">Not ready yet? Stay in the loop →</a>
@@ -943,7 +975,7 @@
   <!-- Closing -->
   <div class="closing-wrapper">
     <section class="closing">
-      <p>Our first workshop sold out. Get your spot before this one does.</p>
+      <p>Our first workshop sold out. Early bird pricing ends April 6.</p>
       <a href="https://buy.stripe.com/8x23co6WC6nedWJ9tibAs06" class="btn btn-coral">Get Tickets</a>
     </section>
   </div>
