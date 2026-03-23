@@ -445,58 +445,84 @@
 
     /* ---- SOCIAL PROOF ---- */
     .proof-wrapper {
-      background: var(--coral-light);
+      background: var(--black);
     }
 
     .proof {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 64px 48px;
-      text-align: center;
-    }
-
-    .proof-headline {
-      font-size: clamp(28px, 3.5vw, 40px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .proof-subline {
-      font-size: 15px;
-      color: var(--grey);
-      margin-bottom: 48px;
-    }
-
-    .proof-quotes {
+      padding: 80px 48px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .proof-stat .number {
+      font-size: clamp(64px, 8vw, 96px);
+      font-weight: 700;
+      color: var(--coral);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .proof-stat .description {
+      font-size: 20px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+      max-width: 380px;
+    }
+
+    .proof-carousel {
+      position: relative;
+      min-height: 200px;
     }
 
     .proof-quote {
-      background: var(--white);
+      background: rgba(255,255,255,0.08);
       border-radius: 16px;
-      padding: 32px 28px;
-      text-align: left;
+      padding: 32px;
+      display: none;
+    }
+
+    .proof-quote.active {
+      display: block;
     }
 
     .proof-quote p {
-      font-size: 17px;
-      line-height: 1.6;
-      color: var(--black);
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.85);
       font-style: italic;
+      margin-bottom: 16px;
     }
 
-    .proof-quote p::before {
-      content: '\201C';
-      font-size: 32px;
-      font-weight: 700;
+    .proof-quote .attribution {
+      font-size: 13px;
       color: var(--coral);
-      display: block;
-      margin-bottom: 8px;
-      font-style: normal;
-      line-height: 1;
+      font-weight: 600;
+    }
+
+    .proof-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .proof-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.3s ease;
+    }
+
+    .proof-dot.active {
+      background: var(--coral);
     }
 
     /* ---- WHO WE ARE ---- */
@@ -873,11 +899,8 @@
 
       .proof {
         padding: 48px 24px;
-      }
-
-      .proof-quotes {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 32px;
       }
 
       .who {
@@ -1049,21 +1072,46 @@
   <!-- Social Proof -->
   <div class="proof-wrapper">
     <div class="proof">
-      <div class="proof-headline">97% of Grrls in the Loop attendees would recommend our events to a friend.</div>
-      <div class="proof-subline">Here's what they said.</div>
-      <div class="proof-quotes">
-        <div class="proof-quote">
-          <p>I feel as if today rewired my brain. I'm inspired to do many things, including passing on this knowledge with my team.</p>
+      <div class="proof-stat">
+        <div class="number">97%</div>
+        <div class="description">of past Grrls in the Loop attendees would recommend our events to a friend.</div>
+      </div>
+      <div class="proof-carousel">
+        <div class="proof-quote active">
+          <p>"I feel as if today rewired my brain. I'm inspired to do many things, including passing on this knowledge with my team."</p>
+          <div class="attribution">- Past attendee</div>
         </div>
         <div class="proof-quote">
-          <p>My mind is still blown that I created a functional prototype. I was intimidated to get started, but having them step us through it made it so much more approachable. I can't wait to keep building.</p>
+          <p>"My mind is still blown that I created a functional prototype. I was intimidated to get started, but having them step us through it made it so much more approachable. I can't wait to keep building."</p>
+          <div class="attribution">- Past attendee</div>
         </div>
         <div class="proof-quote">
-          <p>This was the most powerful upskilling training I've ever experienced. I'm feeling energized, more confident, and less stressed. With so much change and uncertainty in the workforce right now, it's empowering to know I'm building the skills and mindset I need to take on complex challenges and navigate the future with confidence. Honestly, it was worth far more than the price.</p>
+          <p>"This was the most powerful upskilling training I've ever experienced. Honestly, it was worth far more than the price."</p>
+          <div class="attribution">- Past attendee</div>
+        </div>
+        <div class="proof-dots">
+          <button class="proof-dot active" onclick="showQuote(0)"></button>
+          <button class="proof-dot" onclick="showQuote(1)"></button>
+          <button class="proof-dot" onclick="showQuote(2)"></button>
         </div>
       </div>
     </div>
   </div>
+
+  <script>
+    function showQuote(index) {
+      document.querySelectorAll('.proof-quote').forEach(q => q.classList.remove('active'));
+      document.querySelectorAll('.proof-dot').forEach(d => d.classList.remove('active'));
+      document.querySelectorAll('.proof-quote')[index].classList.add('active');
+      document.querySelectorAll('.proof-dot')[index].classList.add('active');
+    }
+    setInterval(() => {
+      const current = document.querySelector('.proof-quote.active');
+      const quotes = document.querySelectorAll('.proof-quote');
+      let index = Array.from(quotes).indexOf(current);
+      showQuote((index + 1) % quotes.length);
+    }, 6000);
+  </script>
 
   <!-- Who We Are -->
   <div class="who-wrapper">
