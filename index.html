@@ -580,67 +580,68 @@
     }
 
     .ticket-row.featured {
-      background: var(--yellow-light);
-      margin: 0 -16px;
-      padding: 24px 16px;
-      border-radius: 12px;
-      border: none;
+      background: var(--white);
+      border: 1px solid #e8e8e8;
+      padding: 28px 32px;
+      border-radius: 16px;
     }
 
     .ticket-row.featured + .ticket-row {
       border-top: none;
     }
 
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
     .ticket-name {
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 18px;
+      font-weight: 700;
     }
 
-    .ticket-date {
-      font-size: 13px;
-      color: var(--grey);
-      margin-top: 2px;
+    .ticket-pricing {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
     }
 
-    .ticket-price {
-      font-size: 16px;
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .ticket-price .original {
-      font-size: 14px;
-      color: #999;
+    .ticket-pricing .original {
+      font-size: 15px;
+      color: #bbb;
       text-decoration: line-through;
       font-weight: 400;
+    }
+
+    .ticket-pricing .current {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .ticket-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--grey);
+    }
+
+    .ticket-meta .divider {
+      color: #ddd;
     }
 
     .ticket-badge {
       display: inline-block;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--coral);
       background: var(--coral-light);
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 100px;
-      margin-bottom: 8px;
-    }
-
-    .ticket-deadline {
-      font-size: 13px;
-      color: var(--grey);
-      margin-top: 4px;
-    }
-
-    .ticket-best {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--yellow);
-      margin-top: 2px;
     }
 
     .tickets-cta {
@@ -950,16 +951,20 @@
   <section class="tickets" id="tickets">
     <div class="section-label">Tickets</div>
     <div class="ticket-list">
-      <div class="ticket-badge">Early Bird - Save $400</div>
       <div class="ticket-row featured">
-        <div>
+        <div class="ticket-top">
           <div class="ticket-name">Two-Day Pass</div>
-          <div class="ticket-date">April 22-23</div>
-          <div class="ticket-deadline">Early bird pricing ends April 6</div>
+          <div class="ticket-pricing">
+            <span class="original">$2,600</span>
+            <span class="current">$2,200</span>
+          </div>
         </div>
-        <div class="ticket-price">
-          <span class="original">$2,600</span><br>
-          $2,200
+        <div class="ticket-meta">
+          <span>April 22-23</span>
+          <span class="divider">|</span>
+          <span class="ticket-badge">Early bird - save $400</span>
+          <span class="divider">|</span>
+          <span>Price increases April 6</span>
         </div>
       </div>
     </div>
