@@ -407,6 +407,121 @@
     .day1 ul li::before { background: var(--coral-light); }
     .day2 ul li::before { background: var(--blue-light); }
 
+    .agenda-logistics {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 40px;
+      padding: 20px 24px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid #e8e8e8;
+    }
+
+    .agenda-logistics .logistic-item {
+      font-size: 14px;
+      color: var(--grey);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .agenda-logistics .logistic-item strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .agenda-logistics .logistic-divider {
+      width: 1px;
+      background: #e0e0e0;
+      align-self: stretch;
+    }
+
+    .agenda-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--grey);
+      margin-bottom: 32px;
+      font-style: italic;
+    }
+
+    .agenda-detail-toggle {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--grey);
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      border-bottom: 1px solid #ccc;
+      transition: all 0.2s ease;
+    }
+
+    .agenda-detail-toggle:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    .agenda-detail {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #e8e8e8;
+    }
+
+    .agenda-detail.open {
+      display: block;
+    }
+
+    .agenda-block {
+      margin-bottom: 20px;
+    }
+
+    .agenda-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .agenda-block-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 8px;
+    }
+
+    .day1 .agenda-block-label { color: var(--coral); }
+    .day2 .agenda-block-label { color: #5a9aad; }
+
+    .agenda-block ul {
+      list-style: none;
+      margin: 0;
+    }
+
+    .agenda-block ul li {
+      font-size: 13px;
+      color: var(--grey);
+      padding: 4px 0 4px 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .agenda-block ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .day1 .agenda-block ul li::before { background: var(--coral-light); }
+    .day2 .agenda-block ul li::before { background: var(--blue-light); }
+
     .agenda-illustration {
       text-align: center;
       margin-top: 40px;
@@ -645,6 +760,275 @@
       margin: 0 auto;
     }
 
+    /* ---- CASE STUDIES ---- */
+    .cases-wrapper {
+      background: var(--light-grey);
+    }
+
+    .cases {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 48px;
+    }
+
+    .cases .section-label {
+      color: var(--coral);
+    }
+
+    .cases-intro {
+      max-width: 900px;
+      margin-bottom: 40px;
+    }
+
+    .cases-intro h2 {
+      font-size: clamp(22px, 2.8vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .cases-intro p {
+      font-size: 16px;
+      color: var(--grey);
+      line-height: 1.7;
+    }
+
+    .case-accordion {
+      margin-bottom: 12px;
+    }
+
+    .case-accordion-trigger {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      background: var(--yellow-light);
+      border: none;
+      border-left: 4px solid var(--yellow);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s ease;
+    }
+
+    .case-accordion-trigger:hover {
+      background: #f5ecb8;
+    }
+
+    .case-accordion-trigger .case-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--black);
+      opacity: 0.4;
+      width: 110px;
+      flex-shrink: 0;
+    }
+
+    .case-accordion-trigger .case-scenario {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--black);
+      flex: 1;
+    }
+
+    .case-accordion-icon {
+      font-size: 20px;
+      color: var(--grey);
+      flex-shrink: 0;
+      margin-left: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .case-accordion.open .case-accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .case-panel {
+      display: none;
+      padding-top: 24px;
+      padding-bottom: 12px;
+    }
+
+    .case-accordion.open .case-panel {
+      display: block;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .case-column {
+      padding: 32px;
+      border-radius: 16px;
+    }
+
+    .case-column.before {
+      background: var(--light-grey);
+    }
+
+    .case-column.after {
+      background: var(--mint-light);
+    }
+
+    .case-column-header {
+      margin-bottom: 16px;
+    }
+
+    .case-column-header h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .case-column.before .case-column-header h4 {
+      color: var(--grey);
+    }
+
+    .case-time-pill {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+
+    .case-column.before .case-time-pill {
+      background: #e8e8e8;
+      color: var(--grey);
+    }
+
+    .case-column.after .case-time-pill {
+      background: var(--mint);
+      color: var(--black);
+    }
+
+    .case-column ol {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .case-column ol li {
+      counter-increment: step;
+      font-size: 14px;
+      color: var(--grey);
+      padding: 10px 0;
+      padding-left: 28px;
+      position: relative;
+      line-height: 1.6;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .case-column ol li:last-child {
+      border-bottom: none;
+    }
+
+    .case-column ol li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .case-column.before ol li::before {
+      background: #e8e8e8;
+      color: var(--grey);
+    }
+
+    .case-column.after ol li::before {
+      background: var(--mint);
+      color: var(--black);
+    }
+
+    .case-column.after ol li {
+      color: var(--black);
+    }
+
+    /* ---- FAQ ---- */
+    .faq-wrapper {
+      border-top: 1px solid #e8e8e8;
+    }
+
+    .faq {
+      max-width: 720px;
+    }
+
+    .faq .section-label {
+      color: var(--yellow);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1.4;
+    }
+
+    .faq-question:hover {
+      color: var(--grey);
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      color: var(--grey);
+      flex-shrink: 0;
+      margin-left: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding-bottom: 20px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--grey);
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-answer a {
+      color: var(--black);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .faq-answer a:hover {
+      color: var(--grey);
+    }
+
     /* ---- DETAILS ---- */
     .details-wrapper {
       background: var(--light-grey);
@@ -713,6 +1097,15 @@
 
     .ticket-list {
       margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .ticket-list {
+        grid-template-columns: 1fr;
+      }
     }
 
     .ticket-row {
@@ -731,10 +1124,27 @@
       background: var(--white);
       border: 1px solid #e8e8e8;
       border-radius: 20px;
-      padding: 48px;
-      max-width: 100%;
+      padding: 36px;
       position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ticket-card.featured {
+      border: 2px solid var(--coral);
+    }
+
+    .ticket-includes {
+      font-size: 14px;
+      color: var(--grey);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .ticket-includes li {
+      margin-bottom: 4px;
     }
 
     .ticket-badge {
@@ -996,9 +1406,34 @@
         gap: 32px;
       }
 
+      .agenda-logistics {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .agenda-logistics .logistic-divider {
+        width: 40px;
+        height: 1px;
+      }
+
       .agenda-grid {
         grid-template-columns: 1fr;
         gap: 20px;
+      }
+
+      .cases {
+        padding: 48px 24px;
+      }
+
+      .case-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .case-accordion-trigger {
+        flex-wrap: wrap;
+        gap: 4px;
       }
 
       .for-you {
@@ -1043,8 +1478,7 @@
         <div class="hero-sub">Fabrik, Dumbo, Brooklyn</div>
         <p class="hero-description">Two days of hands-on learning for women who are ready to go beyond chatting with AI. You'll leave with real tools that do real work for you.</p>
         <div class="hero-ctas">
-          <a href="https://buy.stripe.com/14AeV694K7ri6uhaxmbAs07" class="btn btn-coral">Get Tickets</a>
-          <span class="hero-price"><span style="text-decoration: line-through; color: #999;">$2,800</span> $2,300 - early bird ends April 6</span>
+          <a href="#tickets" class="btn btn-coral">Get Tickets</a>
         </div>
         <a href="reimburse.html" class="soft-cta">Get your company to cover this →</a>
       </div>
@@ -1104,42 +1538,244 @@
     </div>
   </section>
 
-  <!-- Agenda -->
-  <div class="agenda-wrapper">
-    <section class="agenda">
-      <div class="section-label">What you'll learn</div>
-      <div class="agenda-grid">
-        <div class="day-card day1">
-          <div class="day-label">Day One / April 22</div>
-          <h3>From Chatting to Building</h3>
-          <p>Learn the frameworks, then build something real.</p>
-          <ul>
-            <li><strong>Is This an AI Problem?</strong> A framework for identifying which problems AI solves well - and which it doesn't.</li>
-            <li><strong>Write Your Spec</strong> Define what success looks like and how to test your way there - before you touch a tool.</li>
-            <li><strong>The AI Toolkit</strong> What each tool does, when to use it, and how professionals stack them by role.</li>
-            <li><strong>Prompting That Actually Works</strong> Context engineering, iterative prompting, and the difference between garbage and gold.</li>
-            <li><strong>Build Your Idea</strong> Take your spec and build it. Three structured sprints, coaches circulating, then a share-out.</li>
-          </ul>
-          <p style="margin-top: 16px; font-style: italic; font-size: 14px; color: var(--grey);">+ Fireside Chat (Details TBD)</p>
-        </div>
-        <div class="day-card day2">
-          <div class="day-label">Day Two / April 23</div>
-          <h3>From Building to Orchestrating</h3>
-          <p>Go from building apps to building agents that run on their own.</p>
-          <ul>
-            <li><strong>What Is an Agent, Actually?</strong> The difference between a chatbot and an agent - live demo included.</li>
-            <li><strong>Give Your Agent a Job Description</strong> Write the role card your agent reads every time it starts. Turn Claude Code from a toy into a tool.</li>
-            <li><strong>Choose Your Build</strong> Pick your project: daily briefing, meeting prep agent, job app assistant, or more. Our team helps you scope it to something shippable.</li>
-            <li><strong>Build in Claude Code</strong> Three sprints. You leave with a real workflow you'll use next week.</li>
-            <li><strong>What's Next</strong> Build your personal AI backlog: what you'll do this week, next month, and how to keep momentum.</li>
-          </ul>
-          <p style="margin-top: 16px; font-style: italic; font-size: 14px; color: var(--grey);">+ Q&A Panel: What AI actually changes about how you lead</p>
+  <!-- Case Studies -->
+  <div class="cases-wrapper">
+    <div class="cases">
+      <div class="section-label">What AI unlocks for you</div>
+      <div class="cases-intro">
+        <h2>You're already the expert. Now get more leverage.</h2>
+        <p>You know your domain better than any AI ever will. This workshop teaches you to turn that expertise into systems that run - so you stop doing the work manually and start building the thing that does it.</p>
+      </div>
+
+      <div class="case-accordion" id="case-sales">
+        <button class="case-accordion-trigger" onclick="toggleCase('case-sales')">
+          <span class="case-label">Sales</span>
+          <span class="case-scenario">You're losing deals and no one can agree on why.</span>
+          <span class="case-accordion-icon">+</span>
+        </button>
+        <div class="case-panel">
+        <div class="case-grid">
+          <div class="case-column before">
+            <div class="case-column-header">
+              <h4>How you do it today</h4>
+              <span class="case-time-pill">~8 hrs/week</span>
+            </div>
+            <ol>
+              <li>You export last month's closed-lost deals from Salesforce and sort through them manually.</li>
+              <li>You read every deal note trying to figure out why you're losing.</li>
+              <li>You notice three deals mention the same missing integration. You Slack the product team.</li>
+              <li>You can tell mid-market win rate is down but you're not sure why. You spend an hour pulling comp data.</li>
+              <li>You update the battlecard. You hope the reps read it.</li>
+            </ol>
+          </div>
+          <div class="case-column after">
+            <div class="case-column-header">
+              <h4>What building with AI unlocks</h4>
+              <span class="case-time-pill">~30 min</span>
+            </div>
+            <ol>
+              <li>You open a dashboard. Your system already tagged every closed-lost deal by reason - pricing, missing feature, competitor, timing - with revenue impact attached.</li>
+              <li>Your system caught that three deals worth $420K cited the same missing integration and drafted a product ticket with customer quotes, projected revenue, and the assumptions behind it.</li>
+              <li>You review the ticket, adjust the priority, and send it - the product team gets a real case, not a Slack message they'll forget.</li>
+              <li>Your system traced a 15% drop in mid-market win rate to a competitor pricing change launched 3 weeks ago. It updated the battlecard with counter-positioning.</li>
+              <li>Your two reps with mid-market deals closing this month already got a Slack with the updated talk track and objections to expect.</li>
+            </ol>
+          </div>
         </div>
       </div>
-      <div class="agenda-illustration">
-        <img src="images/Grrls_02_red.png" alt="Illustration of people and robot at a cafe">
       </div>
-    </section>
+
+      <div class="case-accordion" id="case-marketing">
+        <button class="case-accordion-trigger" onclick="toggleCase('case-marketing')">
+          <span class="case-label">Marketing</span>
+          <span class="case-scenario">Your CEO just asked why a competitor's new campaign sounds exactly like your positioning.</span>
+          <span class="case-accordion-icon">+</span>
+        </button>
+        <div class="case-panel">
+        <div class="case-grid">
+          <div class="case-column before">
+            <div class="case-column-header">
+              <h4>How you do it today</h4>
+              <span class="case-time-pill">~half a day</span>
+            </div>
+            <ol>
+              <li>You pull up the competitor's site, scroll their LinkedIn, check their ads library. You try to piece together what they launched.</li>
+              <li>You screenshot everything, paste it next to your messaging, and squint at the overlap.</li>
+              <li>You get your team in a room to brainstorm differentiation. You leave with a whiteboard of ideas but nothing concrete.</li>
+              <li>You brief a designer on new landing page variants. You wait two days for a first draft.</li>
+              <li>You go back to the CEO with "we're working on it."</li>
+            </ol>
+          </div>
+          <div class="case-column after">
+            <div class="case-column-header">
+              <h4>What building with AI unlocks</h4>
+              <span class="case-time-pill">~15 min</span>
+            </div>
+            <ol>
+              <li>Your system flagged this overlap three days ago, when the competitor first changed their messaging. You already knew.</li>
+              <li>It proposed three differentiation angles, each with a landing page mockup you can preview right now.</li>
+              <li>It ran a conversion estimate on each option based on your last 90 days of campaign performance - option two will likely convert best, but option three better positions you against a second competitor who's gaining ground.</li>
+              <li>You pick option three. Your system updates the landing page, the ad copy, and the email sequences.</li>
+              <li>You reply to the CEO with the analysis, your decision, and the reasoning behind it - before lunch.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="case-accordion" id="case-finance">
+        <button class="case-accordion-trigger" onclick="toggleCase('case-finance')">
+          <span class="case-label">Finance</span>
+          <span class="case-scenario">Your CFO wants to know if you should enter a new market segment.</span>
+          <span class="case-accordion-icon">+</span>
+        </button>
+        <div class="case-panel">
+        <div class="case-grid">
+          <div class="case-column before">
+            <div class="case-column-header">
+              <h4>How you do it today</h4>
+              <span class="case-time-pill">~a week</span>
+            </div>
+            <ol>
+              <li>You Google for TAM estimates, pull numbers from three analyst reports that don't agree, and triangulate in a spreadsheet.</li>
+              <li>You build a model with one set of assumptions - best case, basically - because you don't have time for more.</li>
+              <li>You email the draft to four stakeholders. You wait two days. You get conflicting feedback.</li>
+              <li>You revise the model, realize one assumption was off, and redo the downstream math.</li>
+              <li>You build a 15-slide deck with a recommendation you feel okay about but wouldn't bet your job on.</li>
+            </ol>
+          </div>
+          <div class="case-column after">
+            <div class="case-column-header">
+              <h4>What building with AI unlocks</h4>
+              <span class="case-time-pill">~an hour</span>
+            </div>
+            <ol>
+              <li>Your system has been tracking potential market opportunities for months - pulling customer requests, competitor expansions, and adjacent market growth signals. The segment your CFO is asking about is already in there with a preliminary sizing and thesis.</li>
+              <li>You kick off a deeper analysis. Your system models four entry scenarios - aggressive, conservative, partnership-led, acquisition-led - each with different assumptions on pricing, ramp, and churn.</li>
+              <li>Each scenario shows exactly where it breaks: "fails if churn exceeds 8%," "only works above $50K deal size."</li>
+              <li>It flagged a risk you hadn't considered: two of your largest accounts compete in the new segment, creating potential channel conflict. You adjust the partnership scenario to account for it.</li>
+              <li>You walk into the board meeting with an interactive deck where the CFO can adjust assumptions live - change the churn rate, shift the pricing, see how it flows through the whole model in real time.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="case-accordion" id="case-product">
+        <button class="case-accordion-trigger" onclick="toggleCase('case-product')">
+          <span class="case-label">Product</span>
+          <span class="case-scenario">A customer just churned and cited a missing feature your team has been debating for months.</span>
+          <span class="case-accordion-icon">+</span>
+        </button>
+        <div class="case-panel">
+        <div class="case-grid">
+          <div class="case-column before">
+            <div class="case-column-header">
+              <h4>How you do it today</h4>
+              <span class="case-time-pill">~2 weeks</span>
+            </div>
+            <ol>
+              <li>You dig through Salesforce to find the churn note. It's vague - "missing reporting capabilities." You Slack the account manager for the real story.</li>
+              <li>You search for how many other customers have asked for the same thing. It's scattered across support tickets, sales calls, and a Productboard tag no one's maintained.</li>
+              <li>You try to estimate the revenue impact. You pull a list of accounts that mentioned it, guess at churn risk, and build a rough model in a spreadsheet.</li>
+              <li>You write up a business case and circulate it. Half the stakeholders think it's urgent, the other half say you're overreacting to one churned account.</li>
+              <li>You present to leadership two weeks later. They ask how big this really is. You're not sure enough to bet on a number.</li>
+            </ol>
+          </div>
+          <div class="case-column after">
+            <div class="case-column-header">
+              <h4>What building with AI unlocks</h4>
+              <span class="case-time-pill">~2 days</span>
+            </div>
+            <ol>
+              <li>Your system already tracks every feature request, support ticket, and sales call mentioning this capability. You can see that 34 accounts have asked for it, 3 have churned citing it, and requests spiked 40% last quarter.</li>
+              <li>It pulled the actual quotes from churned customer calls - not a summary, the exact words they used to describe what was missing and what they switched to.</li>
+              <li>You write a short spec for the feature. Your system turns it into a working prototype and runs a simulation to see where users would drop off - you fix the weak points before engineering sees it.</li>
+              <li>You ask your system to weigh this against what it would displace on the roadmap. It models the revenue impact of building this vs. shipping what's already planned - and shows you which bet is bigger.</li>
+              <li>You walk into the review with a working demo, the revenue data, the customer quotes, the trade-off analysis, and a clear recommendation.</li>
+            </ol>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="case-accordion" id="case-design">
+        <button class="case-accordion-trigger" onclick="toggleCase('case-design')">
+          <span class="case-label">Design</span>
+          <span class="case-scenario">You just finished 12 user research interviews. Findings presentation is Friday.</span>
+          <span class="case-accordion-icon">+</span>
+        </button>
+        <div class="case-panel">
+        <div class="case-grid">
+          <div class="case-column before">
+            <div class="case-column-header">
+              <h4>How you do it today</h4>
+              <span class="case-time-pill">~a week</span>
+            </div>
+            <ol>
+              <li>You read through all 12 transcripts, highlighting quotes and tagging themes as you go.</li>
+              <li>You build an affinity map in FigJam, grouping insights on sticky notes, rearranging until patterns emerge.</li>
+              <li>You write a findings deck - key themes, supporting quotes, recommendations. It takes a full day.</li>
+              <li>The product team asks for more detail on two themes. You go back through the transcripts to pull more evidence.</li>
+              <li>You present on Friday. Half the insights get deprioritized because there's no clear tie to business impact.</li>
+            </ol>
+          </div>
+          <div class="case-column after">
+            <div class="case-column-header">
+              <h4>What building with AI unlocks</h4>
+              <span class="case-time-pill">~a few hours</span>
+            </div>
+            <ol>
+              <li>Your system surfaces the key themes across all 12 transcripts with supporting quotes attached. You scan the themes and pick the three you want to dig deeper into.</li>
+              <li>It pulls the full context from those interviews - what came before and after each quote, what the participant's tone was, where they contradicted themselves. You go deep without reading 12 full transcripts.</li>
+              <li>You flag what feels most important. Your system cross-references your themes against support ticket volume, churn data, and company strategy - showing where your instincts are backed by data and where they're not.</li>
+              <li>You push back on the gaps. The system pulls more evidence or shows you why the data disagrees. You make the final call on what stays.</li>
+              <li>Your system drafts the deck with your chosen themes, ordered by business impact, each backed by quotes and data. You present on Friday and nothing gets deprioritized - every recommendation already has the "why should we care" built in.</li>
+            </ol>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="case-accordion" id="case-consulting">
+        <button class="case-accordion-trigger" onclick="toggleCase('case-consulting')">
+          <span class="case-label">Consulting</span>
+          <span class="case-scenario">Your client just asked you to justify your recommendation with data you don't have yet.</span>
+          <span class="case-accordion-icon">+</span>
+        </button>
+        <div class="case-panel">
+        <div class="case-grid">
+          <div class="case-column before">
+            <div class="case-column-header">
+              <h4>How you do it today</h4>
+              <span class="case-time-pill">~a week</span>
+            </div>
+            <ol>
+              <li>You email the client for access to their internal data. They say they'll "check with IT" and go quiet for two days.</li>
+              <li>You cobble together a market view from public sources, a few analyst reports, and what you remember from the kickoff call.</li>
+              <li>You build a slide deck with your recommendation, knowing the supporting evidence is thinner than you'd like.</li>
+              <li>You send it to the partner for review. They push back on two assumptions and ask you to reframe the narrative.</li>
+              <li>You present to the client. They poke at the numbers. You spend half the meeting defending methodology instead of discussing strategy.</li>
+            </ol>
+          </div>
+          <div class="case-column after">
+            <div class="case-column-header">
+              <h4>What building with AI unlocks</h4>
+              <span class="case-time-pill">~a day</span>
+            </div>
+            <ol>
+              <li>Your system already ingested everything from the engagement - kickoff notes, interview transcripts, every document the client shared - and organized it by theme so you're not hunting through a shared drive.</li>
+              <li>It cross-referenced the client's data against public market benchmarks, competitor filings, and industry reports to show where the client sits relative to peers.</li>
+              <li>You built your recommendation. Your system stress-tested it against three different scenarios and surfaced the assumptions most likely to get challenged in the room.</li>
+              <li>You pressure-tested the narrative against a simulated version of the client's CEO - the one who always asks "what are we missing?" Your system flagged two blind spots and you addressed them.</li>
+              <li>You walk into the meeting with a recommendation backed by the client's own data, external benchmarks, and pre-built answers to the three hardest questions they'll ask.</li>
+            </ol>
+          </div>
+        </div>
+        </div>
+      </div>
+
+    </div>
   </div>
 
   <!-- For You -->
@@ -1152,6 +1788,105 @@
       <img src="images/Grrls_01_green.png" alt="Illustration of a person and robot hugging">
     </div>
   </section>
+
+  <!-- Agenda -->
+  <div class="agenda-wrapper">
+    <section class="agenda">
+      <div class="section-label">The details</div>
+      <h2 style="font-size: clamp(22px, 2.8vw, 32px); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 32px;">Workshop Agenda</h2>
+
+      <div class="agenda-logistics">
+        <div class="logistic-item"><strong>Day 1:</strong> Doors at 9am, programming 9:30am - 5pm</div>
+        <div class="logistic-divider"></div>
+        <div class="logistic-item"><strong>Day 2:</strong> 9am - 5pm</div>
+        <div class="logistic-divider"></div>
+        <div class="logistic-item"><strong>Happy Hour</strong> after Day 1</div>
+      </div>
+      <div class="agenda-grid">
+        <div class="day-card day1">
+          <div class="day-label">Day One / April 22</div>
+          <h3>From Chatting to Building</h3>
+          <p>Learn the frameworks, then build something real.</p>
+          <ul>
+            <li><strong>9:30 - Is This an AI Problem?</strong> A framework for identifying which problems AI solves well - and which it doesn't. Live demo, then you brainstorm and rank your own ideas.</li>
+            <li><strong>10:30 - Write Your Spec</strong> Product thinking for AI: define what success looks like, how to test your way there, and what can go wrong - before you touch a tool.</li>
+            <li><strong>11:30 - Prompting That Actually Works</strong> Context engineering, iterative prompting, and the difference between garbage and gold.</li>
+            <li><strong>12:00 - Lunch</strong></li>
+            <li><strong>1:00 - The AI Toolkit</strong> What each tool does, when to use it, and how professionals stack them by role.</li>
+            <li><strong>1:30 - Build Your Idea</strong> Take your spec and build it. Three structured sprints with coaches circulating, then a 60-second share-out.</li>
+            <li><strong>4:00 - Fireside Chat</strong> Building tools for yourself and your team.</li>
+            <li><strong>5:00 - Happy Hour</strong></li>
+          </ul>
+        </div>
+        <div class="day-card day2">
+          <div class="day-label">Day Two / April 23</div>
+          <h3>From Building to Orchestrating</h3>
+          <p>Go from building apps to building agents that run on their own.</p>
+          <ul>
+            <li><strong>9:00 - What Is an Agent, Actually?</strong> The difference between a chatbot and an agent. Sense, Plan, Act framework - and what can go wrong.</li>
+            <li><strong>10:00 - Give Your Agent a Job Description</strong> Write the role card your agent reads every time it starts. Intro to agents, skills, and workflows.</li>
+            <li><strong>11:00 - Choose Your Build</strong> Pick your project: daily briefing, meeting prep agent, personal productivity tool, or more. Our team helps you scope it.</li>
+            <li><strong>12:00 - Lunch</strong></li>
+            <li><strong>1:00 - Build in Claude Code</strong> Three sprints with coaching support. You leave with a real workflow you'll use next week.</li>
+            <li><strong>3:30 - What's Next</strong> Build your personal AI backlog: what you'll tackle this week, your 1-3 month goal, and how to keep momentum.</li>
+            <li><strong>4:15 - Panel</strong> What AI actually changes about how you lead.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="agenda-illustration">
+        <img src="images/Grrls_02_red.png" alt="Illustration of people and robot at a cafe">
+      </div>
+    </section>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-wrapper">
+    <section class="faq">
+      <div class="section-label">FAQ</div>
+      <h2 style="font-size: clamp(22px, 2.8vw, 32px); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 32px;">Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          What AI tools will we use?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">On Day 1, you'll build in Lovable - a browser-based tool that lets you create working apps by describing what you want in plain English. No downloads, no setup, no code. On Day 2, you'll use Claude Code or Cursor - more powerful tools that let you build AI agents and automations that run on your computer. We'll walk you through setup and have coaches on hand if you get stuck.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          What if I use different tools at work? Will I still get value from this?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Yes. We teach frameworks, not just tools. How to identify a good AI problem, how to write a spec, how to think about risks and guardrails - that applies whether you're using Claude, Gemini, ChatGPT, or whatever your company rolls out next. The specific tools we use in the workshop are a way to practice those skills by building something real. Most people find that once they've actually built something, they're dramatically better at using whatever AI tools they already have access to.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          How will this help me in my job?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">You'll leave knowing how to break down a work problem, decide if AI can solve it, and build a working version - without waiting for your engineering team or IT department. Things like a tool that preps you for every meeting by pulling in context on who you're talking to, a weekly competitor digest that scans news and tells you what's worth paying attention to, or an agent that drafts your team's status update from Slack and email. You'll also leave with a backlog of AI project ideas specific to your role so you know exactly what to build next.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          How will this help me in my personal life?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">On Day 2, you'll build an AI agent that connects to your personal email, calendar, or news sources. Things like an agent that scans your kids' school emails and pulls out the dates and action items you actually need, or one that builds your grocery list from a meal plan and places the order. These are things you'll use the following week. And once you've built one, you start seeing opportunities everywhere - the skill compounds fast.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          Can I expense this?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Most attendees do. We put together a <a href="https://grrlsintheloop.ai/reimburse.html">justification letter</a> you can share with your manager that outlines what you'll learn and how it applies to your role.</div>
+      </div>
+
+    </section>
+  </div>
 
   <!-- Social Proof -->
   <div class="proof-wrapper">
@@ -1173,7 +1908,7 @@
               <div class="attribution">- Past attendee</div>
             </div>
             <div class="proof-quote">
-              <p>"This was the most powerful upskilling training I've ever experienced. Honestly, it was worth far more than the price."</p>
+              <p>"This was the most powerful upskilling training I've ever experienced. Honestly, it was worth far more than the cost."</p>
               <div class="attribution">- Past attendee</div>
             </div>
             <div class="proof-quote">
@@ -1194,6 +1929,13 @@
   </div>
 
   <script>
+    function toggleCase(id) {
+      const accordion = document.getElementById(id);
+      const isOpen = accordion.classList.contains('open');
+      document.querySelectorAll('.case-accordion').forEach(a => a.classList.remove('open'));
+      if (!isOpen) accordion.classList.add('open');
+    }
+
     function changeQuote(direction) {
       const quotes = document.querySelectorAll('.proof-quote');
       const dots = document.querySelectorAll('.proof-dot');
@@ -1257,28 +1999,50 @@
   <!-- Tickets -->
   <section class="tickets" id="tickets">
     <div class="section-label">Tickets</div>
+    <p style="font-size: 17px; margin-top: 16px; margin-bottom: 32px;">Limited spots. Questions? <a href="mailto:hilary.gridley@gmail.com" style="color: var(--coral); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--coral);">hilary.gridley@gmail.com</a></p>
     <div class="ticket-list">
       <div class="ticket-card">
-        <div class="ticket-badge">Early Bird Pricing</div>
-        <div class="ticket-name">Two-Day Workshop Pass</div>
-        <div class="ticket-subtitle">All sessions, builds, fireside, and panel. April 22-23.</div>
+        <div class="ticket-name">Day One</div>
+        <div class="ticket-subtitle">April 22 - From Chatting to Building</div>
+        <ul class="ticket-includes">
+          <li>AI problem-identification framework</li>
+          <li>Spec writing + prompting sessions</li>
+          <li>Build your idea in Lovable</li>
+          <li>Fireside chat + happy hour</li>
+        </ul>
+        <div class="ticket-pricing">
+          <span class="current">$1,200</span>
+        </div>
+        <a href="https://buy.stripe.com/bJe5kwa8OfXO4m99tibAs0a" class="ticket-cta">Get Day One Ticket →</a>
+      </div>
+      <div class="ticket-card featured">
+        <div class="ticket-badge">Best Value</div>
+        <div class="ticket-name">Both Days</div>
+        <div class="ticket-subtitle">April 22-23 - The full experience</div>
+        <ul class="ticket-includes">
+          <li>Everything in Day 1 + Day 2</li>
+          <li>All sessions, builds, fireside, and panel</li>
+          <li>Save $100 vs. buying separately</li>
+        </ul>
         <div class="ticket-pricing">
           <span class="current">$2,300</span>
-          <span class="original">$2,800</span>
-        </div>
-        <div class="ticket-save">Save $500</div>
-        <div class="ticket-deadline">
-          <div class="ticket-deadline-date">06</div>
-          <div class="ticket-deadline-text">
-            <strong>Early bird ends April 6</strong>
-            <span>Prices increase to $2,800 after this date.</span>
-          </div>
         </div>
         <a href="https://buy.stripe.com/14AeV694K7ri6uhaxmbAs07" class="ticket-cta">Secure Your Spot →</a>
       </div>
-    </div>
-    <div class="tickets-cta">
-      <span class="tickets-note">Limited spots. Questions? Email hilary dot gridley at gmail dot com</span>
+      <div class="ticket-card">
+        <div class="ticket-name">Day Two</div>
+        <div class="ticket-subtitle">April 23 - From Building to Orchestrating</div>
+        <ul class="ticket-includes">
+          <li>What agents are + how they work</li>
+          <li>Build a real AI agent in Claude Code</li>
+          <li>Personal AI backlog planning</li>
+          <li>Leadership panel</li>
+        </ul>
+        <div class="ticket-pricing">
+          <span class="current">$1,200</span>
+        </div>
+        <a href="https://buy.stripe.com/9B67sEdl012U6uhbBqbAs0b" class="ticket-cta">Get Day Two Ticket →</a>
+      </div>
     </div>
     <div class="tickets-soft">
       <a href="reimburse.html" class="soft-cta">Most people get this reimbursed. Here's how →</a>
@@ -1311,7 +2075,7 @@
   <!-- Closing -->
   <div class="closing-wrapper">
     <section class="closing">
-      <p>Our first workshop sold out. Early bird pricing ends April 6.</p>
+      <p>Our first workshop sold out. Don't miss this one.</p>
       <a href="https://buy.stripe.com/14AeV694K7ri6uhaxmbAs07" class="btn btn-coral">Get Tickets</a>
     </section>
   </div>
