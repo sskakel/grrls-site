@@ -1463,10 +1463,15 @@
 </head>
 <body>
 
+  <!-- Banner -->
+  <div style="background: var(--coral); color: var(--white); text-align: center; padding: 10px 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.02em;">
+    NEW! One-day tickets now available. <a href="#tickets" style="color: var(--white); text-decoration: underline; margin-left: 4px;">Get tickets →</a>
+  </div>
+
   <!-- Nav -->
   <nav>
     <img src="images/grrls_logo01.png" alt="Grrls in the Loop">
-    <a href="https://buy.stripe.com/14AeV694K7ri6uhaxmbAs07" class="cta">Get Tickets</a>
+    <a href="#tickets" class="cta">Get Tickets</a>
   </nav>
 
   <!-- Hero -->
@@ -1885,6 +1890,14 @@
         <div class="faq-answer">Most attendees do. We put together a <a href="https://grrlsintheloop.ai/reimburse.html">justification letter</a> you can share with your manager that outlines what you'll learn and how it applies to your role.</div>
       </div>
 
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          I have a question. How can I get in touch?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Email me directly at <a href="mailto:hilary.gridley@gmail.com">hilary.gridley@gmail.com</a> - happy to help with anything.</div>
+      </div>
+
     </section>
   </div>
 
@@ -1999,7 +2012,6 @@
   <!-- Tickets -->
   <section class="tickets" id="tickets">
     <div class="section-label">Tickets</div>
-    <p style="font-size: 17px; margin-top: 16px; margin-bottom: 32px;">Limited spots. Questions? <a href="mailto:hilary.gridley@gmail.com" style="color: var(--coral); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--coral);">hilary.gridley@gmail.com</a></p>
     <div class="ticket-list">
       <div class="ticket-card">
         <div class="ticket-name">Day One</div>
@@ -2076,7 +2088,7 @@
   <div class="closing-wrapper">
     <section class="closing">
       <p>Our first workshop sold out. Don't miss this one.</p>
-      <a href="https://buy.stripe.com/14AeV694K7ri6uhaxmbAs07" class="btn btn-coral">Get Tickets</a>
+      <a href="#tickets" class="btn btn-coral">Get Tickets</a>
     </section>
   </div>
 
