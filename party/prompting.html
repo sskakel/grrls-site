@@ -702,6 +702,136 @@
       .scenario, .step-card, .closing-callout { padding-left: 18px; padding-right: 18px; }
       .gen-form { padding: 22px 20px; }
     }
+
+    /* ---- Takeaways carousel ---- */
+    .carousel-section {
+      margin-top: 80px;
+      padding-top: 56px;
+      border-top: 3px solid var(--black);
+    }
+    .carousel-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 12px;
+    }
+    .carousel-title {
+      font-size: clamp(28px, 4.5vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .carousel-intro {
+      font-size: 17px;
+      color: var(--grey);
+      margin-bottom: 32px;
+    }
+
+    .carousel {
+      position: relative;
+    }
+    .carousel-viewport {
+      overflow: hidden;
+      border-radius: 20px;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+    .carousel-slide {
+      flex: 0 0 100%;
+      padding: 44px 40px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .carousel-slide.bg-yellow { background: var(--yellow-light); }
+    .carousel-slide.bg-blue { background: var(--blue-light); }
+    .carousel-slide.bg-mint { background: var(--mint-light); }
+    .carousel-slide.bg-coral { background: var(--coral-light); }
+
+    .carousel-slide .slide-num {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 14px;
+    }
+    .carousel-slide h3 {
+      font-size: clamp(22px, 3.2vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .carousel-slide p {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--black);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 16px;
+    }
+    .carousel-dots {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.18);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .carousel-dot:hover { background: rgba(0,0,0,0.35); }
+    .carousel-dot.active {
+      background: var(--black);
+      transform: scale(1.15);
+    }
+    .carousel-arrows {
+      display: flex;
+      gap: 8px;
+    }
+    .carousel-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.12);
+      background: var(--white);
+      font-size: 18px;
+      color: var(--black);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .carousel-arrow:hover:not(:disabled) {
+      background: var(--light-grey);
+      border-color: rgba(0,0,0,0.25);
+    }
+    .carousel-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 600px) {
+      .carousel-slide { padding: 32px 24px; min-height: 280px; }
+    }
   </style>
 </head>
 <body>
@@ -1274,6 +1404,68 @@ On Tuesday we had a 47-minute outage that affected roughly 12% of our customers.
       </div>
     </div>
 
+    <!-- Takeaways carousel -->
+    <section class="carousel-section" id="takeaways" aria-label="Top takeaways">
+      <div class="carousel-eyebrow">Top takeaways</div>
+      <h2 class="carousel-title">The 7 moves, at a glance</h2>
+      <p class="carousel-intro">Swipe or click through the highlights from this session. Save these, screenshot them, or send them to a friend who could use them.</p>
+
+      <div class="carousel" id="carousel">
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            <div class="carousel-slide bg-yellow">
+              <div class="slide-num">01 · Align on what good looks like</div>
+              <h3>Make AI define "great" before it does the work.</h3>
+              <p>Asking AI to set the success criteria first radically improves what comes next. Every word it writes gets anchored to the standard it just articulated — instead of the broadest patterns in its training data.</p>
+            </div>
+            <div class="carousel-slide bg-blue">
+              <div class="slide-num">02 · The power of context</div>
+              <h3>AI can only be as good as the context you give it.</h3>
+              <p>Ask yourself: what does it need to know to do this well? If you're not sure, have AI ask <em>you</em> 3–5 questions first. Let it pull the context out of you — it knows what it needs.</p>
+            </div>
+            <div class="carousel-slide bg-mint">
+              <div class="slide-num">03 · Break the work into steps</div>
+              <h3>Don't do it in one shot. Review as you go.</h3>
+              <p>Have AI break the task into steps and walk through them one at a time, with your review after each. You catch misalignment when it's cheap to fix — not buried in a polished-looking draft.</p>
+            </div>
+            <div class="carousel-slide bg-coral">
+              <div class="slide-num">04 · Pull in external research</div>
+              <h3>Never start from scratch.</h3>
+              <p>Before AI recommends, ask it to research. Recommendations grounded in what's actually worked at other companies beat recommendations built only on what sounds right.</p>
+            </div>
+            <div class="carousel-slide bg-yellow">
+              <div class="slide-num">05 · The Swiss Cheese Check</div>
+              <h3>Stack imperfect checks. Catch more errors.</h3>
+              <p>No single validation catches everything. Run four: confidence, context, expert review, and verification. Each one catches a different class of mistake — especially when you're outside your area of expertise.</p>
+            </div>
+            <div class="carousel-slide bg-blue">
+              <div class="slide-num">06 · Teach it your standards</div>
+              <h3>Show, don't tell.</h3>
+              <p>Give AI 2–3 examples of work you think is excellent and ask what they have in common. The principles it extracts are more precise than any instruction you could write. Save them and reuse.</p>
+            </div>
+            <div class="carousel-slide bg-mint">
+              <div class="slide-num">07 · Close the loop with a rewrite</div>
+              <h3>Your edits become its instructions.</h3>
+              <p>Rewrite AI's output the way you'd actually send it, then feed the rewrite back and ask what it would do differently next time. This is the one that compounds — every session gets you closer to the finish line.</p>
+            </div>
+            <div class="carousel-slide bg-coral">
+              <div class="slide-num">The meta-move</div>
+              <h3>Prompt like a good manager.</h3>
+              <p>Set expectations. Give context. Break work into steps. Ask for research. Check the output. Teach your standards. Give feedback. The same moves that get great work out of a smart new hire get great work out of AI.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Slide navigation"></div>
+          <div class="carousel-arrows">
+            <button class="carousel-arrow" id="carousel-prev" type="button" aria-label="Previous slide">‹</button>
+            <button class="carousel-arrow" id="carousel-next" type="button" aria-label="Next slide">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <script>
@@ -1552,6 +1744,68 @@ On Tuesday we had a 47-minute outage that affected roughly 12% of our customers.
         setValues(RTO_EXAMPLE);
       }
       renderOutput(false);
+    })();
+
+    // ---- Takeaways carousel ----
+    (function () {
+      const carousel = document.getElementById('carousel');
+      if (!carousel) return;
+      const track = carousel.querySelector('.carousel-track');
+      const slides = track.querySelectorAll('.carousel-slide');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+      const dotsContainer = document.getElementById('carousel-dots');
+      let index = 0;
+
+      // Build dots
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+      });
+      const dots = dotsContainer.querySelectorAll('.carousel-dot');
+
+      function update() {
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === slides.length - 1;
+      }
+      function goTo(i) {
+        index = Math.max(0, Math.min(slides.length - 1, i));
+        update();
+      }
+
+      prevBtn.addEventListener('click', () => goTo(index - 1));
+      nextBtn.addEventListener('click', () => goTo(index + 1));
+
+      // Keyboard navigation when carousel is focused
+      carousel.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { goTo(index - 1); }
+        else if (e.key === 'ArrowRight') { goTo(index + 1); }
+      });
+
+      // Touch swipe
+      let touchStartX = 0;
+      let touchDeltaX = 0;
+      track.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchDeltaX = 0;
+      }, { passive: true });
+      track.addEventListener('touchmove', (e) => {
+        touchDeltaX = e.touches[0].clientX - touchStartX;
+      }, { passive: true });
+      track.addEventListener('touchend', () => {
+        if (Math.abs(touchDeltaX) > 50) {
+          goTo(touchDeltaX < 0 ? index + 1 : index - 1);
+        }
+      });
+
+      update();
     })();
   </script>
 </body>
