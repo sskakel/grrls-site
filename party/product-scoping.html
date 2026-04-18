@@ -234,6 +234,41 @@
       text-align: center;
     }
 
+    .tenx-question {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .tenx-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .tenx-branch {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .tenx-answer {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .tenx-action {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--grey);
+      margin: 0;
+    }
+
     .shape-compare {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -336,6 +371,7 @@
       .carousel-slide { padding: 32px 24px 24px; }
       .slide-title { font-size: 20px; }
       .shape-compare { grid-template-columns: 1fr; }
+      .tenx-branches { grid-template-columns: 1fr; }
       .jtbd-label { width: 60px; font-size: 10px; }
     }
 
@@ -658,7 +694,7 @@
         <div class="carousel-track" data-carousel-track>
 
           <div class="carousel-slide">
-            <div class="slide-num">1 of 5</div>
+            <div class="slide-num">1 of 7</div>
             <h3 class="slide-title">Know who you're building for</h3>
             <div class="audience-grid">
               <div class="audience-pill">Yourself</div>
@@ -670,7 +706,27 @@
           </div>
 
           <div class="carousel-slide">
-            <div class="slide-num">2 of 5</div>
+            <div class="slide-num">2 of 7</div>
+            <h3 class="slide-title">The 10x test</h3>
+            <div class="tenx-question">
+              If I got 10x better at this,<br>
+              would I have 10x the impact?
+            </div>
+            <div class="tenx-branches">
+              <div class="tenx-branch">
+                <span class="tenx-answer">Yes</span>
+                <p class="tenx-action">This is your work. Don't build it away — get better at it.</p>
+              </div>
+              <div class="tenx-branch">
+                <span class="tenx-answer">No</span>
+                <p class="tenx-action">Good automation candidate. Your time is better spent elsewhere.</p>
+              </div>
+            </div>
+            <p class="slide-body">Don't automate away the things that bring you joy or make you uniquely good at what you do. Build away the drudgery.</p>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="slide-num">3 of 7</div>
             <h3 class="slide-title">Get clear on the problem</h3>
             <div class="problem-compare">
               <div class="problem-row weak">
@@ -686,7 +742,7 @@
           </div>
 
           <div class="carousel-slide">
-            <div class="slide-num">3 of 5</div>
+            <div class="slide-num">4 of 7</div>
             <h3 class="slide-title">Know when the problem shows up</h3>
             <div class="jtbd-template">
               <div class="jtbd-row">
@@ -706,7 +762,23 @@
           </div>
 
           <div class="carousel-slide">
-            <div class="slide-num">4 of 5</div>
+            <div class="slide-num">5 of 7</div>
+            <h3 class="slide-title">People won't open the app</h3>
+            <div class="problem-compare">
+              <div class="problem-row weak">
+                <div class="problem-tag">Too much friction</div>
+                <div class="problem-text">"Open app → tap + → upload screenshot → tag it"</div>
+              </div>
+              <div class="problem-row strong">
+                <div class="problem-tag">Zero extra effort</div>
+                <div class="problem-text">"Take a screenshot, it shows up in the app"</div>
+              </div>
+            </div>
+            <p class="slide-body">People overestimate their own willingness to open an app — including their own. Think about the entry points: where does the problem happen, and can the app meet it there?</p>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="slide-num">6 of 7</div>
             <h3 class="slide-title">App or agent?</h3>
             <div class="shape-compare">
               <div class="shape-col current">
@@ -734,7 +806,7 @@
           </div>
 
           <div class="carousel-slide">
-            <div class="slide-num">5 of 5</div>
+            <div class="slide-num">7 of 7</div>
             <h3 class="slide-title">Do one thing really well first</h3>
             <div class="shape-compare">
               <div class="shape-col other">
@@ -769,6 +841,8 @@
           <button class="dot" data-carousel-dot aria-label="Principle 3" type="button"></button>
           <button class="dot" data-carousel-dot aria-label="Principle 4" type="button"></button>
           <button class="dot" data-carousel-dot aria-label="Principle 5" type="button"></button>
+          <button class="dot" data-carousel-dot aria-label="Principle 6" type="button"></button>
+          <button class="dot" data-carousel-dot aria-label="Principle 7" type="button"></button>
         </div>
         <button class="carousel-nav" data-carousel-next aria-label="Next principle" type="button">→</button>
       </div>
