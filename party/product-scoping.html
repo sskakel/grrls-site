@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product scoping — Grrls in the Loop</title>
+  <meta name="description" content="Find a real problem worth solving, shape the solution, and scope it down to a simplest version. A module from the Grrls in the Loop workshop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --mint-light: #d8f5e7;
+      --coral: #F08080;
+      --coral-light: #fce4e4;
+      --yellow: #E8C840;
+      --yellow-light: #faf0c8;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--blue-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 64px 56px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--grey);
+      font-size: 14px;
+      text-decoration: none;
+      margin-bottom: 32px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--black); }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .intro {
+      font-size: 18px;
+      color: var(--grey);
+      margin-bottom: 48px;
+    }
+
+    .intro-note {
+      background: var(--yellow-light);
+      border-left: 4px solid var(--yellow);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 56px;
+      font-size: 14px;
+    }
+    .intro-note strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 4px;
+    }
+
+    /* ---- Section / phase ---- */
+    .phase {
+      margin-bottom: 64px;
+    }
+    .phase:last-of-type { margin-bottom: 0; }
+    .phase-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 8px;
+    }
+    .phase-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .phase-desc {
+      font-size: 15px;
+      color: var(--grey);
+      margin-bottom: 24px;
+    }
+
+    /* ---- Step card ---- */
+    .step-card {
+      background: var(--light-grey);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title {
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .step-thinking {
+      font-size: 14px;
+      color: var(--grey);
+      font-style: italic;
+      margin-bottom: 12px;
+      padding-left: 40px;
+    }
+    .step-card .prompt {
+      margin-bottom: 12px;
+    }
+    .step-do {
+      font-size: 13px;
+      color: var(--grey);
+      padding-left: 40px;
+    }
+    .step-do strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    /* ---- Prompt block ---- */
+    .prompt {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: rgba(0,0,0,0.02);
+    }
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--grey);
+    }
+    .copy-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover:not(:disabled) { opacity: 0.85; }
+    .copy-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .copy-btn.copied {
+      background: var(--mint);
+      color: var(--black);
+    }
+    .prompt-body {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 14px;
+      white-space: pre-wrap;
+      color: var(--black);
+    }
+    .prompt-body .placeholder {
+      background: var(--yellow-light);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--grey);
+      font-style: italic;
+    }
+
+    /* ---- Form ---- */
+    .scoping-form {
+      background: var(--mint-light);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin: 24px 0 0 0;
+    }
+    .form-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--black);
+    }
+    .form-hint {
+      font-size: 13px;
+      color: var(--grey);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .scoping-form textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      padding: 12px 14px;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--black);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      resize: vertical;
+    }
+    .scoping-form textarea:focus {
+      outline: none;
+      border-color: var(--mint);
+      box-shadow: 0 0 0 3px rgba(168, 230, 206, 0.4);
+    }
+    .save-indicator {
+      font-size: 12px;
+      color: var(--grey);
+      margin-top: 8px;
+      height: 16px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .save-indicator.visible { opacity: 1; }
+
+    /* ---- Closing callout ---- */
+    .closing-callout {
+      background: var(--yellow-light);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-top: 64px;
+    }
+    .closing-callout .callout-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 8px;
+    }
+    .closing-callout h4 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .closing-callout ul {
+      margin: 0 0 16px 20px;
+      padding: 0;
+    }
+    .closing-callout ul li {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .closing-callout p {
+      font-size: 15px;
+    }
+    .closing-callout p.tease {
+      margin-top: 12px;
+      color: var(--grey);
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 40px 24px; }
+      .step-thinking, .step-do { padding-left: 0; }
+      .step-card, .scoping-form, .closing-callout { padding-left: 20px; padding-right: 20px; }
+      .phase-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/party/" class="back-link">← Back to resources</a>
+
+    <div class="eyebrow">Day 1 · Module</div>
+    <h1>Product scoping</h1>
+    <p class="intro">Before you write a spec, you need to know what you're building and why. This module walks you through finding a real problem, shaping the solution that fits it, and scoping it down to the simplest version that works — so you walk into the next session with something worth specing.</p>
+
+    <div class="intro-note">
+      <strong>You'll need</strong>
+      Claude Pro or Max open in another tab. As you work through each step, copy the prompt and paste it into a Claude conversation. Fill in the fields along the way — they'll populate downstream prompts automatically.
+    </div>
+
+    <!-- SECTION 1 -->
+    <section class="phase">
+      <div class="phase-eyebrow">Section 1</div>
+      <h2 class="phase-title">Find a problem worth solving</h2>
+      <p class="phase-desc">You can't build something useful without a clear problem. The move is: generate many candidates, interrogate the best ones, pick one that's real. Don't build the first thing you think of.</p>
+
+      <!-- Step 1 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <div class="step-title">Brainstorm candidate problems</div>
+        </div>
+        <div class="step-thinking">Before I commit to building anything, I want a big list to choose from. AI can help me mine my own life for problems I've stopped noticing.</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Claude and hit Enter</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="prompt-body">Help me generate 15 problems that a small custom app could solve in my work or life — something I could build in a weekend. Before you list them, ask me 3-4 questions to understand what I do, what takes up my time, and what I repeat. Then generate a wide range — some tactical, some bigger. Include problems I might have stopped noticing because I've lived with them.</div>
+        </div>
+        <div class="step-do">Answer Claude's questions honestly — even better, dictate. Don't filter the output yet. A messy long list is what you want. Pick your top 3-5 to bring to the next step.</div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <div class="step-title">Interrogate the top candidates</div>
+        </div>
+        <div class="step-thinking">Not every problem is worth solving. Which ones are real enough that solving them would actually matter?</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste your top 3-5 problems, then this</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="prompt-body">I've narrowed the list to these candidates: [paste your top 3-5 problems]
+
+For each one, interrogate the problem. Who actually has this problem — just me, or a broader group? How often do they hit it? What do they do now instead? What would it cost them if it never got solved?
+
+Then tell me: which one of these feels most worth going after, and why?</div>
+        </div>
+        <div class="step-do">Pick the one that's most real, most frequent, and most yours to solve. <strong>Type it into the field below</strong> — every downstream prompt will use it.</div>
+      </div>
+
+      <!-- Form 1: Problem -->
+      <div class="scoping-form">
+        <label class="form-label" for="f-problem">The problem you want to solve</label>
+        <div class="form-hint">Keep it to 1-2 sentences. Include who has the problem and what it costs them.</div>
+        <textarea id="f-problem" rows="3" placeholder="e.g. I waste 30-45 minutes every Monday morning pulling together status updates from Slack, Linear, and Google Docs to send to my manager. Most of the info is already in places she can see."></textarea>
+        <div class="save-indicator" id="problem-save">Saved ✓</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="phase">
+      <div class="phase-eyebrow">Section 2</div>
+      <h2 class="phase-title">Figure out what you're building</h2>
+      <p class="phase-desc">Now you have a problem. Before you jump to a solution, check: does this need an app (a UI you interact with) or an agent (something that runs in the background)? This session we're focused on apps. Then explore a few concepts — your first instinct isn't always the best shape.</p>
+
+      <!-- Step 3 -->
+      <div class="step-card" data-step="3">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <div class="step-title">App or agent?</div>
+        </div>
+        <div class="step-thinking">Some problems want a UI. Others want automation. I need to know which shape I'm building before I start.</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Claude and hit Enter</span>
+            <button class="copy-btn" type="button" disabled>Copy</button>
+          </div>
+          <div class="prompt-body" data-template="step-3"></div>
+        </div>
+        <div class="step-do">If Claude thinks it's an agent problem, you have two choices: pick a different problem from step 1, or push back — is there a UI version of this that gives you more control? (A Monday briefing you accept is a different experience than one that arrives automatically.)</div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-card" data-step="4">
+        <div class="step-header">
+          <div class="step-num">4</div>
+          <div class="step-title">Imagine the ideal solution</div>
+        </div>
+        <div class="step-thinking">If a senior designer handed me a beautiful v1 of this app tomorrow, what would it actually do?</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Claude and hit Enter</span>
+            <button class="copy-btn" type="button" disabled>Copy</button>
+          </div>
+          <div class="prompt-body" data-template="step-4"></div>
+        </div>
+        <div class="step-do">Read it as if you're reviewing a designer's pitch. What lands? What feels off? Use those reactions to sharpen your own thinking.</div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step-card" data-step="5">
+        <div class="step-header">
+          <div class="step-num">5</div>
+          <div class="step-title">Compare a few approaches</div>
+        </div>
+        <div class="step-thinking">My first instinct isn't always the best shape. What other angles am I missing?</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Claude and hit Enter</span>
+            <button class="copy-btn" type="button" disabled>Copy</button>
+          </div>
+          <div class="prompt-body" data-template="step-5"></div>
+        </div>
+        <div class="step-do">Pick one. It doesn't have to be Claude's favorite — but choose deliberately, not by default. <strong>Type your chosen concept into the field below.</strong></div>
+      </div>
+
+      <!-- Form 2: Concept -->
+      <div class="scoping-form">
+        <label class="form-label" for="f-concept">Your app concept</label>
+        <div class="form-hint">In 1-2 sentences. What does the user do, and what does the app do for them?</div>
+        <textarea id="f-concept" rows="3" placeholder="e.g. A Monday morning briefing app. I paste in links to my Slack threads, Linear tickets, and Google Docs from the week. It reads them and drafts a manager update in my voice that I can edit before sending."></textarea>
+        <div class="save-indicator" id="concept-save">Saved ✓</div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="phase">
+      <div class="phase-eyebrow">Section 3</div>
+      <h2 class="phase-title">Scope to the essentials</h2>
+      <p class="phase-desc">The gap between an idea and something you'll ship is ruthless scope. The simplest version that solves the problem is almost always smaller than you think. Be brutal here.</p>
+
+      <!-- Step 6 -->
+      <div class="step-card" data-step="6">
+        <div class="step-header">
+          <div class="step-num">6</div>
+          <div class="step-title">Scope down to the simplest version</div>
+        </div>
+        <div class="step-thinking">The difference between "idea" and "built this weekend" is ruthless scope. What's the absolute core?</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Claude and hit Enter</span>
+            <button class="copy-btn" type="button" disabled>Copy</button>
+          </div>
+          <div class="prompt-body" data-template="step-6"></div>
+        </div>
+        <div class="step-do">Write down the three things v1 <em>must</em> do — and the three things you're deliberately <em>not</em> doing. Those cuts are what make shipping possible.</div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <div class="closing-callout">
+      <div class="callout-label">You're ready to spec</div>
+      <h4>You walked in without an idea. You're walking out with:</h4>
+      <ul>
+        <li>A real problem worth solving</li>
+        <li>A specific app concept that fits it</li>
+        <li>A ruthlessly scoped v1</li>
+      </ul>
+      <p class="tease">Next session: turn this into a detailed spec that Claude Code can build from.</p>
+    </div>
+  </div>
+
+  <script>
+    // ---- Copy button (event delegation) ----
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn || btn.disabled) return;
+      const body = btn.closest('.prompt').querySelector('.prompt-body');
+      const text = body.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const range = document.createRange();
+        range.selectNode(body);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        document.execCommand('copy');
+        window.getSelection().removeAllRanges();
+      }
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1600);
+    });
+
+    // ---- Scoping form + dynamic prompts ----
+    (function () {
+      const PROBLEM_KEY = 'grrls-party-scoping-problem';
+      const CONCEPT_KEY = 'grrls-party-scoping-concept';
+
+      const problemField = document.getElementById('f-problem');
+      const conceptField = document.getElementById('f-concept');
+
+      const TEMPLATES = {
+        'step-3': (p, c) => ({
+          text: `Here's the problem I want to solve: ${p || '{{PROBLEM}}'}
+
+Is this better solved by an app (a UI I interact with) or an agent (something that runs automatically in the background without me)? Think about: does the user need to make choices along the way? Do they need to review output before acting on it? Would they want control over timing or specifics?
+
+For this session I'm focused on apps — things with a UI. If you think this is actually better as an agent, say so, and I'll come back to it later.`,
+          requires: ['problem']
+        }),
+        'step-4': (p, c) => ({
+          text: `Imagine the best version of an app that solves this problem: ${p || '{{PROBLEM}}'}
+
+Walk me through what the app does and how I use it. What do I see when I open it? What do I do? What does the app do for me? What would make it feel magical vs. tedious?
+
+Be concrete — describe actual screens and interactions, not features in the abstract.`,
+          requires: ['problem']
+        }),
+        'step-5': (p, c) => ({
+          text: `For this problem — ${p || '{{PROBLEM}}'} — propose 3-4 meaningfully different app concepts that could solve it. Not three versions of the same idea; different shapes entirely.
+
+For each, tell me: what the user does, what makes it good, and what might make it not worth building. Then tell me which one you'd personally pick if you were going to build it this weekend, and why.`,
+          requires: ['problem']
+        }),
+        'step-6': (p, c) => ({
+          text: `My problem: ${p || '{{PROBLEM}}'}
+
+My app concept: ${c || '{{CONCEPT}}'}
+
+Help me scope this down to the simplest version that still solves the core problem — the kind of thing I could get working in a weekend.
+
+What's the ONE flow that HAS to work? What should I explicitly cut from v1 and leave for later? What assumptions can I make that would dramatically simplify the build?`,
+          requires: ['problem', 'concept']
+        })
+      };
+
+      function renderPromptBody(el, text) {
+        // Split text by our placeholder tokens and render placeholders with a visual style
+        const parts = text.split(/(\{\{PROBLEM\}\}|\{\{CONCEPT\}\})/g);
+        el.innerHTML = '';
+        parts.forEach(part => {
+          if (part === '{{PROBLEM}}') {
+            const span = document.createElement('span');
+            span.className = 'placeholder';
+            span.textContent = '[fill in the problem above]';
+            el.appendChild(span);
+          } else if (part === '{{CONCEPT}}') {
+            const span = document.createElement('span');
+            span.className = 'placeholder';
+            span.textContent = '[fill in the concept above]';
+            el.appendChild(span);
+          } else {
+            el.appendChild(document.createTextNode(part));
+          }
+        });
+      }
+
+      function updateAll() {
+        const p = problemField.value.trim();
+        const c = conceptField.value.trim();
+
+        document.querySelectorAll('.prompt-body[data-template]').forEach(body => {
+          const key = body.dataset.template;
+          const tmpl = TEMPLATES[key];
+          if (!tmpl) return;
+          const { text, requires } = tmpl(p, c);
+          renderPromptBody(body, text);
+
+          // Enable copy button only when all required fields are filled
+          const card = body.closest('.step-card');
+          const copyBtn = card.querySelector('.copy-btn');
+          const hasAll = requires.every(r => (r === 'problem' ? p : c).length > 0);
+          copyBtn.disabled = !hasAll;
+          copyBtn.title = hasAll ? '' : `Fill in the ${requires.join(' and ')} above first`;
+        });
+      }
+
+      function showSaveIndicator(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('visible');
+        clearTimeout(el._hideTimer);
+        el._hideTimer = setTimeout(() => el.classList.remove('visible'), 1200);
+      }
+
+      // Load saved
+      try {
+        problemField.value = localStorage.getItem(PROBLEM_KEY) || '';
+        conceptField.value = localStorage.getItem(CONCEPT_KEY) || '';
+      } catch (e) { /* ignore */ }
+
+      updateAll();
+
+      problemField.addEventListener('input', () => {
+        try { localStorage.setItem(PROBLEM_KEY, problemField.value); } catch (e) {}
+        showSaveIndicator('problem-save');
+        updateAll();
+      });
+
+      conceptField.addEventListener('input', () => {
+        try { localStorage.setItem(CONCEPT_KEY, conceptField.value); } catch (e) {}
+        showSaveIndicator('concept-save');
+        updateAll();
+      });
+    })();
+  </script>
+</body>
+</html>
