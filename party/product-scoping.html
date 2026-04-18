@@ -629,6 +629,52 @@
       font-style: italic;
     }
 
+    /* ---- Prework (pre-AI warm up) ---- */
+    .prework {
+      background: var(--yellow-light);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .prework-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 6px;
+    }
+    .prework h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .prework-desc {
+      font-size: 14px;
+      color: var(--grey);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .prework textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.55;
+      padding: 14px 16px;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--black);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      resize: vertical;
+    }
+    .prework textarea:focus {
+      outline: none;
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(232, 200, 64, 0.3);
+    }
+
     /* ---- Form ---- */
     .scoping-form {
       background: var(--mint-light);
@@ -980,6 +1026,17 @@
       <h2 class="phase-title">Find a problem worth solving</h2>
       <p class="phase-desc">You can't build something useful without a clear problem. The move is: generate many candidates, interrogate the best ones, pick one that's real. Don't build the first thing you think of.</p>
 
+      <!-- Prework: pre-AI brainstorm -->
+      <div class="prework">
+        <div class="prework-label">Start here · no AI yet</div>
+        <h3>Your own brainstorm</h3>
+        <p class="prework-desc">Take 3 minutes. Write down any ideas that come to mind — problems, tools, apps you wish existed. Don't filter. Getting your own list out first keeps AI from anchoring your thinking when you ask it to generate ideas in the next step.</p>
+        <textarea id="f-prework" rows="6" placeholder="- A tool that summarizes my Slack threads from the week
+- Something that drafts thank-you notes after events
+- A meal planner that uses what's already in my fridge
+- ..."></textarea>
+      </div>
+
       <!-- Step 1 -->
       <div class="step-card">
         <div class="step-header">
@@ -1211,6 +1268,16 @@ Then tell me: which one of these feels most worth going after, and why?</div>
     (function () {
       const PROBLEM_KEY = 'grrls-party-scoping-problem';
       const CONCEPT_KEY = 'grrls-party-scoping-concept';
+      const PREWORK_KEY = 'grrls-party-scoping-prework';
+
+      // Prework (no downstream prompts, just persist)
+      const preworkField = document.getElementById('f-prework');
+      if (preworkField) {
+        try { preworkField.value = localStorage.getItem(PREWORK_KEY) || ''; } catch (e) {}
+        preworkField.addEventListener('input', () => {
+          try { localStorage.setItem(PREWORK_KEY, preworkField.value); } catch (e) {}
+        });
+      }
 
       const problemField = document.getElementById('f-problem');
       const conceptField = document.getElementById('f-concept');
