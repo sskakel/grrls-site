@@ -92,6 +92,178 @@
       margin-bottom: 48px;
     }
 
+    /* ---- Carousel ---- */
+    .carousel {
+      margin: 0 0 48px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--blue-light);
+    }
+    .carousel-viewport {
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .carousel-slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      padding: 44px 48px 36px;
+    }
+    .slide-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 14px;
+    }
+    .slide-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .slide-body {
+      font-size: 16px;
+      color: var(--black);
+      line-height: 1.6;
+    }
+    .slide-body em {
+      background: rgba(255,255,255,0.5);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-style: italic;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: rgba(0,0,0,0.04);
+    }
+    .carousel-nav {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.1);
+      color: var(--black);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      padding: 0;
+    }
+    .carousel-nav:hover:not(:disabled) {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+    .carousel-nav:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .carousel-dots {
+      display: flex;
+      gap: 10px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.2);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dot.active {
+      background: var(--black);
+      transform: scale(1.3);
+    }
+    .dot:hover:not(.active) {
+      background: rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 600px) {
+      .carousel-slide { padding: 32px 24px 24px; }
+      .slide-title { font-size: 22px; }
+    }
+
+    /* ---- Examples grid ---- */
+    .examples {
+      margin-bottom: 56px;
+    }
+    .examples-header {
+      margin-bottom: 20px;
+    }
+    .examples-header h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+    .examples-header p {
+      font-size: 15px;
+      color: var(--grey);
+    }
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .example-card {
+      display: block;
+      text-decoration: none;
+      color: var(--black);
+      background: var(--light-grey);
+      border-radius: 14px;
+      padding: 20px 22px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .example-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      background: var(--white);
+    }
+    .example-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      margin-bottom: 2px;
+    }
+    .example-by {
+      font-size: 12px;
+      color: var(--grey);
+      margin-bottom: 10px;
+    }
+    .example-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .example-arrow {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--grey);
+      font-weight: 500;
+    }
+    .example-card:hover .example-arrow {
+      color: var(--black);
+    }
+
+    @media (max-width: 600px) {
+      .examples-grid { grid-template-columns: 1fr; }
+    }
+
     .intro-note {
       background: var(--yellow-light);
       border-left: 4px solid var(--yellow);
@@ -343,6 +515,84 @@
     <h1>Product scoping</h1>
     <p class="intro">Before you write a spec, you need to know what you're building and why. This module walks you through finding a real problem, shaping the solution that fits it, and scoping it down to the simplest version that works — so you walk into the next session with something worth specing.</p>
 
+    <!-- Principles carousel -->
+    <div class="carousel" role="region" aria-label="Product thinking principles">
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carousel-track">
+          <div class="carousel-slide">
+            <div class="slide-num">Principle 1 of 5</div>
+            <h3 class="slide-title">This isn't classic product thinking</h3>
+            <p class="slide-body">Most "product thinking" content assumes you're building a startup with paying users. You're probably making something for yourself, a portfolio piece, or a fun side project. That's great — the lens is just slightly different. You don't need market research. You need clarity about what you're building and for whom.</p>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-num">Principle 2 of 5</div>
+            <h3 class="slide-title">Start with a problem, not a solution</h3>
+            <p class="slide-body">The biggest trap is "what would be cool to build." Great products start with a real problem that's painful enough to solve. If you can't name the problem in one sentence, you don't have one yet — you have a vibe.</p>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-num">Principle 3 of 5</div>
+            <h3 class="slide-title">Be clear about who it's for</h3>
+            <p class="slide-body">Just you? A friend or coworker with the same problem? A public audience — portfolio, job search, side project? Each answer shapes scope, polish, and what "good" looks like. Most first projects are for yourself — own that, and build to your own taste.</p>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-num">Principle 4 of 5</div>
+            <h3 class="slide-title">Know when the problem shows up</h3>
+            <p class="slide-body">When does someone actually hit this? What are they trying to accomplish? A loose pattern: <em>When [situation], I want [outcome], so that [payoff].</em> Specific moments reveal specific solutions. Vague problems produce vague apps.</p>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-num">Principle 5 of 5</div>
+            <h3 class="slide-title">Apps have UIs. Agents don't.</h3>
+            <p class="slide-body">Apps are things you interact with — websites, tools, interfaces. Agents run in the background and do work automatically. This session focuses on apps because you'll see and shape the UI as you build, which makes for much better learning than watching a background process.</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-nav carousel-prev" aria-label="Previous principle" type="button">←</button>
+        <div class="carousel-dots" role="tablist">
+          <button class="dot" aria-label="Principle 1" data-index="0" type="button"></button>
+          <button class="dot" aria-label="Principle 2" data-index="1" type="button"></button>
+          <button class="dot" aria-label="Principle 3" data-index="2" type="button"></button>
+          <button class="dot" aria-label="Principle 4" data-index="3" type="button"></button>
+          <button class="dot" aria-label="Principle 5" data-index="4" type="button"></button>
+        </div>
+        <button class="carousel-nav carousel-next" aria-label="Next principle" type="button">→</button>
+      </div>
+    </div>
+
+    <!-- Examples -->
+    <section class="examples">
+      <div class="examples-header">
+        <h2>A few favorite examples</h2>
+        <p>Apps people vibe-coded to scratch a real itch. Not here to copy — here to show the shape of what's possible when you start with a specific problem.</p>
+      </div>
+      <div class="examples-grid">
+        <a class="example-card" href="https://x.com/kevinroose/status/2009738622484754931" target="_blank" rel="noopener">
+          <div class="example-name">Pocket clone</div>
+          <div class="example-by">Kevin Roose · NYT journalist</div>
+          <p class="example-desc">Built a read-later app over a break with about 12 prompts. Kept adding the pieces he wished existed — text-to-speech, video summaries, spaced-repetition emails, Kindle sync. Now uses it as his "external brain."</p>
+          <span class="example-arrow">See it →</span>
+        </a>
+        <a class="example-card" href="https://x.com/zarazhangrui/status/2043415572688629937" target="_blank" rel="noopener">
+          <div class="example-name">Tab Out</div>
+          <div class="example-by">@zarazhangrui</div>
+          <p class="example-desc">Marie Kondo for your browser tabs. Groups everything by domain, detects duplicates for batch close, and plays confetti when you finally close a tab you've been putting off.</p>
+          <span class="example-arrow">See it →</span>
+        </a>
+        <a class="example-card" href="https://x.com/yrechtman/status/2012995712867307781" target="_blank" rel="noopener">
+          <div class="example-name">Vintage fit companion</div>
+          <div class="example-by">@yrechtman · built for his wife</div>
+          <p class="example-desc">A weekend build: compares the measurements on vintage listings against her saved wardrobe, so she knows whether something will actually fit before she buys.</p>
+          <span class="example-arrow">See it →</span>
+        </a>
+        <a class="example-card" href="https://x.com/0xCharlota/status/2027402767375929570" target="_blank" rel="noopener">
+          <div class="example-name">Common Thread</div>
+          <div class="example-by">@0xCharlota · built in Figma Make</div>
+          <p class="example-desc">A multiplayer embroidery sampler — pick a thread color, choose a stitch, add your patch to a shared infinite canvas. Her line: <em>"Figma Make lets you focus on what something should feel like, not how to ship it."</em></p>
+          <span class="example-arrow">See it →</span>
+        </a>
+      </div>
+    </section>
+
     <div class="intro-note">
       <strong>You'll need</strong>
       Claude Pro or Max open in another tab. As you work through each step, copy the prompt and paste it into a Claude conversation. Fill in the fields along the way — they'll populate downstream prompts automatically.
@@ -529,6 +779,43 @@ Then tell me: which one of these feels most worth going after, and why?</div>
         btn.classList.remove('copied');
       }, 1600);
     });
+
+    // ---- Principles carousel ----
+    (function () {
+      const track = document.getElementById('carousel-track');
+      if (!track) return;
+      const slides = track.querySelectorAll('.carousel-slide');
+      const dots = document.querySelectorAll('.carousel-dots .dot');
+      const prev = document.querySelector('.carousel-prev');
+      const next = document.querySelector('.carousel-next');
+      let current = 0;
+
+      function update() {
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+        prev.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+      }
+
+      prev.addEventListener('click', () => {
+        if (current > 0) { current--; update(); }
+      });
+      next.addEventListener('click', () => {
+        if (current < slides.length - 1) { current++; update(); }
+      });
+      dots.forEach(dot => dot.addEventListener('click', () => {
+        current = parseInt(dot.dataset.index, 10);
+        update();
+      }));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowLeft' && current > 0) { current--; update(); }
+        if (e.key === 'ArrowRight' && current < slides.length - 1) { current++; update(); }
+      });
+
+      update();
+    })();
 
     // ---- Scoping form + dynamic prompts ----
     (function () {
