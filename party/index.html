@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grrls in the Loop — Party</title>
+  <meta name="description" content="A directory of resources from the Grrls in the Loop workshop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --coral: #F08080;
+      --yellow: #E8C840;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--blue-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    .container {
+      max-width: 640px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 64px 56px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--grey);
+      font-size: 16px;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      margin-top: 40px;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .day-note {
+      color: var(--grey);
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    ol {
+      list-style: none;
+      counter-reset: item;
+      margin-top: 12px;
+    }
+
+    ol li {
+      counter-increment: item;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--light-grey);
+      font-size: 20px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    ol li:last-child {
+      border-bottom: none;
+    }
+
+    ol li::before {
+      content: counter(item);
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      color: var(--black);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    ol li a {
+      color: var(--black);
+      text-decoration: none;
+      border-bottom: 2px solid var(--yellow);
+      transition: opacity 0.2s ease;
+    }
+
+    ol li a:hover {
+      opacity: 0.7;
+    }
+
+    ol li .coming-soon {
+      color: var(--grey);
+      font-weight: 400;
+      font-size: 14px;
+      margin-left: auto;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 40px 28px;
+      }
+      ol li {
+        font-size: 17px;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Grrls in the Loop</h1>
+    <p class="subtitle">Workshop resources & materials</p>
+
+    <h2>Day 1</h2>
+    <ol>
+      <li>AI overview <span class="coming-soon">coming soon</span></li>
+      <li>AI stack <span class="coming-soon">coming soon</span></li>
+      <li><a href="prompting.html">Prompting</a></li>
+      <li>Product scoping <span class="coming-soon">coming soon</span></li>
+      <li>Spec writing <span class="coming-soon">coming soon</span></li>
+      <li>Vibe coding <span class="coming-soon">coming soon</span></li>
+    </ol>
+
+    <h2>Day 2</h2>
+    <p class="day-note">TBD</p>
+  </div>
+</body>
+</html>
