@@ -375,6 +375,49 @@
       .jtbd-label { width: 60px; font-size: 10px; }
     }
 
+    /* ---- Why vibe code plank ---- */
+    .why-plank {
+      background: var(--coral-light);
+      border-radius: 20px;
+      padding: 40px 44px;
+      margin-bottom: 56px;
+      text-align: center;
+    }
+    .why-plank .plank-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b23a3a;
+      margin-bottom: 10px;
+    }
+    .why-plank h2 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .why-plank p {
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 520px;
+      margin: 0 auto;
+      color: var(--black);
+    }
+    .why-plank .tailored {
+      display: block;
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .why-plank { padding: 32px 22px; }
+      .why-plank h2 { font-size: 22px; }
+    }
+
     /* ---- Examples ---- */
     .examples {
       margin-bottom: 56px;
@@ -916,6 +959,14 @@
           <button class="carousel-nav" data-carousel-next aria-label="More examples" type="button">→</button>
         </div>
       </div>
+    </section>
+
+    <!-- Why vibe code plank -->
+    <section class="why-plank">
+      <div class="plank-eyebrow">Why vibe code?</div>
+      <h2>You get something that fits exactly one person — you.</h2>
+      <p>Most apps are built to serve many users, so they average across everyone's needs and fit no one perfectly. When you build for yourself, you only have to fit one person.</p>
+      <span class="tailored">Clothes made for you, not off the rack.</span>
     </section>
 
     <div class="intro-note">
