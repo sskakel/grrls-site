@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #e0e0e0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 40px;
+      justify-content: center;
+    }
+
+    .slide {
+      width: 1080px;
+      height: 1350px;
+      background: #ffffff;
+      border-radius: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* Slide 1: Hook */
+    .slide-hook {
+      background: #f7f7f5;
+      justify-content: center;
+      align-items: center;
+      padding: 80px;
+      text-align: center;
+    }
+
+    .slide-hook .label {
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #F08080;
+      margin-bottom: 40px;
+    }
+
+    .slide-hook h1 {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+      margin-bottom: 32px;
+    }
+
+    .slide-hook p {
+      font-size: 28px;
+      color: #6b6b6b;
+      line-height: 1.6;
+      max-width: 800px;
+    }
+
+    /* Slide 2: Scenario */
+    .slide-scenario {
+      background: #faf0c8;
+      justify-content: center;
+      padding: 80px;
+    }
+
+    .slide-scenario .role-label {
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1a1a1a;
+      opacity: 0.35;
+      margin-bottom: 40px;
+    }
+
+    .slide-scenario h2 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+      margin-bottom: 48px;
+    }
+
+    .slide-scenario .time-compare {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .slide-scenario .time-pill {
+      font-size: 28px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 100px;
+    }
+
+    .slide-scenario .time-pill.before {
+      background: rgba(0,0,0,0.1);
+      color: #6b6b6b;
+      text-decoration: line-through;
+    }
+
+    .slide-scenario .time-pill.after {
+      background: #A8E6CE;
+      color: #1a1a1a;
+    }
+
+    .slide-scenario .arrow {
+      font-size: 36px;
+      color: #1a1a1a;
+    }
+
+    /* Slide 3 & 4: Before / After */
+    .slide-list {
+      padding: 80px;
+      justify-content: flex-start;
+    }
+
+    .slide-list .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .slide-list .header h3 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .slide-list .header .time-pill {
+      font-size: 24px;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 100px;
+    }
+
+    .slide-list .header .time-pill.before {
+      background: #e8e8e8;
+      color: #6b6b6b;
+    }
+
+    .slide-list .header .time-pill.after {
+      background: #A8E6CE;
+      color: #1a1a1a;
+    }
+
+    .slide-list .role-context {
+      font-size: 20px;
+      color: #6b6b6b;
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+
+    .slide-list ol {
+      list-style: none;
+      counter-reset: step;
+      padding: 0;
+      margin: 0;
+    }
+
+    .slide-list ol li {
+      counter-increment: step;
+      font-size: 28px;
+      line-height: 1.5;
+      padding: 28px 0 28px 56px;
+      position: relative;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .slide-list ol li:last-child {
+      border-bottom: none;
+    }
+
+    .slide-list ol li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 28px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-before {
+      background: #ffffff;
+    }
+
+    .slide-before ol li {
+      color: #6b6b6b;
+    }
+
+    .slide-before ol li::before {
+      background: #e8e8e8;
+      color: #6b6b6b;
+    }
+
+    .slide-after {
+      background: #edf9f1;
+    }
+
+    .slide-after .header h3 {
+      color: #1a1a1a;
+    }
+
+    .slide-after ol li {
+      color: #1a1a1a;
+    }
+
+    .slide-after ol li::before {
+      background: #A8E6CE;
+      color: #1a1a1a;
+    }
+
+    /* Slide 5: CTA */
+    .slide-cta {
+      background: #1a1a1a;
+      justify-content: center;
+      align-items: center;
+      padding: 80px;
+      text-align: center;
+    }
+
+    .slide-cta img {
+      height: 80px;
+      margin-bottom: 48px;
+    }
+
+    .slide-cta h2 {
+      font-size: 52px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .slide-cta .details {
+      font-size: 26px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .slide-cta .btn {
+      display: inline-block;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+      background: #F08080;
+      padding: 20px 48px;
+      border-radius: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1: Hook -->
+  <div class="slide slide-hook">
+    <div class="label">Marketing</div>
+    <h1>You're already the expert. Now get more leverage.</h1>
+    <p>What changes when you learn to build with AI.</p>
+  </div>
+
+  <!-- Slide 2: Scenario -->
+  <div class="slide slide-scenario">
+    <div class="role-label">Marketing</div>
+    <h2>Your CEO just asked why a competitor's new campaign sounds exactly like your positioning.</h2>
+    <div class="time-compare">
+      <span class="time-pill before">~half a day</span>
+      <span class="arrow">→</span>
+      <span class="time-pill after">~15 min</span>
+    </div>
+  </div>
+
+  <!-- Slide 3: Before -->
+  <div class="slide slide-list slide-before">
+    <div class="header">
+      <h3>How you do it today</h3>
+      <span class="time-pill before">~half a day</span>
+    </div>
+    <div class="role-context">Your CEO just asked about a competitor's campaign...</div>
+    <ol>
+      <li>You pull up the competitor's site, scroll their LinkedIn, check their ads library. You try to piece together what they launched.</li>
+      <li>You screenshot everything, paste it next to your messaging, and squint at the overlap.</li>
+      <li>You get your team in a room to brainstorm differentiation. You leave with a whiteboard of ideas but nothing concrete.</li>
+      <li>You brief a designer on new landing page variants. You wait two days for a first draft.</li>
+      <li>You go back to the CEO with "we're working on it."</li>
+    </ol>
+  </div>
+
+  <!-- Slide 4: After -->
+  <div class="slide slide-list slide-after">
+    <div class="header">
+      <h3>What building with AI unlocks</h3>
+      <span class="time-pill after">~15 min</span>
+    </div>
+    <div class="role-context">Same scenario. Different outcome.</div>
+    <ol>
+      <li>Your system flagged this overlap three days ago, when the competitor first changed their messaging. You already knew.</li>
+      <li>It proposed three differentiation angles, each with a landing page mockup you can preview right now.</li>
+      <li>It ran a conversion estimate on each option based on your last 90 days of campaign performance - option two converts best, but option three better positions you against a second competitor.</li>
+      <li>You pick option three. Your system updates the landing page, the ad copy, and the email sequences.</li>
+      <li>You reply to the CEO with the analysis, your decision, and the reasoning behind it - before lunch.</li>
+    </ol>
+  </div>
+
+  <!-- Slide 5: CTA -->
+  <div class="slide slide-cta">
+    <img src="images/grrls_logo01.png" alt="Grrls in the Loop">
+    <h2>Two days of learning, building, and getting your hands dirty with AI.</h2>
+    <div class="details">
+      April 22-23, 2026<br>
+      Fabrik, Dumbo, Brooklyn<br>
+      grrlsintheloop.ai
+    </div>
+    <div class="btn">Get Tickets</div>
+  </div>
+
+</body>
+</html>
