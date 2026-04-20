@@ -478,6 +478,25 @@
       color: var(--grey);
       margin: 0;
     }
+    /* Stacked card variant with a secondary link */
+    .example-card--stacked .stacked-main {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .stacked-link {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--black);
+      border-bottom: 2px solid var(--yellow);
+      text-decoration: none;
+      margin-top: 12px;
+      align-self: flex-start;
+      padding-bottom: 1px;
+      transition: opacity 0.15s ease;
+    }
+    .stacked-link:hover { opacity: 0.7; }
 
     @media (max-width: 600px) {
       .examples-page { grid-template-columns: 1fr; }
@@ -997,6 +1016,22 @@
               </a>
             </div>
 
+            <div class="examples-page">
+              <a class="example-card" href="https://growth-game-simulator.lovable.app/" target="_blank" rel="noopener">
+                <div class="example-name">A Google growth simulator</div>
+                <div class="example-by">by Hilary</div>
+                <p class="example-desc">A learning tool to explore Google's growth levers. Reallocate investment across different parts of the business and see if you can beat the historical trajectory.</p>
+              </a>
+              <div class="example-card example-card--stacked">
+                <a href="https://deck-chef.lovable.app/" target="_blank" rel="noopener" class="stacked-main">
+                  <div class="example-name">Deck Chef</div>
+                  <div class="example-by">by Hilary</div>
+                  <p class="example-desc">Feedback on your presentation decks — references what good looks like, examples of good and bad, and an upload for critique on your own deck.</p>
+                </a>
+                <a href="https://docs.google.com/spreadsheets/d/1NBwcOnmNkt2o5QBRPABIu6jWELZRCgYzfMA7Q_dD0l8/edit?gid=0#gid=0" target="_blank" rel="noopener" class="stacked-link">See the upload log →</a>
+              </div>
+            </div>
+
           </div>
         </div>
         <div class="carousel-controls">
@@ -1004,6 +1039,7 @@
           <div class="carousel-dots" role="tablist">
             <button class="dot" data-carousel-dot aria-label="Examples page 1" type="button"></button>
             <button class="dot" data-carousel-dot aria-label="Examples page 2" type="button"></button>
+            <button class="dot" data-carousel-dot aria-label="Examples page 3" type="button"></button>
           </div>
           <button class="carousel-nav" data-carousel-next aria-label="More examples" type="button">→</button>
         </div>
