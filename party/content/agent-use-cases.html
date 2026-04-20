@@ -507,6 +507,63 @@
       margin: 0;
     }
 
+    /* ---- Spec prompt blocks ---- */
+    .agent-prompt {
+      margin-top: 20px;
+    }
+    .agent-prompt-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 10px;
+    }
+    .prompt {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: rgba(0,0,0,0.02);
+    }
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--grey);
+    }
+    .copy-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn.copied {
+      background: var(--mint);
+      color: var(--black);
+    }
+    .prompt-body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 14px;
+      white-space: pre-wrap;
+      color: var(--black);
+    }
+
     /* ---- Shift carousel (apps vs agents + bridge) ---- */
     .shift-carousel {
       margin-bottom: 40px;
@@ -626,7 +683,7 @@
       grid-template-columns: 1fr 1fr 1fr;
       gap: 14px;
       margin-bottom: 20px;
-      align-items: start;
+      align-items: stretch;
     }
     @media (max-width: 720px) {
       .levels { grid-template-columns: 1fr; }
@@ -910,6 +967,17 @@
         <span class="tool-pill">Apple Reminders</span>
         <span class="tool-pill">Claude</span>
       </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Want to build it? Paste into Claude.</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Spec prompt</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="prompt-body">I want to build an agent that runs every morning and scans my Gmail for school emails. It should pull out dates, deadlines, forms I need to fill out, and money I owe, then add events to my Google Calendar, create tasks in Apple Reminders, and email me a short digest. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
+        </div>
+      </div>
     </section>
 
     <!-- AGENT 2 -->
@@ -962,6 +1030,17 @@
         <span class="tool-pill">LinkedIn</span>
         <span class="tool-pill">Claude</span>
       </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Want to build it? Paste into Claude.</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Spec prompt</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="prompt-body">I want to build an agent that runs every night at 9pm, looks at tomorrow's Google Calendar, and writes a short prep doc for each meeting. For each attendee it should pull context from past emails, their LinkedIn, and recent news about their company. It should email me the prep docs overnight so I have them first thing in the morning. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
+        </div>
+      </div>
     </section>
 
     <!-- AGENT 3 -->
@@ -1013,6 +1092,17 @@
         <span class="tool-pill">Gmail</span>
         <span class="tool-pill">Claude</span>
       </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Want to build it? Paste into Claude.</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Spec prompt</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="prompt-body">I want to build an agent that runs every Monday at 7am and scans news about a list of competitors. It should check press release pages, RSS feeds, and LinkedIn for each one, filter for strategically meaningful news (launches, pricing changes, key hires, funding, M&amp;A), group by theme, and email me a ranked digest with urgent items flagged separately. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
+        </div>
+      </div>
     </section>
 
     <!-- AGENT 4 -->
@@ -1062,6 +1152,17 @@
         <span class="tool-pill">Google Docs / Notes</span>
         <span class="tool-pill">Instacart</span>
         <span class="tool-pill">Claude</span>
+      </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Want to build it? Paste into Claude.</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Spec prompt</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="prompt-body">I want to build an agent that reads my weekly meal plan doc and my recipe file, cross-references what I already have in my pantry, and builds a grouped shopping list (produce, protein, pantry). It should skip staples I likely have on hand, then add items to Instacart or text me the list so I can review and place the order. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
+        </div>
       </div>
     </section>
 
@@ -1116,6 +1217,17 @@
         <span class="tool-pill">Claude</span>
       </div>
 
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Want to build it? Paste into Claude.</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Spec prompt</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="prompt-body">I want to build an agent that runs every Thursday afternoon and pulls the last 7 days of my team's Slack channels, our project tracker tickets, and emails I've sent to stakeholders. It should draft a status update in the format: shipped, in progress, blocked, decisions made, wins worth calling out. It should deliver it as a Google Doc draft for me to edit — it should not post on its own. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
+        </div>
+      </div>
+
       <div class="takeaway">
         <strong>Pattern to notice</strong>
         Every one of these agents does the same three things: reads from somewhere, decides something, writes to somewhere. Once you see the pattern, you start spotting candidates in your own week.
@@ -1125,6 +1237,31 @@
   </div>
 
   <script>
+    // ---- Copy button (event delegation) ----
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      const body = btn.closest('.prompt').querySelector('.prompt-body');
+      const text = body.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const range = document.createRange();
+        range.selectNode(body);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        document.execCommand('copy');
+        window.getSelection().removeAllRanges();
+      }
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+
     // ---- Shift carousel ----
     (function () {
       const carousel = document.getElementById('shift-carousel');
