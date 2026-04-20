@@ -507,6 +507,89 @@
       margin: 0;
     }
 
+    /* ---- Shift carousel (apps vs agents + bridge) ---- */
+    .shift-carousel {
+      margin-bottom: 40px;
+      outline: none;
+    }
+    .shift-viewport {
+      overflow: hidden;
+      border-radius: 20px;
+    }
+    .shift-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+    .shift-slide {
+      flex: 0 0 100%;
+      min-width: 0;
+      padding: 4px;
+    }
+    /* Zero out section margins inside the carousel */
+    .shift-slide .contrast,
+    .shift-slide .bridge {
+      margin-bottom: 0;
+    }
+    .shift-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      gap: 16px;
+    }
+    .shift-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .shift-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.18);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .shift-dot:hover { background: rgba(0,0,0,0.35); }
+    .shift-dot.active {
+      background: var(--black);
+      transform: scale(1.15);
+    }
+    .shift-count {
+      font-size: 13px;
+      color: var(--grey);
+      font-variant-numeric: tabular-nums;
+      margin-left: 12px;
+    }
+    .shift-arrows {
+      display: flex;
+      gap: 8px;
+    }
+    .shift-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.12);
+      background: var(--white);
+      font-size: 18px;
+      color: var(--black);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .shift-arrow:hover:not(:disabled) {
+      background: var(--light-grey);
+      border-color: rgba(0,0,0,0.25);
+    }
+    .shift-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
     /* ---- Proactivity levels ---- */
     .proactive {
       margin-top: 80px;
@@ -536,27 +619,41 @@
     .levels {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      grid-template-rows: auto auto auto 1fr;
       gap: 14px;
       margin-bottom: 20px;
+      align-items: start;
     }
     @media (max-width: 720px) {
-      .levels {
-        grid-template-columns: 1fr;
-        grid-template-rows: none;
-      }
+      .levels { grid-template-columns: 1fr; }
     }
     .level-card {
       border-radius: 16px;
       padding: 22px 22px 24px;
-      display: grid;
-      grid-template-rows: subgrid;
-      grid-row: span 4;
-      row-gap: 0;
+      display: flex;
+      flex-direction: column;
     }
-    .level-card.manual,
+    .level-card.manual { background: var(--yellow-light); }
     .level-card.scheduled,
     .level-card.always-on { background: var(--light-grey); }
+    .level-pill {
+      margin-left: auto;
+      background: var(--black);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+    .level-cta {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      font-size: 13px;
+      color: var(--black);
+      line-height: 1.5;
+    }
     .level-header {
       display: flex;
       align-items: center;
@@ -627,37 +724,55 @@
     <h1>Agent use cases</h1>
     <p class="intro">An agent is a program that senses the world, decides what to do, and takes action — on a loop, without you. Here are five real agents broken down into the same three steps, plus the tools each one touches.</p>
 
-    <!-- APPS VS AGENTS -->
-    <section class="contrast">
-      <div class="contrast-eyebrow">The shift</div>
-      <h2 class="contrast-title">Apps vs agents</h2>
-      <div class="contrast-grid">
-        <div class="contrast-col apps">
-          <div class="contrast-label">App</div>
-          <h3>A tool you use to do something</h3>
-          <p>An app is a user interface. It gives you a clean way to work with data or systems that would otherwise be unreadable. Your email app helps you manage email. Canva lets you design. Whoop shows you your health data instead of a raw database.</p>
-        </div>
-        <div class="contrast-col agents">
-          <div class="contrast-label">Agent</div>
-          <h3>Skips the tool — just does the thing</h3>
-          <p>An agent cuts out the interface. Instead of a better way to manage your email, it handles the email. Instead of a dashboard to track competitors, it tells you what changed.</p>
+    <!-- SHIFT CAROUSEL: apps vs agents + bridge -->
+    <div class="shift-carousel" id="shift-carousel" tabindex="0" aria-label="The mental shift — swipe or use arrows">
+      <div class="shift-viewport">
+        <div class="shift-track">
+          <!-- Slide 1: Apps vs agents -->
+          <div class="shift-slide">
+            <section class="contrast">
+              <div class="contrast-eyebrow">The shift</div>
+              <h2 class="contrast-title">Apps vs agents</h2>
+              <div class="contrast-grid">
+                <div class="contrast-col apps">
+                  <div class="contrast-label">App</div>
+                  <h3>A tool you use to do something</h3>
+                  <p>An app is a user interface. It gives you a clean way to work with data or systems that would otherwise be unreadable. Your email app helps you manage email. Canva lets you design. Whoop shows you your health data instead of a raw database.</p>
+                </div>
+                <div class="contrast-col agents">
+                  <div class="contrast-label">Agent</div>
+                  <h3>Skips the tool — just does the thing</h3>
+                  <p>An agent cuts out the interface. Instead of a better way to manage your email, it handles the email. Instead of a dashboard to track competitors, it tells you what changed.</p>
+                </div>
+              </div>
+              <p class="contrast-closing">This is a real shift from how we're used to thinking about software. For a lot of tasks, the answer isn't "build me an app to do this." It's "just get this done." Apps are a means — often you only wanted the end. Nan Yu puts it well in <a href="https://thenanyu.com/skip-to-the-end.html" target="_blank" rel="noopener">Skip to the End</a>: don't make drills or shovels, make holes.</p>
+            </section>
+          </div>
+
+          <!-- Slide 2: Yesterday → today -->
+          <div class="shift-slide">
+            <section class="bridge">
+              <div class="bridge-eyebrow">From yesterday to today</div>
+              <h3 class="bridge-title">You've already been using agents</h3>
+              <p>In Lovable yesterday, you described what you wanted and it wrote the code, deployed it, and fixed its own errors. You saw a chat window — under the hood, that was a coding agent.</p>
+              <p>Today you'll use Claude Code, another coding agent. Same idea, just more direct — you're sitting closer to the engine. The shift is in what you're building <em>with</em> it:</p>
+              <ul class="bridge-list">
+                <li><strong>Yesterday:</strong> used an agent to build <strong>an app</strong> — a tool someone would use.</li>
+                <li><strong>Today:</strong> use an agent to build <strong>another agent</strong> — a thing that just does the job.</li>
+              </ul>
+              <p class="bridge-closing">You've been using agents the whole time. Today we stop using the ones someone else built and start building our own.</p>
+            </section>
+          </div>
         </div>
       </div>
-      <p class="contrast-closing">This is a real shift from how we're used to thinking about software. For a lot of tasks, the answer isn't "build me an app to do this." It's "just get this done." Apps are a means — often you only wanted the end. Nan Yu puts it well in <a href="https://thenanyu.com/skip-to-the-end.html" target="_blank" rel="noopener">Skip to the End</a>: don't make drills or shovels, make holes.</p>
-    </section>
-
-    <!-- BRIDGE: yesterday → today -->
-    <section class="bridge">
-      <div class="bridge-eyebrow">From yesterday to today</div>
-      <h3 class="bridge-title">You've already been using agents</h3>
-      <p>In Lovable yesterday, you described what you wanted and it wrote the code, deployed it, and fixed its own errors. You saw a chat window — under the hood, that was a coding agent.</p>
-      <p>Today you'll use Claude Code, another coding agent. Same idea, just more direct — you're sitting closer to the engine. The shift is in what you're building <em>with</em> it:</p>
-      <ul class="bridge-list">
-        <li><strong>Yesterday:</strong> used an agent to build <strong>an app</strong> — a tool someone would use.</li>
-        <li><strong>Today:</strong> use an agent to build <strong>another agent</strong> — a thing that just does the job.</li>
-      </ul>
-      <p class="bridge-closing">You've been using agents the whole time. Today we stop using the ones someone else built and start building our own.</p>
-    </section>
+      <div class="shift-controls">
+        <div class="shift-dots" id="shift-dots" role="tablist" aria-label="Slide navigation"></div>
+        <div class="shift-arrows">
+          <button class="shift-arrow" id="shift-prev" type="button" aria-label="Previous slide">‹</button>
+          <button class="shift-arrow" id="shift-next" type="button" aria-label="Next slide">›</button>
+        </div>
+      </div>
+    </div>
 
     <div class="framework">
       <div class="framework-title">The framework</div>
@@ -959,6 +1074,7 @@
           <div class="level-header">
             <div class="level-num">1</div>
             <div class="level-label">Manual</div>
+            <span class="level-pill">Start here</span>
           </div>
           <div class="level-name">You run it yourself</div>
           <p class="level-what">A slash command or prompt you fire off when you want it. Something like "run my morning briefing" right when you need it.</p>
@@ -967,6 +1083,7 @@
             <li>Easy to change and iterate</li>
             <li>You control exactly when it runs</li>
           </ul>
+          <p class="level-cta"><strong>Our recommendation.</strong> Run manually first — automate only once you'd miss it on a day it doesn't run.</p>
         </div>
 
         <div class="level-card scheduled">
@@ -998,11 +1115,70 @@
         </div>
       </div>
 
-      <div class="takeaway">
-        <strong>Our recommendation: start with Level 1</strong>
-        It's tempting to jump straight to "make it run itself," but the first few runs always need tweaking — what it senses, what it decides, what format it produces. Run it manually a handful of times and find out whether it's actually useful. When you notice you miss it on a day it doesn't run, <em>that's</em> the signal to automate it.
-      </div>
     </section>
   </div>
+
+  <script>
+    // ---- Shift carousel ----
+    (function () {
+      const carousel = document.getElementById('shift-carousel');
+      if (!carousel) return;
+      const track = carousel.querySelector('.shift-track');
+      const slides = track.querySelectorAll('.shift-slide');
+      const prevBtn = document.getElementById('shift-prev');
+      const nextBtn = document.getElementById('shift-next');
+      const dotsContainer = document.getElementById('shift-dots');
+      let index = 0;
+
+      // Build dots
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'shift-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+      });
+      const dots = dotsContainer.querySelectorAll('.shift-dot');
+
+      function update() {
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === slides.length - 1;
+      }
+      function goTo(i) {
+        index = Math.max(0, Math.min(slides.length - 1, i));
+        update();
+      }
+
+      prevBtn.addEventListener('click', () => goTo(index - 1));
+      nextBtn.addEventListener('click', () => goTo(index + 1));
+
+      carousel.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { goTo(index - 1); }
+        else if (e.key === 'ArrowRight') { goTo(index + 1); }
+      });
+
+      // Touch swipe
+      let touchStartX = 0;
+      let touchDeltaX = 0;
+      track.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchDeltaX = 0;
+      }, { passive: true });
+      track.addEventListener('touchmove', (e) => {
+        touchDeltaX = e.touches[0].clientX - touchStartX;
+      }, { passive: true });
+      track.addEventListener('touchend', () => {
+        if (Math.abs(touchDeltaX) > 50) {
+          goTo(touchDeltaX < 0 ? index + 1 : index - 1);
+        }
+      });
+
+      update();
+    })();
+  </script>
 </body>
 </html>
