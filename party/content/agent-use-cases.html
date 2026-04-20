@@ -391,6 +391,232 @@
     @media (max-width: 600px) {
       .container { padding: 40px 28px; }
     }
+
+    /* ---- Apps vs agents contrast ---- */
+    .contrast {
+      margin-bottom: 40px;
+    }
+    .contrast-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 10px;
+    }
+    .contrast-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) {
+      .contrast-grid { grid-template-columns: 1fr; }
+    }
+    .contrast-col {
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .contrast-col.apps { background: var(--coral-light); }
+    .contrast-col.agents { background: var(--mint-light); }
+    .contrast-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .contrast-col.apps .contrast-label { color: #b23a3a; }
+    .contrast-col.agents .contrast-label { color: #2e7d58; }
+    .contrast-col h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .contrast-col p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--black);
+      margin: 0;
+    }
+    .contrast-closing {
+      font-size: 15px;
+      color: var(--grey);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .contrast-closing a {
+      color: var(--black);
+      border-bottom: 1px solid var(--yellow);
+      text-decoration: none;
+    }
+    .contrast-closing a:hover { opacity: 0.7; }
+
+    /* ---- Bridge section (yesterday → today) ---- */
+    .bridge {
+      background: var(--blue-light);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 40px;
+    }
+    .bridge-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 8px;
+    }
+    .bridge-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .bridge p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .bridge-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 16px;
+    }
+    .bridge-list li {
+      font-size: 15px;
+      line-height: 1.55;
+      padding: 12px 18px;
+      background: var(--white);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .bridge-list li:last-child { margin-bottom: 0; }
+    .bridge-closing {
+      font-size: 15px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* ---- Proactivity levels ---- */
+    .proactive {
+      margin-top: 64px;
+      padding-top: 56px;
+      border-top: 1px solid var(--light-grey);
+    }
+    .proactive-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 8px;
+    }
+    .proactive-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .proactive-intro {
+      font-size: 16px;
+      color: var(--grey);
+      margin-bottom: 24px;
+    }
+    .levels {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto auto 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) {
+      .levels {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+      }
+    }
+    .level-card {
+      border-radius: 16px;
+      padding: 22px 22px 24px;
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 4;
+      row-gap: 0;
+    }
+    .level-card.manual { background: var(--mint-light); }
+    .level-card.scheduled { background: var(--yellow-light); }
+    .level-card.always-on { background: var(--blue-light); }
+    .level-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .level-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .level-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+    .level-name {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .level-what {
+      font-size: 13px;
+      color: var(--grey);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .level-notes {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .level-notes li {
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 3px 0 3px 14px;
+      position: relative;
+    }
+    .level-notes li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.35;
+    }
   </style>
 </head>
 <body>
@@ -400,6 +626,38 @@
     <div class="eyebrow">Day 2 · Module</div>
     <h1>Agent use cases</h1>
     <p class="intro">An agent is a program that senses the world, decides what to do, and takes action — on a loop, without you. Here are five real agents broken down into the same three steps, plus the tools each one touches.</p>
+
+    <!-- APPS VS AGENTS -->
+    <section class="contrast">
+      <div class="contrast-eyebrow">The shift</div>
+      <h2 class="contrast-title">Apps vs agents</h2>
+      <div class="contrast-grid">
+        <div class="contrast-col apps">
+          <div class="contrast-label">App</div>
+          <h3>A tool you use to do something</h3>
+          <p>An app is a user interface. It gives you a clean way to work with data or systems that would otherwise be unreadable. Your email app helps you manage email. Canva lets you design. Whoop shows you your health data instead of a raw database.</p>
+        </div>
+        <div class="contrast-col agents">
+          <div class="contrast-label">Agent</div>
+          <h3>Skips the tool — just does the thing</h3>
+          <p>An agent cuts out the interface. Instead of a better way to manage your email, it handles the email. Instead of a dashboard to track competitors, it tells you what changed.</p>
+        </div>
+      </div>
+      <p class="contrast-closing">This is a real shift from how we're used to thinking about software. For a lot of tasks, the answer isn't "build me an app to do this." It's "just get this done." Apps are a means — often you only wanted the end. Nan Yu puts it well in <a href="https://thenanyu.com/skip-to-the-end.html" target="_blank" rel="noopener">Skip to the End</a>: don't make drills or shovels, make holes.</p>
+    </section>
+
+    <!-- BRIDGE: yesterday → today -->
+    <section class="bridge">
+      <div class="bridge-eyebrow">From yesterday to today</div>
+      <h3 class="bridge-title">You've already been using agents</h3>
+      <p>In Lovable yesterday, you described what you wanted and it wrote the code, deployed it, and fixed its own errors. You saw a chat window — under the hood, that was a coding agent.</p>
+      <p>Today you'll use Claude Code, another coding agent. Same idea, just more direct — you're sitting closer to the engine. The shift is in what you're building <em>with</em> it:</p>
+      <ul class="bridge-list">
+        <li><strong>Yesterday:</strong> used an agent to build <strong>an app</strong> — a tool someone would use.</li>
+        <li><strong>Today:</strong> use an agent to build <strong>another agent</strong> — a thing that just does the job.</li>
+      </ul>
+      <p class="bridge-closing">You've been using agents the whole time. Today we stop using the ones someone else built and start building our own.</p>
+    </section>
 
     <div class="framework">
       <div class="framework-title">The framework</div>
@@ -687,6 +945,62 @@
       <div class="takeaway">
         <strong>Pattern to notice</strong>
         Every one of these agents does the same three things: reads from somewhere, decides something, writes to somewhere. Once you see the pattern, you start spotting candidates in your own week.
+      </div>
+    </section>
+
+    <!-- PROACTIVITY -->
+    <section class="proactive">
+      <div class="proactive-eyebrow">One more decision</div>
+      <h2 class="proactive-title">How proactive should your agent be?</h2>
+      <p class="proactive-intro">Every agent needs a trigger — something that tells it to start. You have three options, from "you push a button" to "it runs without you."</p>
+
+      <div class="levels">
+        <div class="level-card manual">
+          <div class="level-header">
+            <div class="level-num">1</div>
+            <div class="level-label">Manual</div>
+          </div>
+          <div class="level-name">You run it yourself</div>
+          <p class="level-what">A slash command or prompt you fire off when you want it. Something like "run my morning briefing" right when you need it.</p>
+          <ul class="level-notes">
+            <li>Works anytime you open Claude Code</li>
+            <li>Easy to change and iterate</li>
+            <li>You control exactly when it runs</li>
+          </ul>
+        </div>
+
+        <div class="level-card scheduled">
+          <div class="level-header">
+            <div class="level-num">2</div>
+            <div class="level-label">Scheduled</div>
+          </div>
+          <div class="level-name">Cron job on your computer</div>
+          <p class="level-what">A schedule you set — "every weekday at 7am." The catch: your computer has to be on and awake at that time.</p>
+          <ul class="level-notes">
+            <li>Runs while your laptop is open</li>
+            <li>Won't fire if it's closed or asleep</li>
+            <li>Works best for schedules that match your working hours</li>
+          </ul>
+        </div>
+
+        <div class="level-card always-on">
+          <div class="level-header">
+            <div class="level-num">3</div>
+            <div class="level-label">Always-on</div>
+          </div>
+          <div class="level-name">Dedicated machine or cloud</div>
+          <p class="level-what">A Mac mini at home, or a cloud server. Always running, so the agent can fire overnight or while you're away.</p>
+          <ul class="level-notes">
+            <li>Runs anytime, anywhere</li>
+            <li>More setup and maintenance</li>
+            <li>Worth it only for agents you've proven</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>Our recommendation: start with Level 1</strong>
+        It's tempting to jump straight to "make it run itself," but the first few runs always need tweaking — what it senses, what it decides, what format it produces. Run it manually a handful of times and find out whether it's actually useful. When you notice you miss it on a day it doesn't run, <em>that's</em> the signal to automate it.
       </div>
     </section>
   </div>
