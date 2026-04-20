@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon-180.png">
+  <title>How to write a product spec — Grrls in the Loop</title>
+  <meta name="description" content="Before you build anything, write a spec. A module from the Grrls in the Loop workshop.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --mint-light: #d8f5e7;
+      --coral: #F08080;
+      --coral-light: #fce4e4;
+      --yellow: #E8C840;
+      --yellow-light: #faf0c8;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--blue-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 64px 56px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--grey); font-size: 14px;
+      text-decoration: none; margin-bottom: 32px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--black); }
+
+    .eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px); font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 16px; line-height: 1.15;
+    }
+
+    .intro { font-size: 18px; color: var(--grey); margin-bottom: 48px; line-height: 1.6; }
+
+    p { font-size: 16px; margin-bottom: 16px; line-height: 1.6; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ---- Steps ---- */
+    .step {
+      border-top: 1px solid var(--light-grey);
+      padding-top: 56px;
+      margin-top: 56px;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--black); color: var(--white);
+      font-size: 14px; font-weight: 700; margin-bottom: 16px;
+    }
+    .step h2 {
+      font-size: 26px; font-weight: 700;
+      letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.2;
+    }
+    .step > .step-desc {
+      font-size: 16px; color: var(--grey); margin-bottom: 28px; line-height: 1.6;
+    }
+
+    /* ---- Activity (demo section) ---- */
+    .activity {
+      background: var(--light-grey);
+      border-radius: 16px; padding: 24px 28px; margin-bottom: 20px;
+    }
+    .activity-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 14px;
+    }
+    .activity-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+    .activity-steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+    .activity-steps li .n {
+      min-width: 26px; height: 26px; border-radius: 50%;
+      background: var(--white); color: var(--black);
+      font-size: 12px; font-weight: 700; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .activity-steps li span { padding-top: 3px; }
+
+    /* ---- Debrief ---- */
+    .debrief {
+      background: var(--coral-light);
+      border-radius: 14px; padding: 20px 24px; margin-top: 20px;
+    }
+    .debrief-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #b23a3a; margin-bottom: 10px;
+    }
+    .debrief p { font-size: 15px; color: var(--black); margin-bottom: 10px; }
+
+    /* ---- Type cards ---- */
+    .type-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin: 24px 0;
+    }
+    @media (max-width: 560px) { .type-grid { grid-template-columns: 1fr; } }
+    .type-card { border-radius: 14px; padding: 20px 22px; }
+    .type-card.t1 { background: var(--mint-light); }
+    .type-card.t2 { background: var(--yellow-light); }
+    .type-card-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .type-card.t1 .type-card-label { color: #2e7d58; }
+    .type-card.t2 .type-card-label { color: #8a6f1c; }
+    .type-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .type-card p { font-size: 13px; color: var(--black); margin-bottom: 6px; line-height: 1.5; }
+    .type-card ul { list-style: none; padding: 0; margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .type-card ul li { font-size: 13px; color: var(--grey); padding-left: 12px; position: relative; }
+    .type-card ul li::before { content: "·"; position: absolute; left: 0; }
+
+    /* ---- Key insight ---- */
+    .insight {
+      background: var(--black); color: var(--white);
+      border-radius: 16px; padding: 24px 28px; margin: 4px 0 0;
+    }
+    .insight-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px;
+    }
+    .insight p { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.8); margin-bottom: 8px; }
+    .insight p:last-child { margin-bottom: 0; }
+    .insight strong { color: var(--white); }
+
+    /* ---- Prompt block ---- */
+    .prompt-group-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--grey); margin: 28px 0 10px;
+    }
+    .prompt { background: var(--white); border-radius: 12px; border: 1px solid rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 16px; }
+    .prompt-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: rgba(0,0,0,0.02);
+    }
+    .prompt-label { font-size: 12px; font-weight: 600; color: var(--grey); }
+    .copy-btn {
+      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+      background: var(--black); color: var(--white); border: none;
+      padding: 6px 12px; border-radius: 100px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn.copied { background: var(--mint); color: var(--black); }
+    .prompt-body {
+      font-family: 'JetBrains Mono', monospace; font-size: 13px;
+      line-height: 1.65; padding: 16px; white-space: pre-wrap; color: var(--black);
+    }
+
+    /* ---- Milestone ---- */
+    .milestone {
+      background: var(--yellow-light);
+      border-left: 4px solid var(--yellow);
+      border-radius: 8px; padding: 16px 20px; margin-top: 28px;
+    }
+    .milestone-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 6px;
+    }
+    .milestone p { font-size: 15px; color: var(--black); margin: 0; }
+
+    @media (max-width: 600px) {
+      .container { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/party/" class="back-link">← Back to resources</a>
+
+    <div class="eyebrow">Day 1 · Session</div>
+    <h1>How to write a product spec</h1>
+    <p class="intro">AI builds exactly what you describe. Vague in, generic out. This session is about learning to describe precisely what you want — before you write a single line of code.</p>
+
+    <!-- ==================== SECTION 1 ==================== -->
+    <section class="step" id="no-spec">
+      <div class="step-num">1</div>
+      <h2>See what happens without one</h2>
+      <p class="step-desc">Before we write a spec, let's watch what AI does when you don't give it one.</p>
+
+      <div class="activity">
+        <div class="activity-label">Try this</div>
+        <ol class="activity-steps">
+          <li><span class="n">1</span><span>Create a <a href="https://lovable.dev" target="_blank" style="color:var(--black);">Lovable</a> account if you don't have one</span></li>
+          <li><span class="n">2</span><span>Start a new project and paste the prompt below</span></li>
+          <li><span class="n">3</span><span>Look at what it built</span></li>
+        </ol>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Paste into Lovable</span>
+          <button class="copy-btn" id="copy-vague">Copy</button>
+        </div>
+        <div class="prompt-body" id="vague-prompt">Build me a page that teaches my team how to make better slides</div>
+      </div>
+
+      <div class="debrief">
+        <div class="debrief-label">What you'll notice</div>
+        <p>It looks polished. It's totally useless. Nothing specific to your team's actual problems. No way to give feedback. No way to track progress. It's a poster, not a tool.</p>
+        <p>This is the same lesson from Sessions 1 and 2: the quality of the output is determined by the quality of the input. <strong>See the example →</strong> <a href="#" style="color:var(--black);">[Unspecified Deck Chef]</a></p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2 ==================== -->
+    <section class="step" id="what-building">
+      <div class="step-num">2</div>
+      <h2>What are you actually building?</h2>
+      <p class="step-desc">There are two different things you can build with AI. Before you spec anything, know which one you're making.</p>
+
+      <div class="type-grid">
+        <div class="type-card t1">
+          <div class="type-card-label">Type 1</div>
+          <h3>Built with AI, no AI inside</h3>
+          <p>A real software tool with a clear UI. AI built the code — but no AI runs when someone uses the tool. The intelligence is in what you put into it.</p>
+          <ul>
+            <li>A personal website</li>
+            <li>An event page that sells tickets</li>
+            <li>A team onboarding hub</li>
+          </ul>
+        </div>
+        <div class="type-card t2">
+          <div class="type-card-label">Type 2</div>
+          <h3>An AI product</h3>
+          <p>The app itself uses AI as the intelligence layer. Something happens inside the tool that a static page couldn't do.</p>
+          <ul>
+            <li>A checklist that auto-generates Slack updates</li>
+            <li>A form that analyzes input and returns feedback</li>
+            <li>A tool that connects to your data and decides what to flag</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">The move</div>
+        <p>Start with Type 1. Get the core experience right first. You can always add AI later — and you'll make far better decisions about <em>where</em> to add it once you've seen the app work without it.</p>
+        <p>The most common mistake is skipping straight to Type 2 and then getting stuck on the AI before the basic tool even makes sense.</p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3 ==================== -->
+    <section class="step" id="write-spec">
+      <div class="step-num">3</div>
+      <h2>Write your spec</h2>
+      <p class="step-desc">Two steps. The first finds the simplest version of your idea — no AI, just the core experience. The second turns that into a spec you can paste straight into Lovable.</p>
+
+      <div class="prompt-group-label">Step 1 — Find your simplest version</div>
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Paste into Claude</span>
+          <button class="copy-btn" data-prompt="step1">Copy</button>
+        </div>
+        <div class="prompt-body">I want to build a web app. Here's my idea:
+
+[PASTE YOUR IDEA IN 2–3 SENTENCES]
+
+Help me find the simplest possible version of this — a functional web app with no AI features.
+
+Tell me:
+1. What are the 2–3 core jobs this app needs to do for the user?
+2. What are the main sections or screens?
+3. What does a user input, and what do they get back?
+4. What would make this feel complete and useful at V1, even if it's simple?
+
+Don't add AI features yet. Focus on the core experience.</div>
+      </div>
+
+      <div class="prompt-group-label">Step 2 — Write the full spec</div>
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Paste into Claude (same conversation)</span>
+          <button class="copy-btn" data-prompt="step2">Copy</button>
+        </div>
+        <div class="prompt-body">Now help me write a product spec for this app. Use the simplified version we just defined.
+
+My app idea: [PASTE YOUR IDEA]
+Core jobs it does: [PASTE FROM STEP 1]
+Main sections: [PASTE FROM STEP 1]
+
+Write a spec with these sections:
+- App name + one-sentence description
+- Who it's for and what problem it solves
+- Core features (keep it to 5 or fewer for V1)
+- What the user sees on each screen
+- What they input and what they get back
+- What's explicitly out of scope for V1
+
+Be specific. Avoid vague goals like "intuitive" or "easy to use." Describe what the app actually does.</div>
+      </div>
+
+      <div class="milestone">
+        <div class="milestone-label">You're done when</div>
+        <p>You can read your spec out loud and someone else could build exactly what you mean.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    async function copyText(text, btn) {
+      try { await navigator.clipboard.writeText(text); } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!'; btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
+    }
+
+    document.getElementById('copy-vague').addEventListener('click', () =>
+      copyText(document.getElementById('vague-prompt').textContent, document.getElementById('copy-vague')));
+
+    document.querySelectorAll('.copy-btn[data-prompt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const body = btn.closest('.prompt').querySelector('.prompt-body');
+        copyText(body.textContent, btn);
+      });
+    });
+  </script>
+</body>
+</html>
