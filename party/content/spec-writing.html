@@ -80,8 +80,16 @@
       font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--grey); margin-bottom: 14px;
     }
-    .agenda-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-    .agenda-list li { display: flex; gap: 12px; align-items: center; font-size: 15px; font-weight: 500; }
+    .agenda-list { list-style: none; padding: 0; display: flex; flex-direction: column; }
+    .agenda-list li { border-top: 1px solid rgba(0,0,0,0.07); }
+    .agenda-list li:first-child { border-top: none; }
+    .agenda-list li a {
+      display: flex; gap: 12px; align-items: center;
+      padding: 11px 0; text-decoration: none; color: var(--black);
+      font-size: 15px; font-weight: 500;
+      transition: opacity 0.15s ease;
+    }
+    .agenda-list li a:hover { opacity: 0.6; }
     .agenda-list li .n {
       min-width: 26px; height: 26px; border-radius: 50%;
       background: var(--black); color: var(--white);
@@ -339,9 +347,9 @@
     <div class="agenda">
       <div class="agenda-label">Today's session</div>
       <ol class="agenda-list">
-        <li><span class="n">1</span>Create a Lovable account</li>
-        <li><span class="n">2</span>Try the unspecified version</li>
-        <li><span class="n">3</span>Write your spec</li>
+        <li><a href="#step-1"><span class="n">1</span>Create a Lovable account</a></li>
+        <li><a href="#step-2"><span class="n">2</span>Try the unspecified version</a></li>
+        <li><a href="#step-3"><span class="n">3</span>Write your spec</a></li>
       </ol>
     </div>
 
@@ -369,7 +377,7 @@
     </details>
 
     <!-- ==================== STEP 2 ==================== -->
-    <details class="step" id="step-2" open>
+    <details class="step" id="step-2">
       <summary>
         <span class="step-num">2</span>
         <h2>Try the unspecified version</h2>
@@ -481,7 +489,7 @@
     </section>
 
     <!-- ==================== STEP 3 ==================== -->
-    <details class="step" id="step-3" open>
+    <details class="step" id="step-3">
       <summary>
         <span class="step-num">3</span>
         <h2>Write your spec</h2>
@@ -627,6 +635,25 @@ Be specific. Avoid vague phrases like "intuitive" or "easy to use" — describe 
     scopeInput.addEventListener('input', () => sessionStorage.setItem('spec-scope', scopeInput.value));
 
     renderAll();
+
+    // ---- Agenda links: open step + scroll ----
+    document.querySelectorAll('.agenda-list a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const id = link.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) {
+          if (target.tagName === 'DETAILS') target.open = true;
+          setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 10);
+        }
+      });
+    });
+
+    // ---- Hash on load: open target step ----
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target && target.tagName === 'DETAILS') target.open = true;
+    }
   </script>
 </body>
 </html>

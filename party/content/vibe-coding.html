@@ -80,7 +80,34 @@
       letter-spacing: -0.02em; margin-bottom: 16px; line-height: 1.15;
     }
 
-    .intro { font-size: 18px; color: var(--grey); margin-bottom: 48px; line-height: 1.6; }
+    .intro { font-size: 18px; color: var(--grey); margin-bottom: 32px; line-height: 1.6; }
+
+    /* ---- Agenda ---- */
+    .agenda {
+      background: var(--light-grey);
+      border-radius: 16px; padding: 24px 28px; margin-bottom: 48px;
+    }
+    .agenda-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 16px;
+    }
+    .agenda-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0; }
+    .agenda-list li { border-top: 1px solid rgba(0,0,0,0.07); }
+    .agenda-list li:first-child { border-top: none; }
+    .agenda-list li a {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 0; text-decoration: none; color: var(--black);
+      transition: opacity 0.15s ease;
+    }
+    .agenda-list li a:hover { opacity: 0.6; }
+    .agenda-n {
+      min-width: 26px; height: 26px; border-radius: 50%;
+      background: var(--white); color: var(--black);
+      font-size: 12px; font-weight: 700; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .agenda-list li a strong { font-size: 15px; font-weight: 600; }
 
     p { font-size: 16px; margin-bottom: 16px; line-height: 1.6; }
     p:last-child { margin-bottom: 0; }
@@ -88,12 +115,24 @@
     /* ---- Session dividers ---- */
     .session {
       border-top: 1px solid var(--light-grey);
-      padding-top: 56px;
-      margin-top: 56px;
+      padding-top: 48px;
+      margin-top: 48px;
     }
+
+    /* ---- Collapsible details ---- */
+    .session-details { width: 100%; }
+    .session-details > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 12px;
+      user-select: none; outline: none;
+    }
+    .session-details > summary::-webkit-details-marker { display: none; }
+    .session-summary-main { flex: 1; min-width: 0; }
     .session-tag {
       display: inline-flex; align-items: center;
-      gap: 8px; margin-bottom: 16px;
+      gap: 8px; margin-bottom: 12px;
     }
     .session-num {
       display: inline-flex; align-items: center; justify-content: center;
@@ -105,11 +144,23 @@
       font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
       text-transform: uppercase; color: var(--grey);
     }
-    .session h2 {
+    .session-details h2 {
       font-size: 26px; font-weight: 700;
-      letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.2;
+      letter-spacing: -0.015em; margin-bottom: 0; line-height: 1.2;
     }
-    .session > .session-desc {
+    .chevron {
+      width: 32px; height: 32px; flex-shrink: 0;
+      background: var(--light-grey); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--grey); margin-top: 4px;
+      transition: transform 0.2s ease, background 0.15s ease;
+    }
+    .session-details[open] .chevron { transform: rotate(180deg); }
+    .session-details > summary:hover .chevron { background: #ebebea; }
+    .session-body {
+      padding-top: 16px;
+    }
+    .session-body .session-desc {
       font-size: 16px; color: var(--grey); margin-bottom: 32px; line-height: 1.6;
     }
 
@@ -206,89 +257,130 @@
 
     <div class="eyebrow">Day 1 · Module</div>
     <h1>Vibe coding</h1>
-    <p class="intro">Your spec is written. Now it's time to build — and then make it good. Three sessions: get it working, make it beautiful, add the intelligence layer.</p>
+    <p class="intro">Your spec is written. Now it's time to build — and then make it good.</p>
+
+    <div class="agenda">
+      <div class="agenda-label">In this module</div>
+      <ol class="agenda-list">
+        <li><a href="#v1"><span class="agenda-n">1</span><strong>Build your V1</strong></a></li>
+        <li><a href="#iterate"><span class="agenda-n">2</span><strong>Iterate</strong></a></li>
+        <li><a href="#design"><span class="agenda-n">3</span><strong>Design &amp; refine</strong></a></li>
+        <li><a href="#intelligence"><span class="agenda-n">4</span><strong>Add the intelligence layer</strong></a></li>
+      </ol>
+    </div>
 
     <!-- ==================== SESSION 1 ==================== -->
     <section class="session" id="v1">
-      <div class="session-tag">
-        <div class="session-num">1</div>
-        <span class="session-label">Session 1</span>
-      </div>
-      <h2>Build your V1</h2>
-      <p class="session-desc">The goal here is one thing: get something working. Don't worry about how it looks. Don't try to make it perfect. Just get a functional version in front of you so you can see what you actually built.</p>
-
-      <div class="step-label">Step 1 — Convert your spec into a build prompt</div>
-      <div class="prompt">
-        <div class="prompt-header">
-          <span class="prompt-label">Paste into Claude</span>
-          <button class="copy-btn" data-prompt="s1-step1">Copy</button>
+      <details class="session-details" open>
+      <summary>
+        <div class="session-summary-main">
+          <div class="session-tag">
+            <div class="session-num">1</div>
+            <span class="session-label">Step 1</span>
+          </div>
+          <h2>Build your V1</h2>
         </div>
-        <div class="prompt-body">I have a product spec for a web app. I want to turn it into a build prompt for Lovable — a vibe coding tool that generates a full React app from a single prompt.
+        <span class="chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </summary>
+      <div class="session-body">
+      <p class="session-desc">The goal is one thing: get something working. Take the spec you wrote in the last session and paste it directly into Lovable. Don't rewrite it, don't summarize it — just drop it in as-is.</p>
 
-Here's my spec:
-[PASTE YOUR SPEC HERE]
-
-Write me a Lovable build prompt that:
-- Describes the app clearly in plain English
-- Lists every screen and what the user can do on it
-- Describes what the user inputs and what they get back
-- Specifies the visual tone (clean, minimal, professional — not flashy)
-- Does NOT include any AI features — just the core product
-
-Keep it concrete. Lovable does best with specific descriptions, not abstract goals.</div>
-      </div>
-
-      <div class="step-label">Step 2 — Paste into Lovable and build</div>
       <div class="activity">
         <div class="activity-label">Do this</div>
         <ol class="activity-steps">
           <li><span class="n">1</span><span>Open <a href="https://lovable.dev" target="_blank" style="color:var(--black); border-bottom: 1px solid var(--yellow);">Lovable</a> and start a new project</span></li>
-          <li><span class="n">2</span><span>Paste the build prompt Claude wrote you and hit generate</span></li>
+          <li><span class="n">2</span><span>Paste your spec directly into the prompt box and hit generate</span></li>
           <li><span class="n">3</span><span>When it's done, click through the app. Don't touch anything yet — just look.</span></li>
-          <li><span class="n">4</span><span>Check: does it do the core job? Does anything feel fundamentally wrong?</span></li>
+          <li><span class="n">4</span><span>Write down 3–5 observations. What's working? What's missing? What feels wrong?</span></li>
         </ol>
       </div>
 
       <div class="debrief">
         <div class="debrief-label">What you're looking for</div>
-        <p>You're not reviewing the design. You're asking: does this do the thing? Can a user do the core job the spec describes? Are the main screens there?</p>
-        <p>If yes: great. Move to Step 3. If no: that's useful information. Note what's missing — you'll fix it in your feedback prompt.</p>
-      </div>
-
-      <div class="step-label">Step 3 — Write your first round of feedback</div>
-      <div class="prompt">
-        <div class="prompt-header">
-          <span class="prompt-label">Paste into Claude</span>
-          <button class="copy-btn" data-prompt="s1-step3">Copy</button>
-        </div>
-        <div class="prompt-body">I built a V1 of my app in Lovable and I need to give it feedback. Help me write a focused, specific prompt I can paste back into Lovable to fix what's wrong.
-
-Here's what my spec says the app should do:
-[PASTE CORE FEATURES FROM YOUR SPEC]
-
-Here's what I noticed when I clicked through:
-[WRITE 3–5 OBSERVATIONS — WHAT'S MISSING, WRONG, OR CONFUSING]
-
-Write a Lovable prompt that:
-- Fixes the functional issues first (things that don't work or are missing)
-- Doesn't touch the visual design yet
-- Is specific — "add a button that does X" not "make it better"
-- Doesn't try to fix everything at once — pick the top 3 most important things</div>
+        <p>Don't judge the design. Ask: does this do the core job? Can a user do the thing the spec describes? Are the main screens there?</p>
+        <p>It will be imperfect. That's the point. You now have something real to react to — which is far more useful than a blank page.</p>
       </div>
 
       <div class="milestone">
-        <div class="milestone-label">Milestone 1</div>
-        <p>A functional wireframe — it does the thing, even if it's ugly.</p>
+        <div class="milestone-label">You're done when</div>
+        <p>You have a working V1 and a list of observations. Keep them close — you'll need them for the next step.</p>
       </div>
+      </div><!-- /session-body -->
+      </details>
+    </section>
+
+    <!-- ==================== SESSION 2 / ITERATE ==================== -->
+    <section class="session" id="iterate">
+      <details class="session-details">
+      <summary>
+        <div class="session-summary-main">
+          <div class="session-tag">
+            <div class="session-num">2</div>
+            <span class="session-label">Step 2</span>
+          </div>
+          <h2>Iterate</h2>
+        </div>
+        <span class="chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </summary>
+      <div class="session-body">
+      <p class="session-desc">You will not get it right on the first build. That's not a failure — that's the process. The skill isn't building a perfect V1. It's knowing how to give good feedback and turn it into specific, actionable instructions for Lovable.</p>
+
+      <div class="insight">
+        <div class="insight-label">The iteration loop</div>
+        <p>Vibe coding works best in tight loops: observe → articulate → fix → repeat. The mistake most people make is trying to fix everything at once, or giving Lovable vague direction like "make it better." <strong>Specific beats comprehensive every time.</strong></p>
+        <p>The prompts below give you a two-step process: first, bring your raw observations to Claude and get structured feedback. Then take that structured feedback and have Claude write the Lovable prompt for you.</p>
+      </div>
+
+      <div class="step-label">Step 1 — Turn your observations into structured feedback</div>
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Paste into Claude</span>
+          <button class="copy-btn" data-prompt="iterate-step1">Copy</button>
+        </div>
+        <div class="prompt-body">I've built a V1 of my app in Lovable and I need help making sense of my observations. Here's what I noticed:
+
+[PASTE YOUR 3–5 OBSERVATIONS]
+
+Here's what my spec says the app should do:
+[PASTE YOUR SPEC OR CORE FEATURES]
+
+First, help me organize my observations into structured feedback — separate what's a functional issue (broken, missing, or wrong) from what's a layout or design issue (confusing, cluttered, or unclear). Ignore anything that's just visual polish for now.
+
+Then, write me a Lovable prompt that:
+- Fixes the functional issues first
+- Addresses layout and design problems as needed, but does not go into visual polish
+- Is specific — describes exact changes, not goals
+- Groups the improvements into steps so Lovable tackles one thing at a time, not everything at once</div>
+      </div>
+
+      <div class="debrief">
+        <div class="debrief-label">After you paste into Lovable</div>
+        <p>Review what changed. Does it look closer to what you meant? Are there new problems the fix introduced? Write down a fresh set of observations and repeat the loop.</p>
+        <p>Most apps need 3–5 rounds of iteration before they feel right. That's normal.</p>
+      </div>
+
+      <div class="milestone">
+        <div class="milestone-label">Milestone</div>
+        <p>A functional wireframe — it does the thing, even if it's not beautiful yet.</p>
+      </div>
+      </div><!-- /session-body -->
+      </details>
     </section>
 
     <!-- ==================== SESSION 2 ==================== -->
     <section class="session" id="design">
-      <div class="session-tag">
-        <div class="session-num">2</div>
-        <span class="session-label">Session 2</span>
-      </div>
-      <h2>Design &amp; refine</h2>
+      <details class="session-details">
+      <summary>
+        <div class="session-summary-main">
+          <div class="session-tag">
+            <div class="session-num">3</div>
+            <span class="session-label">Step 3</span>
+          </div>
+          <h2>Design &amp; refine</h2>
+        </div>
+        <span class="chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </summary>
+      <div class="session-body">
       <p class="session-desc">Now that you have something working, make it feel intentional. Visual design is a lot easier to get right when the structure is already solid.</p>
 
       <div class="step-label">Step 1 — Define your visual style</div>
@@ -345,15 +437,24 @@ Write a Lovable prompt that:
         <div class="milestone-label">Milestone 2</div>
         <p>A deployed app that looks like you meant it.</p>
       </div>
+      </div><!-- /session-body -->
+      </details>
     </section>
 
     <!-- ==================== SESSION 3 ==================== -->
     <section class="session" id="intelligence">
-      <div class="session-tag">
-        <div class="session-num">3</div>
-        <span class="session-label">Session 3</span>
-      </div>
-      <h2>Add the intelligence layer</h2>
+      <details class="session-details">
+      <summary>
+        <div class="session-summary-main">
+          <div class="session-tag">
+            <div class="session-num">4</div>
+            <span class="session-label">Step 4</span>
+          </div>
+          <h2>Add the intelligence layer</h2>
+        </div>
+        <span class="chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </summary>
+      <div class="session-body">
       <p class="session-desc">Now that you have a working, good-looking app, you can ask: where does AI actually belong? This is much easier to answer now than it was before you built anything.</p>
 
       <div class="step-label">Step 1 — Find the right place for AI</div>
@@ -412,11 +513,14 @@ Be explicit about where in the UI this lives and exactly what the AI returns.</d
         <div class="milestone-label">Milestone 3</div>
         <p>A deployed app with intelligence built in.</p>
       </div>
+      </div><!-- /session-body -->
+      </details>
     </section>
 
   </div>
 
   <script>
+    // ---- Copy buttons ----
     document.querySelectorAll('.copy-btn[data-prompt]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const body = btn.closest('.prompt').querySelector('.prompt-body');
@@ -432,6 +536,29 @@ Be explicit about where in the UI this lives and exactly what the AI returns.</d
         setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
       });
     });
+
+    // ---- Agenda links: open section + scroll ----
+    document.querySelectorAll('.agenda-list a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const id = link.getAttribute('href').slice(1);
+        const section = document.getElementById(id);
+        if (section) {
+          const details = section.querySelector('.session-details');
+          if (details) details.open = true;
+          setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 10);
+        }
+      });
+    });
+
+    // ---- Hash on load: open target section ----
+    if (window.location.hash) {
+      const section = document.querySelector(window.location.hash);
+      if (section) {
+        const details = section.querySelector('.session-details');
+        if (details) details.open = true;
+      }
+    }
   </script>
 </body>
 </html>
