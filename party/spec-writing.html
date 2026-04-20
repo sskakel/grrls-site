@@ -66,50 +66,96 @@
       letter-spacing: -0.02em; margin-bottom: 16px; line-height: 1.15;
     }
 
-    .intro { font-size: 18px; color: var(--grey); margin-bottom: 48px; line-height: 1.6; }
+    .intro { font-size: 18px; color: var(--grey); margin-bottom: 40px; line-height: 1.6; }
 
     p { font-size: 16px; margin-bottom: 16px; line-height: 1.6; }
     p:last-child { margin-bottom: 0; }
 
-    /* ---- Steps ---- */
-    .step {
-      border-top: 1px solid var(--light-grey);
-      padding-top: 56px;
-      margin-top: 56px;
-    }
-    .step-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--black); color: var(--white);
-      font-size: 14px; font-weight: 700; margin-bottom: 16px;
-    }
-    .step h2 {
-      font-size: 26px; font-weight: 700;
-      letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.2;
-    }
-    .step > .step-desc {
-      font-size: 16px; color: var(--grey); margin-bottom: 28px; line-height: 1.6;
-    }
-
-    /* ---- Activity (demo section) ---- */
-    .activity {
+    /* ---- Agenda ---- */
+    .agenda {
       background: var(--light-grey);
-      border-radius: 16px; padding: 24px 28px; margin-bottom: 20px;
+      border-radius: 16px; padding: 22px 28px; margin-bottom: 32px;
     }
-    .activity-label {
+    .agenda-label {
       font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--grey); margin-bottom: 14px;
     }
-    .activity-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-    .activity-steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
-    .activity-steps li .n {
+    .agenda-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .agenda-list li { display: flex; gap: 12px; align-items: center; font-size: 15px; font-weight: 500; }
+    .agenda-list li .n {
       min-width: 26px; height: 26px; border-radius: 50%;
-      background: var(--white); color: var(--black);
+      background: var(--black); color: var(--white);
       font-size: 12px; font-weight: 700; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     }
-    .activity-steps li span { padding-top: 3px; }
+
+    /* ---- Scope input ---- */
+    .scope-card {
+      background: var(--mint-light);
+      border-radius: 16px; padding: 22px 28px; margin-bottom: 48px;
+      border: 1px solid rgba(46, 125, 88, 0.2);
+    }
+    .scope-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #2e7d58; margin-bottom: 6px;
+    }
+    .scope-hint { font-size: 14px; color: var(--grey); margin-bottom: 14px; }
+    #scope-input {
+      width: 100%; min-height: 80px; resize: vertical;
+      font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.55;
+      padding: 14px 16px; border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 10px; background: var(--white); color: var(--black);
+      transition: border-color 0.15s ease;
+    }
+    #scope-input:focus { outline: none; border-color: #2e7d58; }
+    #scope-input::placeholder { color: #aaa; }
+
+    /* ---- Steps (collapsible) ---- */
+    details.step {
+      border-top: 1px solid var(--light-grey);
+      padding-top: 40px;
+      margin-top: 40px;
+    }
+    details.step[open] { padding-bottom: 16px; }
+    details.step > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 16px;
+      padding-bottom: 16px;
+      user-select: none;
+    }
+    details.step > summary::-webkit-details-marker { display: none; }
+    details.step > summary .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--black); color: var(--white);
+      font-size: 14px; font-weight: 700; flex-shrink: 0;
+    }
+    details.step > summary h2 {
+      font-size: 26px; font-weight: 700;
+      letter-spacing: -0.015em; line-height: 1.2; flex: 1;
+    }
+    details.step > summary .chevron {
+      width: 22px; height: 22px; flex-shrink: 0; color: var(--grey);
+      transition: transform 0.2s ease;
+    }
+    details.step[open] > summary .chevron { transform: rotate(180deg); }
+    details.step > .step-body { padding-top: 4px; }
+    details.step .step-desc {
+      font-size: 16px; color: var(--grey); margin-bottom: 28px; line-height: 1.6;
+    }
+
+    /* ---- Activity ---- */
+    .activity {
+      background: var(--light-grey);
+      border-radius: 16px; padding: 22px 26px; margin-bottom: 20px;
+    }
+    .activity-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 12px;
+    }
+    .activity p { font-size: 15px; margin-bottom: 10px; }
+    .activity a { color: var(--black); font-weight: 600; }
 
     /* ---- Debrief ---- */
     .debrief {
@@ -122,41 +168,115 @@
     }
     .debrief p { font-size: 15px; color: var(--black); margin-bottom: 10px; }
 
-    /* ---- Type cards ---- */
-    .type-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 12px; margin: 24px 0;
+    /* ---- Evolution (between steps) ---- */
+    .evolution-section {
+      border-top: 1px solid var(--light-grey);
+      padding-top: 40px;
+      margin-top: 40px;
     }
-    @media (max-width: 560px) { .type-grid { grid-template-columns: 1fr; } }
-    .type-card { border-radius: 14px; padding: 20px 22px; }
-    .type-card.t1 { background: var(--mint-light); }
-    .type-card.t2 { background: var(--yellow-light); }
-    .type-card-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; margin-bottom: 8px;
+    .evolution-section h2 {
+      font-size: 26px; font-weight: 700;
+      letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.2;
     }
-    .type-card.t1 .type-card-label { color: #2e7d58; }
-    .type-card.t2 .type-card-label { color: #8a6f1c; }
-    .type-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
-    .type-card p { font-size: 13px; color: var(--black); margin-bottom: 6px; line-height: 1.5; }
-    .type-card ul { list-style: none; padding: 0; margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
-    .type-card ul li { font-size: 13px; color: var(--grey); padding-left: 12px; position: relative; }
-    .type-card ul li::before { content: "·"; position: absolute; left: 0; }
-
-    /* ---- Key insight ---- */
-    .insight {
+    .evolution-section > p.lead {
+      font-size: 16px; color: var(--grey); margin-bottom: 28px;
+    }
+    .v1-card {
       background: var(--black); color: var(--white);
-      border-radius: 16px; padding: 24px 28px; margin: 4px 0 0;
+      border-radius: 16px; padding: 24px 28px; margin-bottom: 16px;
     }
-    .insight-label {
+    .v1-card .v1-label {
       font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px;
+      text-transform: uppercase; color: var(--mint); margin-bottom: 8px;
     }
-    .insight p { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.8); margin-bottom: 8px; }
-    .insight p:last-child { margin-bottom: 0; }
-    .insight strong { color: var(--white); }
+    .v1-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--white); }
+    .v1-card p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 10px; }
+    .v1-card p:last-child { margin-bottom: 0; }
+    .v1-card p.example {
+      background: rgba(168, 230, 206, 0.12);
+      border-left: 3px solid var(--mint);
+      padding: 10px 14px; border-radius: 6px;
+      color: rgba(255,255,255,0.9); margin-top: 14px;
+    }
+    .v1-card p.example strong { color: var(--mint); font-weight: 700; }
+    .evolution-arrow {
+      text-align: center; color: var(--grey);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; margin: 8px 0 12px;
+    }
+    .evolution-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    @media (max-width: 560px) { .evolution-grid { grid-template-columns: 1fr; } }
+    .evo-card {
+      background: var(--light-grey); border-radius: 14px; padding: 18px 20px;
+      border-left: 4px solid var(--blue);
+    }
+    .evo-card:nth-child(2) { border-left-color: var(--mint); }
+    .evo-card:nth-child(3) { border-left-color: var(--yellow); }
+    .evo-card:nth-child(4) { border-left-color: var(--coral); }
+    .evo-card:nth-child(5) { border-left-color: #c7a8ea; }
+    .evo-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+    .evo-card p { font-size: 13px; color: var(--grey); line-height: 1.5; margin-bottom: 8px; }
+    .evo-card p:last-child { margin-bottom: 0; }
+    .evo-card p.ex {
+      font-size: 12.5px; color: var(--black);
+      background: rgba(0,0,0,0.035); padding: 8px 10px;
+      border-radius: 6px; margin-top: 10px; line-height: 1.5;
+    }
+    .evo-card p.ex em { color: var(--grey); font-style: normal; font-weight: 600; }
 
-    /* ---- Prompt block ---- */
+    /* ---- Parts section ---- */
+    .parts-section { margin: 32px 0 28px; }
+    .parts-section h3.parts-heading {
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -0.01em; margin-bottom: 6px; line-height: 1.2;
+    }
+    .parts-section > p.lead { font-size: 15px; color: var(--grey); margin-bottom: 20px; }
+    .parts-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 700px) { .parts-grid { grid-template-columns: 1fr 1fr; } }
+    .part-card {
+      background: var(--light-grey); border-radius: 12px;
+      padding: 16px 16px 14px; border-top: 3px solid var(--blue);
+    }
+    .part-card.later { opacity: 0.55; border-top-color: var(--grey); }
+    .part-card:nth-child(2) { border-top-color: var(--mint); }
+    .part-card:nth-child(3) { border-top-color: var(--yellow); }
+    .part-card .part-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 6px;
+    }
+    .part-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; line-height: 1.25; }
+    .part-card p { font-size: 12.5px; color: var(--grey); line-height: 1.5; margin: 0 0 6px; }
+    .part-card p.ex {
+      font-size: 12px; color: var(--black);
+      background: var(--white); padding: 6px 8px;
+      border-radius: 5px; margin-top: 6px; line-height: 1.45;
+    }
+    .vocab-callout {
+      background: var(--black); color: var(--white);
+      border-radius: 14px; padding: 20px 24px;
+    }
+    .vocab-callout p { font-size: 14.5px; color: rgba(255,255,255,0.85); line-height: 1.6; margin-bottom: 12px; }
+    .vocab-callout p:last-child { margin-bottom: 0; }
+    .vocab-callout .vague { color: var(--coral); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+    .vocab-callout .precise { color: var(--mint); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+    .arch-figure {
+      margin: 0 0 24px;
+      background: var(--light-grey);
+      border-radius: 14px; padding: 20px;
+      text-align: center;
+    }
+    .arch-figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .arch-figure figcaption {
+      font-size: 12px; color: var(--grey); margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* ---- Prompt ---- */
     .prompt-group-label {
       font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
       text-transform: uppercase; color: var(--grey); margin: 28px 0 10px;
@@ -178,6 +298,16 @@
     .prompt-body {
       font-family: 'JetBrains Mono', monospace; font-size: 13px;
       line-height: 1.65; padding: 16px; white-space: pre-wrap; color: var(--black);
+    }
+    .prompt-body .placeholder {
+      background: var(--yellow-light);
+      padding: 1px 6px; border-radius: 4px;
+      font-weight: 500; color: #8a6f1c;
+    }
+    .prompt-body .filled {
+      background: var(--mint-light);
+      padding: 1px 6px; border-radius: 4px;
+      font-weight: 500; color: #2e7d58;
     }
 
     /* ---- Milestone ---- */
@@ -205,131 +335,269 @@
     <h1>How to write a product spec</h1>
     <p class="intro">AI builds exactly what you describe. Vague in, generic out. This session is about learning to describe precisely what you want — before you write a single line of code.</p>
 
-    <!-- ==================== SECTION 1 ==================== -->
-    <section class="step" id="no-spec">
-      <div class="step-num">1</div>
-      <h2>See what happens without one</h2>
-      <p class="step-desc">Before we write a spec, let's watch what AI does when you don't give it one.</p>
+    <!-- ==================== AGENDA ==================== -->
+    <div class="agenda">
+      <div class="agenda-label">Today's session</div>
+      <ol class="agenda-list">
+        <li><span class="n">1</span>Create a Lovable account</li>
+        <li><span class="n">2</span>Try the unspecified version</li>
+        <li><span class="n">3</span>Write your spec</li>
+      </ol>
+    </div>
 
-      <div class="activity">
-        <div class="activity-label">Try this</div>
-        <ol class="activity-steps">
-          <li><span class="n">1</span><span>Create a <a href="https://lovable.dev" target="_blank" style="color:var(--black);">Lovable</a> account if you don't have one</span></li>
-          <li><span class="n">2</span><span>Start a new project and paste the prompt below</span></li>
-          <li><span class="n">3</span><span>Look at what it built</span></li>
-        </ol>
-      </div>
+    <!-- ==================== SCOPE INPUT ==================== -->
+    <div class="scope-card">
+      <div class="scope-label">Your product scope</div>
+      <p class="scope-hint">Paste the one-sentence product scope you landed on in the previous session. Everything below will use it.</p>
+      <textarea id="scope-input" placeholder="e.g. A tool that helps my team turn raw customer interview notes into a shareable summary with key themes and quotes."></textarea>
+    </div>
 
-      <div class="prompt">
-        <div class="prompt-header">
-          <span class="prompt-label">Paste into Lovable</span>
-          <button class="copy-btn" id="copy-vague">Copy</button>
+    <!-- ==================== STEP 1 ==================== -->
+    <details class="step" id="step-1" open>
+      <summary>
+        <span class="step-num">1</span>
+        <h2>Create a Lovable account</h2>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="step-body">
+        <p class="step-desc">Lovable is a vibe-coding tool — you describe what you want, it builds a working web app. We'll use it to see what AI does with a vague prompt, then what it does with a real spec.</p>
+        <div class="activity">
+          <div class="activity-label">Do this</div>
+          <p>Head to <a href="https://lovable.dev" target="_blank">lovable.dev</a> and create a free account. The free tier is enough for today.</p>
         </div>
-        <div class="prompt-body" id="vague-prompt">Build me a page that teaches my team how to make better slides</div>
       </div>
+    </details>
 
-      <div class="debrief">
-        <div class="debrief-label">What you'll notice</div>
-        <p>It looks polished. It's totally useless. Nothing specific to your team's actual problems. No way to give feedback. No way to track progress. It's a poster, not a tool.</p>
-        <p>This is the same lesson from Sessions 1 and 2: the quality of the output is determined by the quality of the input. <strong>See the example →</strong> <a href="#" style="color:var(--black);">[Unspecified Deck Chef]</a></p>
+    <!-- ==================== STEP 2 ==================== -->
+    <details class="step" id="step-2" open>
+      <summary>
+        <span class="step-num">2</span>
+        <h2>Try the unspecified version</h2>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="step-body">
+        <p class="step-desc">Before we write a spec, let's watch what Lovable does with a one-line description of your idea. Start a new Lovable project and paste this prompt in.</p>
+
+        <div class="prompt" data-template="vague">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Lovable</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <div class="prompt-body"></div>
+        </div>
+
+        <div class="debrief">
+          <div class="debrief-label">What you'll notice</div>
+          <p>It looks polished. It's probably not useful. Nothing specific to your actual problem, no sense of who uses it, no clear inputs and outputs. It's a sketch, not a tool.</p>
+          <p>This is the same lesson from earlier sessions: the quality of the output is determined by the quality of the input. <a href="#">See the Unspecified Deck Chef example →</a></p>
+        </div>
       </div>
-    </section>
+    </details>
 
-    <!-- ==================== SECTION 2 ==================== -->
-    <section class="step" id="what-building">
-      <div class="step-num">2</div>
+    <!-- ==================== EVOLUTION ==================== -->
+    <section class="evolution-section">
       <h2>What are you actually building?</h2>
-      <p class="step-desc">There are two different things you can build with AI. Before you spec anything, know which one you're making.</p>
+      <p class="lead">Before you spec anything, know what "done" looks like. Most tools start simple and grow from there.</p>
 
-      <div class="type-grid">
-        <div class="type-card t1">
-          <div class="type-card-label">Type 1</div>
-          <h3>Built with AI, no AI inside</h3>
-          <p>A real software tool with a clear UI. AI built the code — but no AI runs when someone uses the tool. The intelligence is in what you put into it.</p>
-          <ul>
-            <li>A personal website</li>
-            <li>An event page that sells tickets</li>
-            <li>A team onboarding hub</li>
-          </ul>
-        </div>
-        <div class="type-card t2">
-          <div class="type-card-label">Type 2</div>
-          <h3>An AI product</h3>
-          <p>The app itself uses AI as the intelligence layer. Something happens inside the tool that a static page couldn't do.</p>
-          <ul>
-            <li>A checklist that auto-generates Slack updates</li>
-            <li>A form that analyzes input and returns feedback</li>
-            <li>A tool that connects to your data and decides what to flag</li>
-          </ul>
-        </div>
+      <div class="v1-card">
+        <div class="v1-label">Start here · V1</div>
+        <h3>A functional web app with a simple UI that solves one problem</h3>
+        <p>Replaces a manual process — something you currently do in a doc, a spreadsheet, or a thread — with a purpose-built tool. No AI inside yet. Just a clean interface, clear inputs, and a useful output.</p>
+        <p class="example"><strong>Example:</strong> A product launch checklist app. A launch date at the top, tasks grouped by category, checkboxes, and a notes field per task. Replaces the messy Google Doc your team has been copy-pasting for every launch.</p>
       </div>
 
-      <div class="insight">
-        <div class="insight-label">The move</div>
-        <p>Start with Type 1. Get the core experience right first. You can always add AI later — and you'll make far better decisions about <em>where</em> to add it once you've seen the app work without it.</p>
-        <p>The most common mistake is skipping straight to Type 2 and then getting stuck on the AI before the basic tool even makes sense.</p>
+      <!-- ==================== PARTS OF A WEB APP ==================== -->
+      <section class="parts-section">
+        <h3 class="parts-heading">The four parts of any web app</h3>
+        <p class="lead">Every V1 is made of these. Knowing them gives you the vocabulary to describe what you want — you don't need to code, but naming the parts lets you direct AI with precision.</p>
+
+        <figure class="arch-figure">
+          <img src="../images/webapp_architecture.png" alt="Basic web app architecture: users interact with a frontend that sends requests to a backend containing app logic, a file system, and a database.">
+          <figcaption>The basic shape of every web app — what the user sees (frontend) talks to what holds the logic and data (backend).</figcaption>
+        </figure>
+
+        <div class="parts-grid">
+          <div class="part-card">
+            <div class="part-label">Screen</div>
+            <h4>The UI</h4>
+            <p>What the user sees and interacts with — buttons, forms, layout.</p>
+            <p class="ex">Checklist view with launch date at top, task rows, checkboxes.</p>
+          </div>
+          <div class="part-card">
+            <div class="part-label">Brain</div>
+            <h4>The logic</h4>
+            <p>How the app decides what to show and do when the user acts.</p>
+            <p class="ex">Checking a task updates the progress bar and groups it under "done."</p>
+          </div>
+          <div class="part-card">
+            <div class="part-label">Database / Storage</div>
+            <h4>Where data lives</h4>
+            <p>Where the app saves information between sessions. Lovable uses Supabase to handle this for you.</p>
+            <p class="ex">Your checklists persist so they're still there when you come back.</p>
+          </div>
+          <div class="part-card later">
+            <div class="part-label">Lock & Key · Later</div>
+            <h4>Auth</h4>
+            <p>How users log in and see only their own data. Skip for V1 — build single-user first.</p>
+          </div>
+        </div>
+
+        <div class="vocab-callout">
+          <p>Instead of vague requests like <span class="vague">"make it save my stuff"</span>, you can direct the AI precisely:</p>
+          <p><span class="precise">"Store user checklists in the database and load them on the dashboard page."</span></p>
+          <p><span class="precise">"Add a task row to the screen with a checkbox, title, and notes field."</span></p>
+        </div>
+      </section>
+
+      <div class="evolution-arrow">↓ Then evolve in any of these directions</div>
+
+      <div class="evolution-grid">
+        <div class="evo-card">
+          <h4>Enhance visual design & UX</h4>
+          <p>Make it feel like a real product — custom styling, smoother flows, mobile-friendly, on-brand.</p>
+          <p class="ex"><em>For the checklist:</em> group tasks by week into a timeline view, add a progress bar to the top, and style it to match your company's brand.</p>
+        </div>
+        <div class="evo-card">
+          <h4>Add AI intelligence</h4>
+          <p>Layer in AI where it genuinely helps — summarizing, drafting, categorizing, answering questions about the data already inside the app.</p>
+          <p class="ex"><em>For the checklist:</em> auto-generate the first draft of tasks from a one-line launch description, or summarize status into a paragraph you can paste into Slack.</p>
+        </div>
+        <div class="evo-card">
+          <h4>Expand data & outputs</h4>
+          <p>Pull in more sources, store history over time, export into formats your team already uses.</p>
+          <p class="ex"><em>For the checklist:</em> save past launches so you can clone them as templates, and export the plan to PDF or a shareable link for stakeholders.</p>
+        </div>
+        <div class="evo-card">
+          <h4>Connect to other tools</h4>
+          <p>Integrate with Slack, email, Airtable, Notion, your calendar — put the output where the work actually happens.</p>
+          <p class="ex"><em>For the checklist:</em> post a daily status update to Slack, create Linear tickets from tasks, pull the launch date from Google Calendar.</p>
+        </div>
+        <div class="evo-card">
+          <h4>Make it collaborative</h4>
+          <p>Let your team use it together — shared views, comments, logins, permissions.</p>
+          <p class="ex"><em>For the checklist:</em> assign tasks to teammates, leave comments, and give marketing, eng, and PM each their own filtered view.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 3 ==================== -->
-    <section class="step" id="write-spec">
-      <div class="step-num">3</div>
-      <h2>Write your spec</h2>
-      <p class="step-desc">Two steps. The first finds the simplest version of your idea — no AI, just the core experience. The second turns that into a spec you can paste straight into Lovable.</p>
+    <!-- ==================== STEP 3 ==================== -->
+    <details class="step" id="step-3" open>
+      <summary>
+        <span class="step-num">3</span>
+        <h2>Write your spec</h2>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="step-body">
+        <p class="step-desc">Two prompts. The first finds the simplest V1 of your idea. The second turns it into a spec you can paste straight into Lovable.</p>
 
-      <div class="prompt-group-label">Step 1 — Find your simplest version</div>
-      <div class="prompt">
-        <div class="prompt-header">
-          <span class="prompt-label">Paste into Claude</span>
-          <button class="copy-btn" data-prompt="step1">Copy</button>
+        <div class="prompt-group-label">Step 3a — Find your simplest V1</div>
+        <div class="prompt" data-template="step1">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Claude</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <div class="prompt-body"></div>
         </div>
-        <div class="prompt-body">I want to build a web app. Here's my idea:
 
-[PASTE YOUR IDEA IN 2–3 SENTENCES]
-
-Help me find the simplest possible version of this — a functional web app with no AI features.
-
-Tell me:
-1. What are the 2–3 core jobs this app needs to do for the user?
-2. What are the main sections or screens?
-3. What does a user input, and what do they get back?
-4. What would make this feel complete and useful at V1, even if it's simple?
-
-Don't add AI features yet. Focus on the core experience.</div>
-      </div>
-
-      <div class="prompt-group-label">Step 2 — Write the full spec</div>
-      <div class="prompt">
-        <div class="prompt-header">
-          <span class="prompt-label">Paste into Claude (same conversation)</span>
-          <button class="copy-btn" data-prompt="step2">Copy</button>
+        <div class="prompt-group-label">Step 3b — Write the full spec</div>
+        <div class="prompt" data-template="step2">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Claude (same conversation)</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <div class="prompt-body"></div>
         </div>
-        <div class="prompt-body">Now help me write a product spec for this app. Use the simplified version we just defined.
 
-My app idea: [PASTE YOUR IDEA]
-Core jobs it does: [PASTE FROM STEP 1]
-Main sections: [PASTE FROM STEP 1]
-
-Write a spec with these sections:
-- App name + one-sentence description
-- Who it's for and what problem it solves
-- Core features (keep it to 5 or fewer for V1)
-- What the user sees on each screen
-- What they input and what they get back
-- What's explicitly out of scope for V1
-
-Be specific. Avoid vague goals like "intuitive" or "easy to use." Describe what the app actually does.</div>
+        <div class="milestone">
+          <div class="milestone-label">You're done when</div>
+          <p>You can read your spec out loud and someone else could build exactly what you mean.</p>
+        </div>
       </div>
-
-      <div class="milestone">
-        <div class="milestone-label">You're done when</div>
-        <p>You can read your spec out loud and someone else could build exactly what you mean.</p>
-      </div>
-    </section>
+    </details>
 
   </div>
 
   <script>
+    // ---- Prompt templates ----
+    // {{scope}} gets replaced with whatever the user typed (or a placeholder if empty)
+    const templates = {
+      vague: `Build me a {{scope}}`,
+      step1: `I'm designing a V1 of a web app and need help defining exactly what it does.
+
+My product scope: {{scope}}
+
+Focus this version on a web app at wireframe level. Keep it minimal and functional — no styling beyond basic layout. We'll add branding and visual design as a separate step once the functionality is working. Later, we'll think through adding an intelligence layer into this app and enhancing visual polish.
+
+How I want you to work with me:
+
+1. Start by sharing your initial take on the app — a short read on who it's for, what the core job is, and the 2–3 features you'd start with. Don't commit to it — this is a starting point for us to react to.
+
+2. Then move into interview mode. Go one topic at a time, in this order:
+   - Who uses this and what they do today without it
+   - The single most important action someone takes in the app
+   - The supporting actions around that
+   - Pages and sections the app needs
+   - What the user puts in (types, uploads, selects)
+   - What the app shows or produces back
+   - What's tempting to add but should wait for a later version
+
+3. For each topic, balance proposing and asking:
+   - Offer 2–3 concrete options or ideas based on my scope
+   - Then ask me a specific question to get my take
+   - Wait for my answer before moving on
+
+4. Push back when my answers are vague — but do it as a teacher, not a critic. If I say "users should find it easy to use," help me see why that's not specific enough and ask what "easy" actually looks like for this user. If I name three core features, ask which one the app would be useless without. The goal is to help me think like a good product manager.
+
+When we've covered all the topics, summarize what we landed on and ask if I'm ready to move on to writing the spec.
+
+Start with your initial take.`,
+      step2: `Based on everything we just discussed, write the product spec. Don't invent new content — just organize what I told you.
+
+Use exactly this structure:
+
+**Product scope**
+{{scope}}
+
+**Core features and functions**
+Bulleted list. What the app does.
+
+**Layout — pages and sections**
+Each page or section, and what lives on it. Wireframe-level.
+
+**Inputs and outputs**
+What the user puts in. What they get back.
+
+**Not in scope for this version**
+Things we explicitly said would wait.
+
+Be specific. Avoid vague phrases like "intuitive" or "easy to use" — describe what the app actually does.`
+    };
+
+    const PLACEHOLDER = '[paste your product scope above]';
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderPrompt(promptEl, scope) {
+      const key = promptEl.getAttribute('data-template');
+      const tpl = templates[key];
+      const body = promptEl.querySelector('.prompt-body');
+      const hasScope = scope.trim().length > 0;
+      const value = hasScope ? scope.trim() : PLACEHOLDER;
+      const cssClass = hasScope ? 'filled' : 'placeholder';
+
+      const html = escapeHtml(tpl).replace(/\{\{scope\}\}/g,
+        `<span class="${cssClass}">${escapeHtml(value)}</span>`);
+      body.innerHTML = html;
+    }
+
+    function renderAll() {
+      const scope = document.getElementById('scope-input').value;
+      document.querySelectorAll('.prompt[data-template]').forEach(p => renderPrompt(p, scope));
+    }
+
+    // ---- Copy ----
     async function copyText(text, btn) {
       try { await navigator.clipboard.writeText(text); } catch {
         const ta = document.createElement('textarea');
@@ -342,15 +610,23 @@ Be specific. Avoid vague goals like "intuitive" or "easy to use." Describe what 
       setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
     }
 
-    document.getElementById('copy-vague').addEventListener('click', () =>
-      copyText(document.getElementById('vague-prompt').textContent, document.getElementById('copy-vague')));
-
-    document.querySelectorAll('.copy-btn[data-prompt]').forEach(btn => {
+    document.querySelectorAll('.prompt[data-template] .copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const body = btn.closest('.prompt').querySelector('.prompt-body');
         copyText(body.textContent, btn);
       });
     });
+
+    // ---- Wire up input ----
+    const scopeInput = document.getElementById('scope-input');
+    scopeInput.addEventListener('input', renderAll);
+
+    // Restore from sessionStorage
+    const saved = sessionStorage.getItem('spec-scope');
+    if (saved) scopeInput.value = saved;
+    scopeInput.addEventListener('input', () => sessionStorage.setItem('spec-scope', scopeInput.value));
+
+    renderAll();
   </script>
 </body>
 </html>
