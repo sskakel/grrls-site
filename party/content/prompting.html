@@ -835,6 +835,72 @@
     @media (max-width: 600px) {
       .carousel-slide { padding: 32px 24px; min-height: 280px; }
     }
+
+    /* ---- Help / survival tool section ---- */
+    .help-section {
+      background: var(--blue-light);
+      border-radius: 20px;
+      padding: 36px 40px;
+      margin-bottom: 56px;
+    }
+    .help-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 10px;
+    }
+    .help-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .help-intro {
+      font-size: 15px;
+      margin-bottom: 14px;
+      color: var(--black);
+      line-height: 1.6;
+    }
+    .help-intro:last-of-type {
+      margin-bottom: 24px;
+    }
+    .help-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+    }
+    .help-card:last-child { margin-bottom: 0; }
+    .help-card-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+    .help-card-sub {
+      font-size: 14px;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+    .help-form {
+      background: transparent;
+      padding: 0;
+    }
+    .help-form .gen-field {
+      margin-bottom: 0;
+    }
+    .help-form .gen-actions {
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) {
+      .help-section { padding: 28px 22px; }
+      .help-card { padding: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -844,6 +910,50 @@
     <div class="eyebrow">Day 1 · Module</div>
     <h1>Prompt like a good manager</h1>
     <p class="intro">AI can only be as good as the context and direction you give it. Part 1 teaches the fundamental techniques — the same moves a great manager uses to get great work out of a smart new hire. Part 2 shows how those techniques combine to solve a real strategic problem.</p>
+
+    <!-- SURVIVAL TOOL -->
+    <section class="help-section" id="help">
+      <div class="help-eyebrow">Before you start</div>
+      <h2 class="help-title">When in doubt, ask the AI for help</h2>
+      <p class="help-intro">Throughout the workshop, things will come up — an error you don't understand, a technique you want to apply somewhere else, or just "what do I do next?" The move is always the same: ask the AI. We'll come back to this over and over. It takes a while to internalize, but it's the skill that helps you most as you keep learning.</p>
+      <p class="help-intro">You can also shape how it explains things. Try adding <em>"assume I'm smart but not technical"</em> or <em>"assume I'm smart but I've never done this before."</em></p>
+
+      <!-- Prompt 1: getting started -->
+      <div class="help-card">
+        <div class="help-card-label">When you don't know how to get started</div>
+        <form class="help-form" id="help-form" autocomplete="off">
+          <div class="gen-field">
+            <label for="help-goal">What do you want to get done?</label>
+            <div class="gen-hint">e.g., "connect Claude to my Google Calendar"</div>
+            <input id="help-goal" type="text" placeholder="">
+          </div>
+          <div class="gen-actions">
+            <button type="submit" class="btn-generate">Generate prompt →</button>
+          </div>
+        </form>
+
+        <div class="prompt" style="margin-top: 20px;">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Claude</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="prompt-body" id="help-prompt-1-body">I'm trying to [describe what you want to do]. Walk me through the simplest way to accomplish this and be very clear about what I have to do and what you can help me with. Assume I'm smart but not technical and have never done this before. Also, if anything I'm doing is risky, please call that out and help me calibrate the level of risk and whether I need to be concerned.</div>
+        </div>
+      </div>
+
+      <!-- Prompt 2: stuck / error -->
+      <div class="help-card">
+        <div class="help-card-label">When you're stuck or hitting an error</div>
+        <p class="help-card-sub">Screenshot what you're looking at, then paste the prompt below.</p>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Claude with your screenshot</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="prompt-body">I'm attaching a screenshot of what I'm looking at. Can you help me with this? First, is there anything you can do to resolve it yourself? If not, tell me exactly what I need to do. Assume I'm smart but not technical and have never done this before. Also, if anything I'm doing is risky, please call that out and help me calibrate the level of risk and whether I need to be concerned.</div>
+        </div>
+      </div>
+    </section>
 
     <div class="toc">
       <div class="toc-title">Part 1 · Techniques</div>
@@ -1809,6 +1919,26 @@ On Tuesday we had a 47-minute outage that affected roughly 12% of our customers.
       });
 
       update();
+    })();
+
+    // ---- Help prompt generator ----
+    (function() {
+      const form = document.getElementById('help-form');
+      if (!form) return;
+      const input = document.getElementById('help-goal');
+      const body = document.getElementById('help-prompt-1-body');
+      const placeholder = "I'm trying to [describe what you want to do]. Walk me through the simplest way to accomplish this and be very clear about what I have to do and what you can help me with. Assume I'm smart but not technical and have never done this before. Also, if anything I'm doing is risky, please call that out and help me calibrate the level of risk and whether I need to be concerned.";
+      const template = (goal) => `I'm trying to ${goal}. Walk me through the simplest way to accomplish this and be very clear about what I have to do and what you can help me with. Assume I'm smart but not technical and have never done this before. Also, if anything I'm doing is risky, please call that out and help me calibrate the level of risk and whether I need to be concerned.`;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const goal = input.value.trim();
+        body.textContent = goal ? template(goal) : placeholder;
+        const btn = form.querySelector('.btn-generate');
+        const original = btn.textContent;
+        btn.textContent = 'Generated ✓';
+        setTimeout(() => { btn.textContent = original; }, 1400);
+      });
     })();
   </script>
 </body>
