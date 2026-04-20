@@ -164,6 +164,31 @@
       scroll-margin-top: 24px;
     }
 
+    /* ---- Workflow image ---- */
+    .workflow-figure {
+      margin: 0 0 32px;
+      background: var(--light-grey);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .workflow-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .workflow-caption {
+      font-size: 13px;
+      color: var(--grey);
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+    .workflow-caption a {
+      color: var(--black);
+      border-bottom: 2px solid var(--yellow);
+      text-decoration: none;
+    }
+
     /* ---- Glossary section ---- */
     .gloss-section {
       margin-top: 56px;
@@ -416,6 +441,11 @@
     <section class="gloss-section" id="github">
       <div class="gloss-section-label">Section 4</div>
       <h2>GitHub &amp; code</h2>
+
+      <figure class="workflow-figure">
+        <img src="../../images/github-workflow.jpg" alt="GitHub workflow: pull, branch, edit, commit, push, PR, get approval, merge">
+        <figcaption class="workflow-caption">The GitHub workflow — from <a href="https://substack.com/@hannahstulberg/note/c-242675027" target="_blank" rel="noopener">Hannah Stulberg</a>.</figcaption>
+      </figure>
 
       <div class="gloss-item">
         <div class="gloss-term">GitHub</div>
