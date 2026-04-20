@@ -507,6 +507,32 @@
       margin: 0;
     }
 
+    /* ---- Section header ---- */
+    .section-header {
+      margin-top: 64px;
+      margin-bottom: 28px;
+    }
+    .section-header-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 10px;
+    }
+    .section-header h2 {
+      font-size: clamp(28px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      font-size: 16px;
+      color: var(--grey);
+      margin: 0;
+    }
+
     /* ---- Spec prompt blocks ---- */
     .agent-prompt {
       margin-top: 20px;
@@ -889,6 +915,12 @@
         </div>
       </div>
     </div>
+
+    <section class="section-header">
+      <div class="section-header-eyebrow">Five real agents</div>
+      <h2>Breaking down agents</h2>
+      <p>Let's look at five specific agents and see how they work. For each one: what it reads, how it decides, what it does in the world.</p>
+    </section>
 
     <div class="framework">
       <div class="framework-title">The framework</div>

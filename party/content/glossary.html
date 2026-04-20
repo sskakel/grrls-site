@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon-180.png">
+  <title>Glossary — Grrls in the Loop</title>
+  <meta name="description" content="Plain-English definitions for the terms you'll hear across the two days of the Grrls in the Loop workshop.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grrlsintheloop.ai/party/content/glossary.html">
+  <meta property="og:title" content="Glossary">
+  <meta property="og:description" content="Plain-English definitions for the terms you'll hear across the workshop.">
+  <meta property="og:image" content="https://grrlsintheloop.ai/images/Grrls_03_blue.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --mint-light: #d8f5e7;
+      --coral: #F08080;
+      --coral-light: #fce4e4;
+      --yellow: #E8C840;
+      --yellow-light: #faf0c8;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--blue-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 64px 56px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--grey);
+      font-size: 14px;
+      text-decoration: none;
+      margin-bottom: 32px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--black); }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .intro {
+      font-size: 18px;
+      color: var(--grey);
+      margin-bottom: 40px;
+    }
+
+    /* ---- Jump links ---- */
+    .jump {
+      background: var(--light-grey);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+    }
+    .jump-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 10px;
+    }
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .jump-links a {
+      display: inline-block;
+      padding: 6px 14px;
+      background: var(--white);
+      border-radius: 100px;
+      font-size: 14px;
+      color: var(--black);
+      text-decoration: none;
+      border: 1px solid rgba(0,0,0,0.08);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .jump-links a:hover {
+      background: var(--yellow-light);
+      border-color: var(--yellow);
+    }
+
+    /* ---- Glossary section ---- */
+    .gloss-section {
+      margin-top: 56px;
+    }
+    .gloss-section:first-of-type {
+      margin-top: 0;
+    }
+    .gloss-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 6px;
+    }
+    .gloss-section h2 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .gloss-item {
+      padding: 18px 0;
+      border-top: 1px solid var(--light-grey);
+    }
+    .gloss-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .gloss-item:last-of-type {
+      padding-bottom: 0;
+    }
+    .gloss-term {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .gloss-term .alias {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--grey);
+      margin-left: 8px;
+    }
+    .gloss-def {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--black);
+      margin: 0;
+    }
+    .gloss-def em {
+      color: var(--grey);
+      font-style: italic;
+    }
+    .gloss-def code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--light-grey);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/party/content/" class="back-link">← Back to resources</a>
+
+    <div class="eyebrow">Reference</div>
+    <h1>Glossary</h1>
+    <p class="intro">Plain-English definitions for the terms you'll hear over the two days. Skim now, or come back when something sounds unfamiliar.</p>
+
+    <div class="jump">
+      <div class="jump-title">Jump to</div>
+      <div class="jump-links">
+        <a href="#basics">The basics</a>
+        <a href="#day1">Day 1: building an app</a>
+        <a href="#day2">Day 2: building an agent</a>
+        <a href="#github">GitHub &amp; code</a>
+      </div>
+    </div>
+
+    <!-- THE BASICS -->
+    <section class="gloss-section" id="basics">
+      <div class="gloss-section-label">Section 1</div>
+      <h2>The basics</h2>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Prompt</div>
+        <p class="gloss-def">What you type into an AI. The instructions plus context you give to get a response. A good prompt treats the AI like a smart new hire: tell it what you want, give it what it needs to know, and say what "good" looks like.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Context</div>
+        <p class="gloss-def">The background information you give the AI so it can actually help you. Relevant docs, examples, your role, constraints — anything a human would need to know to do the task well. More good context → better output.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">App <span class="alias">short for application</span></div>
+        <p class="gloss-def">A tool with an interface that helps people do a specific thing. Gmail is an app for managing email. Canva is an app for designing. What you build in Lovable on Day 1 will be an app.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Agent</div>
+        <p class="gloss-def">A program that reads something (your email, your calendar), decides what to do, and takes action — on a loop, without you telling it each time. Different from an app: an app is a tool <em>you</em> use; an agent is the thing doing the job for you.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Spec <span class="alias">short for specification</span></div>
+        <p class="gloss-def">A written description of exactly what you want built: what it does, what it looks like, how it behaves in edge cases. You write the spec, the AI (or a human engineer) uses it to build. A good spec is boring — it leaves nothing ambiguous.</p>
+      </div>
+    </section>
+
+    <!-- DAY 1 -->
+    <section class="gloss-section" id="day1">
+      <div class="gloss-section-label">Section 2</div>
+      <h2>Day 1: building an app</h2>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Lovable</div>
+        <p class="gloss-def">The tool you'll use on Day 1. A website where you describe the app you want in plain English, and it writes the code, builds the app, and hosts it for you.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Prototype</div>
+        <p class="gloss-def">An early, rough version of an app — the point is to test the idea, not polish it. Most of what you build on Day 1 will be prototypes.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Deploy</div>
+        <p class="gloss-def">Taking what you've built and putting it on the internet so other people can actually use it. Before you deploy, your app only exists for you. After you deploy, anyone with the link can open it. When you click "Publish" in Lovable, that's deploying.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">URL <span class="alias">web address</span></div>
+        <p class="gloss-def">The address you type into a browser, like <code>grrlsintheloop.ai</code>. Your deployed Lovable app gets its own URL automatically — that's the link you share.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Domain</div>
+        <p class="gloss-def">The unique, memorable part of a URL — like "grrlsintheloop.ai". You can buy a custom domain for a few dollars a year and point your Lovable app to it, so the URL looks the way you want instead of the auto-generated one.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Hosting</div>
+        <p class="gloss-def">Where your app lives on the internet. Apps need a computer running 24/7 somewhere to be reachable. Lovable takes care of hosting automatically — you don't have to think about it.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Preview</div>
+        <p class="gloss-def">A live view of your app while you're still building, before you've deployed it publicly. You can click around and test things without anyone else seeing.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Iterate</div>
+        <p class="gloss-def">Make a small change, see how it looks, tweak, repeat. The loop you live in while building. Most of the work is iterating — the first version is never the final one.</p>
+      </div>
+    </section>
+
+    <!-- DAY 2 -->
+    <section class="gloss-section" id="day2">
+      <div class="gloss-section-label">Section 3</div>
+      <h2>Day 2: building an agent</h2>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Claude Code</div>
+        <p class="gloss-def">The tool you'll use on Day 2. A version of Claude that has keys to your computer — it can read files, write code, run commands. Think of it as a coding agent you can direct. You'll use it to build your own agent.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Claude desktop app</div>
+        <p class="gloss-def">The Claude chat app you download to your computer. It's an app (the chat interface), and on Day 2 you'll use it alongside Claude Code. They're related but different: the desktop app is for chatting, Claude Code is for building.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Trigger</div>
+        <p class="gloss-def">Whatever kicks off an agent. Could be you saying "go," a schedule (every Monday at 7am), or an event (a new email arriving in your inbox).</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Cron job</div>
+        <p class="gloss-def">A scheduled task on a computer. "Every weekday at 7am, run this." The catch: a cron job only runs if the computer is on and awake at that time. If your laptop is closed at 7am, the job doesn't fire.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Slash command</div>
+        <p class="gloss-def">A shortcut you type in Claude Code starting with <code>/</code>, like <code>/morning-briefing</code>. Custom ones are easy to make — you'll define your own for your agent.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Terminal <span class="alias">also: command line</span></div>
+        <p class="gloss-def">The text-based window where you type commands directly to your computer. Claude Code runs here. You don't need to memorize commands — Claude walks you through them.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">API</div>
+        <p class="gloss-def">How one program talks to another. When your agent "reads your Gmail," it's calling Gmail's API behind the scenes. You rarely touch APIs directly — Claude Code does the plumbing.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">API key</div>
+        <p class="gloss-def">A secret password your agent uses to identify itself to a service (Gmail, Slack, OpenAI). Treat them like real passwords — don't paste them into chat or commit them to GitHub.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Server</div>
+        <p class="gloss-def">A computer somewhere that stays on 24/7 to run software for other people. When someone says "I deployed my agent to a server," they mean a remote always-on computer, not their laptop.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Mac mini</div>
+        <p class="gloss-def">A small, inexpensive Mac that some people run at home as an always-on machine for their agents. Sits on a shelf, plugged in, ready to run scheduled tasks even when your laptop is closed.</p>
+      </div>
+    </section>
+
+    <!-- GITHUB & CODE -->
+    <section class="gloss-section" id="github">
+      <div class="gloss-section-label">Section 4</div>
+      <h2>GitHub &amp; code</h2>
+
+      <div class="gloss-item">
+        <div class="gloss-term">GitHub</div>
+        <p class="gloss-def">A website where code lives online. Think of it as Google Drive for code, with extra tools for keeping track of every change you make. Your agent will live on GitHub so you can save versions and share it.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Repository <span class="alias">repo</span></div>
+        <p class="gloss-def">A folder on GitHub that holds one project. Your agent gets its own repo. "My repo" = "my project's folder on GitHub."</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Commit</div>
+        <p class="gloss-def">A saved snapshot of your code at a moment in time, with a short note about what changed. "Let me commit this" = "let me save a checkpoint I can come back to later."</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Push</div>
+        <p class="gloss-def">Uploading your local commits to GitHub so they're saved online and anyone else with access can see them. Think of it like hitting "save to cloud."</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Branch</div>
+        <p class="gloss-def">A parallel copy of your code you can experiment on without touching the main version. Most of the time you'll work on the branch called "main" and you're fine.</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

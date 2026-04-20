@@ -152,6 +152,27 @@
       margin-left: auto;
     }
 
+    .utility-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--black);
+      text-decoration: none;
+      padding: 10px 16px;
+      background: var(--light-grey);
+      border-radius: 100px;
+      margin-bottom: 40px;
+      transition: background 0.15s ease;
+    }
+    .utility-link:hover {
+      background: var(--yellow-light);
+    }
+    .utility-link strong {
+      font-weight: 700;
+      border-bottom: 2px solid var(--yellow);
+    }
+
     @media (max-width: 600px) {
       .container {
         padding: 40px 28px;
@@ -167,6 +188,8 @@
   <div class="container">
     <h1>Grrls in the Loop</h1>
     <p class="subtitle">Workshop resources & materials</p>
+
+    <a href="/party/content/glossary.html" class="utility-link"><strong>Glossary</strong> · plain-English definitions for the terms you'll hear →</a>
 
     <h2>Day 1</h2>
     <ol>
