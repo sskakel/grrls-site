@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon-180.png">
+  <title>Vibe coding — Grrls in the Loop</title>
+  <meta name="description" content="Take your spec and build something real. A module from the Grrls in the Loop workshop.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grrlsintheloop.ai/party/vibe-coding.html">
+  <meta property="og:title" content="Vibe coding">
+  <meta property="og:description" content="Take your spec and build something real.">
+  <meta property="og:image" content="https://grrlsintheloop.ai/images/Grrls_02_red.png">
+  <meta property="og:image:alt" content="Illustration of people and robot at a cafe">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vibe coding">
+  <meta name="twitter:description" content="Take your spec and build something real.">
+  <meta name="twitter:image" content="https://grrlsintheloop.ai/images/Grrls_02_red.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --mint-light: #d8f5e7;
+      --coral: #F08080;
+      --coral-light: #fce4e4;
+      --yellow: #E8C840;
+      --yellow-light: #faf0c8;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--blue-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 64px 56px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--grey); font-size: 14px;
+      text-decoration: none; margin-bottom: 32px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--black); }
+
+    .eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px); font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 16px; line-height: 1.15;
+    }
+
+    .intro { font-size: 18px; color: var(--grey); margin-bottom: 48px; line-height: 1.6; }
+
+    p { font-size: 16px; margin-bottom: 16px; line-height: 1.6; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ---- Session dividers ---- */
+    .session {
+      border-top: 1px solid var(--light-grey);
+      padding-top: 56px;
+      margin-top: 56px;
+    }
+    .session-tag {
+      display: inline-flex; align-items: center;
+      gap: 8px; margin-bottom: 16px;
+    }
+    .session-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--black); color: var(--white);
+      font-size: 14px; font-weight: 700; flex-shrink: 0;
+    }
+    .session-label {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--grey);
+    }
+    .session h2 {
+      font-size: 26px; font-weight: 700;
+      letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.2;
+    }
+    .session > .session-desc {
+      font-size: 16px; color: var(--grey); margin-bottom: 32px; line-height: 1.6;
+    }
+
+    /* ---- Step labels within a session ---- */
+    .step-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--grey); margin: 28px 0 10px;
+    }
+
+    /* ---- Activity ---- */
+    .activity {
+      background: var(--light-grey);
+      border-radius: 16px; padding: 24px 28px; margin-bottom: 20px;
+    }
+    .activity-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 14px;
+    }
+    .activity-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+    .activity-steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+    .activity-steps li .n {
+      min-width: 26px; height: 26px; border-radius: 50%;
+      background: var(--white); color: var(--black);
+      font-size: 12px; font-weight: 700; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .activity-steps li span { padding-top: 3px; }
+
+    /* ---- Prompt block ---- */
+    .prompt { background: var(--white); border-radius: 12px; border: 1px solid rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 16px; }
+    .prompt-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: rgba(0,0,0,0.02);
+    }
+    .prompt-label { font-size: 12px; font-weight: 600; color: var(--grey); }
+    .copy-btn {
+      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+      background: var(--black); color: var(--white); border: none;
+      padding: 6px 12px; border-radius: 100px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn.copied { background: var(--mint); color: var(--black); }
+    .prompt-body {
+      font-family: 'JetBrains Mono', monospace; font-size: 13px;
+      line-height: 1.65; padding: 16px; white-space: pre-wrap; color: var(--black);
+    }
+
+    /* ---- Debrief ---- */
+    .debrief {
+      background: var(--coral-light);
+      border-radius: 14px; padding: 20px 24px; margin-top: 20px;
+    }
+    .debrief-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #b23a3a; margin-bottom: 10px;
+    }
+    .debrief p { font-size: 15px; color: var(--black); margin-bottom: 10px; }
+
+    /* ---- Key insight ---- */
+    .insight {
+      background: var(--black); color: var(--white);
+      border-radius: 16px; padding: 24px 28px; margin: 20px 0 0;
+    }
+    .insight-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px;
+    }
+    .insight p { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.8); margin-bottom: 8px; }
+    .insight p:last-child { margin-bottom: 0; }
+    .insight strong { color: var(--white); }
+
+    /* ---- Milestone ---- */
+    .milestone {
+      background: var(--yellow-light);
+      border-left: 4px solid var(--yellow);
+      border-radius: 8px; padding: 16px 20px; margin-top: 32px;
+    }
+    .milestone-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 6px;
+    }
+    .milestone p { font-size: 15px; color: var(--black); margin: 0; }
+
+    @media (max-width: 600px) {
+      .container { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/party/content/" class="back-link">← Back to resources</a>
+
+    <div class="eyebrow">Day 1 · Module</div>
+    <h1>Vibe coding</h1>
+    <p class="intro">Your spec is written. Now it's time to build — and then make it good. Three sessions: get it working, make it beautiful, add the intelligence layer.</p>
+
+    <!-- ==================== SESSION 1 ==================== -->
+    <section class="session" id="v1">
+      <div class="session-tag">
+        <div class="session-num">1</div>
+        <span class="session-label">Session 1</span>
+      </div>
+      <h2>Build your V1</h2>
+      <p class="session-desc">The goal here is one thing: get something working. Don't worry about how it looks. Don't try to make it perfect. Just get a functional version in front of you so you can see what you actually built.</p>
+
+      <div class="step-label">Step 1 — Convert your spec into a build prompt</div>
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Paste into Claude</span>
+          <button class="copy-btn" data-prompt="s1-step1">Copy</button>
+        </div>
+        <div class="prompt-body">I have a product spec for a web app. I want to turn it into a build prompt for Lovable — a vibe coding tool that generates a full React app from a single prompt.
+
+Here's my spec:
+[PASTE YOUR SPEC HERE]
+
+Write me a Lovable build prompt that:
+- Describes the app clearly in plain English
+- Lists every screen and what the user can do on it
+- Describes what the user inputs and what they get back
+- Specifies the visual tone (clean, minimal, professional — not flashy)
+- Does NOT include any AI features — just the core product
+
+Keep it concrete. Lovable does best with specific descriptions, not abstract goals.</div>
+      </div>
+
+      <div class="step-label">Step 2 — Paste into Lovable and build</div>
+      <div class="activity">
+        <div class="activity-label">Do this</div>
+        <ol class="activity-steps">
+          <li><span class="n">1</span><span>Open <a href="https://lovable.dev" target="_blank" style="color:var(--black); border-bottom: 1px solid var(--yellow);">Lovable</a> and start a new project</span></li>
+          <li><span class="n">2</span><span>Paste the build prompt Claude wrote you and hit generate</span></li>
+          <li><span class="n">3</span><span>When it's done, click through the app. Don't touch anything yet — just look.</span></li>
+          <li><span class="n">4</span><span>Check: does it do the core job? Does anything feel fundamentally wrong?</span></li>
+        </ol>
+      </div>
+
+      <div class="debrief">
+        <div class="debrief-label">What you're looking for</div>
+        <p>You're not reviewing the design. You're asking: does this do the thing? Can a user do the core job the spec describes? Are the main screens there?</p>
+        <p>If yes: great. Move to Step 3. If no: that's useful information. Note what's missing — you'll fix it in your feedback prompt.</p>
+      </div>
+
+      <div class="step-label">Step 3 — Write your first round of feedback</div>
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Paste into Claude</span>
+          <button class="copy-btn" data-prompt="s1-step3">Copy</button>
+        </div>
+        <div class="prompt-body">I built a V1 of my app in Lovable and I need to give it feedback. Help me write a focused, specific prompt I can paste back into Lovable to fix what's wrong.
+
+Here's what my spec says the app should do:
+[PASTE CORE FEATURES FROM YOUR SPEC]
+
+Here's what I noticed when I clicked through:
+[WRITE 3–5 OBSERVATIONS — WHAT'S MISSING, WRONG, OR CONFUSING]
+
+Write a Lovable prompt that:
+- Fixes the functional issues first (things that don't work or are missing)
+- Doesn't touch the visual design yet
+- Is specific — "add a button that does X" not "make it better"
+- Doesn't try to fix everything at once — pick the top 3 most important things</div>
+      </div>
+
+      <div class="milestone">
+        <div class="milestone-label">Milestone 1</div>
+        <p>A functional wireframe — it does the thing, even if it's ugly.</p>
+      </div>
+    </section>
+
+    <!-- ==================== SESSION 2 ==================== -->
+    <section class="session" id="design">
+      <div class="session-tag">
+        <div class="session-num">2</div>
+        <span class="session-label">Session 2</span>
+      </div>
+      <h2>Design &amp; refine</h2>
+      <p class="session-desc">Now that you have something working, make it feel intentional. Visual design is a lot easier to get right when the structure is already solid.</p>
+
+      <div class="step-label">Step 1 — Define your visual style</div>
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Paste into Claude</span>
+          <button class="copy-btn" data-prompt="s2-step1">Copy</button>
+        </div>
+        <div class="prompt-body">I need to give my app a visual identity. Help me define it and write a Lovable prompt I can use to apply it.
+
+My app: [ONE SENTENCE DESCRIPTION]
+Who uses it: [YOUR TARGET USER]
+The feeling I want: [2–3 ADJECTIVES — e.g. "calm, professional, trustworthy" or "playful, energetic, bold"]
+
+Give me:
+1. A simple color palette (primary, secondary, accent, background, text) with hex codes
+2. A font pairing recommendation
+3. 3 design principles for this app specifically — what should every screen feel like?
+4. A Lovable prompt I can paste in to apply this visual direction to my existing app
+
+Don't redesign the layout. Just apply a clear visual language to what's already there.</div>
+      </div>
+
+      <div class="step-label">Step 2 — Tighten your inputs and outputs</div>
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Paste into Claude</span>
+          <button class="copy-btn" data-prompt="s2-step2">Copy</button>
+        </div>
+        <div class="prompt-body">My app is mostly working but I want to make the core interaction feel cleaner. Help me write a Lovable prompt to tighten it up.
+
+What the user currently inputs:
+[DESCRIBE THE INPUT FIELDS OR ACTIONS IN YOUR APP]
+
+What they currently get back:
+[DESCRIBE WHAT THE APP SHOWS THEM AS A RESULT]
+
+What feels off or clunky about it:
+[1–3 THINGS THAT FEEL AWKWARD OR UNCLEAR]
+
+Write a Lovable prompt that:
+- Makes the input experience cleaner (fewer fields, better labels, smarter defaults)
+- Makes the output clearer (better layout, easier to scan, obvious next action)
+- Doesn't add new features — just improves what's already there</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">The move</div>
+        <p>Deploy after every round of changes. Lovable has a one-click deploy — use it. You want a live URL you can send to someone and get real feedback from, not just your own opinion of a preview.</p>
+        <p><strong>Real feedback beats your own intuition every time.</strong> Send it to one person. Ask: "What do you think this does? Would you use it?"</p>
+      </div>
+
+      <div class="milestone">
+        <div class="milestone-label">Milestone 2</div>
+        <p>A deployed app that looks like you meant it.</p>
+      </div>
+    </section>
+
+    <!-- ==================== SESSION 3 ==================== -->
+    <section class="session" id="intelligence">
+      <div class="session-tag">
+        <div class="session-num">3</div>
+        <span class="session-label">Session 3</span>
+      </div>
+      <h2>Add the intelligence layer</h2>
+      <p class="session-desc">Now that you have a working, good-looking app, you can ask: where does AI actually belong? This is much easier to answer now than it was before you built anything.</p>
+
+      <div class="step-label">Step 1 — Find the right place for AI</div>
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Paste into Claude</span>
+          <button class="copy-btn" data-prompt="s3-step1">Copy</button>
+        </div>
+        <div class="prompt-body">I've built a working V1 of my app and I want to add one AI feature. Help me figure out where it belongs.
+
+Here's what my app does:
+[DESCRIBE YOUR APP IN 2–3 SENTENCES]
+
+Here's the core user flow:
+[STEP BY STEP: WHAT DOES THE USER DO, IN ORDER?]
+
+I want you to identify ONE place where adding AI would make the biggest difference. Not the flashiest — the most genuinely useful. Look for:
+- A step that requires the user to think hard or make a judgment call
+- A place where they currently have to input a lot to get a little back
+- A moment where AI could save them time without removing their control
+
+Tell me:
+1. Which specific step you'd add AI to and why
+2. What the AI would actually do (what goes in, what comes out)
+3. What would make this feel helpful rather than gimmicky</div>
+      </div>
+
+      <div class="step-label">Step 2 — Build the AI feature</div>
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Paste into Claude (same conversation)</span>
+          <button class="copy-btn" data-prompt="s3-step2">Copy</button>
+        </div>
+        <div class="prompt-body">Great. Now help me write a Lovable prompt to build this AI feature into my existing app.
+
+The AI feature we identified:
+[PASTE THE ANSWER FROM STEP 1 — WHAT STEP, WHAT IT DOES, WHAT GOES IN AND OUT]
+
+Write a Lovable prompt that:
+- Adds this specific AI feature to my existing app
+- Connects it to a real AI API (OpenAI or similar) — Lovable can handle this
+- Shows the user what's happening (loading state, clear output)
+- Keeps the user in control — they can edit or ignore the AI suggestion
+- Doesn't redesign anything else in the app
+
+Be explicit about where in the UI this lives and exactly what the AI returns.</div>
+      </div>
+
+      <div class="debrief">
+        <div class="debrief-label">Before you ship it</div>
+        <p>Test the AI feature yourself a few times with different inputs. Ask: does it actually help, or does it just add noise? The bar is not "it works" — it's "it makes the app meaningfully better."</p>
+        <p>If it doesn't clear that bar, remove it. A clean app beats a cluttered one with AI in it.</p>
+      </div>
+
+      <div class="milestone">
+        <div class="milestone-label">Milestone 3</div>
+        <p>A deployed app with intelligence built in.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn[data-prompt]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const body = btn.closest('.prompt').querySelector('.prompt-body');
+        const text = body.textContent;
+        try { await navigator.clipboard.writeText(text); } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta);
+          ta.select(); document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!'; btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
