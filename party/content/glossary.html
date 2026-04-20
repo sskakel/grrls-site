@@ -89,40 +89,79 @@
       margin-bottom: 40px;
     }
 
-    /* ---- Jump links ---- */
-    .jump {
-      background: var(--light-grey);
-      border-radius: 16px;
-      padding: 20px 24px;
+    /* ---- Search ---- */
+    .search-box {
+      position: relative;
       margin-bottom: 48px;
     }
-    .jump-title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--grey);
-      margin-bottom: 10px;
-    }
-    .jump-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .jump-links a {
-      display: inline-block;
-      padding: 6px 14px;
+    .search-box input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 14px 18px;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 12px;
       background: var(--white);
-      border-radius: 100px;
-      font-size: 14px;
+      color: var(--black);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(168, 216, 234, 0.35);
+    }
+    .search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 6px;
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      max-height: 340px;
+      overflow-y: auto;
+      z-index: 10;
+    }
+    .search-results[hidden] { display: none; }
+    .search-result {
+      display: block;
+      padding: 12px 18px;
+      font-size: 15px;
       color: var(--black);
       text-decoration: none;
-      border: 1px solid rgba(0,0,0,0.08);
-      transition: background 0.15s ease, border-color 0.15s ease;
+      border-bottom: 1px solid var(--light-grey);
+      cursor: pointer;
+      background: var(--white);
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
     }
-    .jump-links a:hover {
+    .search-result:last-child { border-bottom: none; }
+    .search-result:hover,
+    .search-result:focus {
       background: var(--yellow-light);
-      border-color: var(--yellow);
+      outline: none;
+    }
+    .search-result .term-name {
+      font-weight: 600;
+    }
+    .search-result .term-alias {
+      color: var(--grey);
+      font-size: 13px;
+      margin-left: 8px;
+    }
+    .search-empty {
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--grey);
+    }
+    .gloss-item {
+      scroll-margin-top: 24px;
     }
 
     /* ---- Glossary section ---- */
@@ -188,6 +227,18 @@
       padding: 2px 6px;
       border-radius: 4px;
     }
+    .gloss-note {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--yellow-light);
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--black);
+    }
+    .gloss-note strong {
+      font-weight: 700;
+    }
 
     @media (max-width: 600px) {
       .container { padding: 40px 28px; }
@@ -202,14 +253,9 @@
     <h1>Glossary</h1>
     <p class="intro">Plain-English definitions for the terms you'll hear over the two days. Skim now, or come back when something sounds unfamiliar.</p>
 
-    <div class="jump">
-      <div class="jump-title">Jump to</div>
-      <div class="jump-links">
-        <a href="#basics">The basics</a>
-        <a href="#day1">Day 1: building an app</a>
-        <a href="#day2">Day 2: building an agent</a>
-        <a href="#github">GitHub &amp; code</a>
-      </div>
+    <div class="search-box">
+      <input type="text" id="glossary-search" placeholder="Search for a term…" autocomplete="off" spellcheck="false">
+      <div class="search-results" id="search-results" hidden></div>
     </div>
 
     <!-- THE BASICS -->
@@ -255,7 +301,17 @@
 
       <div class="gloss-item">
         <div class="gloss-term">Prototype</div>
-        <p class="gloss-def">An early, rough version of an app — the point is to test the idea, not polish it. Most of what you build on Day 1 will be prototypes.</p>
+        <p class="gloss-def">An early, rough version of an app — the point is to test the idea, not to ship something real users rely on. Prototypes usually skip the hard parts: no login system (auth), no stored data (database), no edge-case handling. That's not a bug — it keeps you focused on whether the idea works. Most of what you build on Day 1 will be prototypes.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Database</div>
+        <p class="gloss-def">Where an app stores information that needs to stick around between visits — user accounts, posts, orders, anything. Without a database, your app forgets everything the moment the page refreshes. Real apps have databases; prototypes usually don't.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Auth <span class="alias">short for authentication</span></div>
+        <p class="gloss-def">The login system — who you are and whether you're allowed in. Any app with user accounts has auth behind it. Prototypes typically skip auth, which is why "log in with email" often isn't actually wired up in what you build on Day 1.</p>
       </div>
 
       <div class="gloss-item">
@@ -295,13 +351,18 @@
       <h2>Day 2: building an agent</h2>
 
       <div class="gloss-item">
-        <div class="gloss-term">Claude Code</div>
-        <p class="gloss-def">The tool you'll use on Day 2. A version of Claude that has keys to your computer — it can read files, write code, run commands. Think of it as a coding agent you can direct. You'll use it to build your own agent.</p>
+        <div class="gloss-term">Claude desktop app</div>
+        <p class="gloss-def">The Claude app you download to your computer. It has three modes inside it: <strong>Chat</strong> (just talking to Claude), <strong>Co-work</strong> (Claude working alongside you on specific tasks), and <strong>Code</strong> (Claude Code, for building software). On Day 2 you'll spend most of your time in Code mode.</p>
       </div>
 
       <div class="gloss-item">
-        <div class="gloss-term">Claude desktop app</div>
-        <p class="gloss-def">The Claude chat app you download to your computer. It's an app (the chat interface), and on Day 2 you'll use it alongside Claude Code. They're related but different: the desktop app is for chatting, Claude Code is for building.</p>
+        <div class="gloss-term">Co-work <span class="alias">also: Claude Cowork</span></div>
+        <p class="gloss-def">One of the three modes in the Claude desktop app. Focused on knowledge work — especially making discrete artifacts like PowerPoints, spreadsheets, and docs. More tightly scoped than Claude Code: Co-work is tuned for doing specific knowledge-work tasks well, while Claude Code is open-ended so you can build almost anything. Anything Co-work can do, Claude Code can do too — but not the other way around.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Claude Code</div>
+        <p class="gloss-def">The Code mode inside the Claude desktop app. Think of it as a coding agent you can direct that has access to anything on your computer that would be helpful for it to either reference or create. You'll use it to build your own agent on Day 2.</p>
       </div>
 
       <div class="gloss-item">
@@ -315,13 +376,14 @@
       </div>
 
       <div class="gloss-item">
-        <div class="gloss-term">Slash command</div>
-        <p class="gloss-def">A shortcut you type in Claude Code starting with <code>/</code>, like <code>/morning-briefing</code>. Custom ones are easy to make — you'll define your own for your agent.</p>
+        <div class="gloss-term">Skill <span class="alias">also: slash command</span></div>
+        <p class="gloss-def">A shortcut you type in Claude Code starting with <code>/</code>, like <code>/morning-briefing</code>. A skill bundles a set of instructions for exactly what Claude should do each time you run it. You'll create custom skills for the agents you build.</p>
+        <p class="gloss-note"><strong>Skill vs agent:</strong> A skill is the instructions (what to do). An agent is the AI that reads those instructions and takes action (what does it). One agent can have many skills.</p>
       </div>
 
       <div class="gloss-item">
         <div class="gloss-term">Terminal <span class="alias">also: command line</span></div>
-        <p class="gloss-def">The text-based window where you type commands directly to your computer. Claude Code runs here. You don't need to memorize commands — Claude walks you through them.</p>
+        <p class="gloss-def">The text-based window where you type commands directly to your computer. You can run Claude Code here, or you can run it inside the Claude desktop app — it's a matter of which interface you prefer. We'll be working in the desktop app during the workshop.</p>
       </div>
 
       <div class="gloss-item">
@@ -331,7 +393,7 @@
 
       <div class="gloss-item">
         <div class="gloss-term">API key</div>
-        <p class="gloss-def">A secret password your agent uses to identify itself to a service (Gmail, Slack, OpenAI). Treat them like real passwords — don't paste them into chat or commit them to GitHub.</p>
+        <p class="gloss-def">A secret password your agent uses to identify itself to a service (Gmail, Slack, Anthropic). Many of these services are paid, which means a leaked key is like leaving your front door open — anyone who has it can run queries that cost <em>you</em> money. Treat them like bank passwords: don't paste them into chat, don't commit them to GitHub, don't share them in Slack.</p>
       </div>
 
       <div class="gloss-item">
@@ -341,7 +403,12 @@
 
       <div class="gloss-item">
         <div class="gloss-term">Mac mini</div>
-        <p class="gloss-def">A small, inexpensive Mac that some people run at home as an always-on machine for their agents. Sits on a shelf, plugged in, ready to run scheduled tasks even when your laptop is closed.</p>
+        <p class="gloss-def">A small, inexpensive Mac that many people run at home as an always-on machine for their agents. Mac minis became especially popular after Claude Code launched — people needed a way for their agents to proactively run tasks or respond to messages while their main computer was closed. A Mac mini also gives you a useful sandbox: because it's not your main computer with your real files, you can give the agent more freedom to roam without as much risk.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Sandbox</div>
+        <p class="gloss-def">A contained environment where code or an agent can run without affecting the rest of your stuff. Think of letting a kid play in a sandbox at the park: they can dig and build whatever, but it doesn't mess up your house. A separate Mac mini (or a virtual machine) is a common way to give an agent a sandbox to operate in.</p>
       </div>
     </section>
 
@@ -352,12 +419,23 @@
 
       <div class="gloss-item">
         <div class="gloss-term">GitHub</div>
-        <p class="gloss-def">A website where code lives online. Think of it as Google Drive for code, with extra tools for keeping track of every change you make. Your agent will live on GitHub so you can save versions and share it.</p>
+        <p class="gloss-def">Code lives in folders on your computer. GitHub is version control for those folders and files — a website that tracks every change you make, lets you roll back to earlier versions, and makes the code shareable. Your agent will live on GitHub so you can save history and share it.</p>
+        <p class="gloss-note">For a deep dive, read Hannah Stulberg's <a href="https://hannahstulberg.substack.com/p/tool-school-github-101" target="_blank" rel="noopener" style="color: var(--black); border-bottom: 2px solid var(--yellow); text-decoration: none;">Tool School: GitHub 101</a>.</p>
       </div>
 
       <div class="gloss-item">
         <div class="gloss-term">Repository <span class="alias">repo</span></div>
         <p class="gloss-def">A folder on GitHub that holds one project. Your agent gets its own repo. "My repo" = "my project's folder on GitHub."</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Pull</div>
+        <p class="gloss-def">Downloading the latest version of the code from GitHub to your computer. The first thing you do when you start working: pull so you have the most up-to-date files.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Branch</div>
+        <p class="gloss-def">A parallel copy of your code you can experiment on without touching the main version. Make a branch when you're about to change something — if it doesn't work out, the main version is untouched.</p>
       </div>
 
       <div class="gloss-item">
@@ -371,10 +449,94 @@
       </div>
 
       <div class="gloss-item">
-        <div class="gloss-term">Branch</div>
-        <p class="gloss-def">A parallel copy of your code you can experiment on without touching the main version. Most of the time you'll work on the branch called "main" and you're fine.</p>
+        <div class="gloss-term">Pull request <span class="alias">PR</span></div>
+        <p class="gloss-def">A proposal to merge your branch's changes into the main version. The PR is where someone reviews your work, asks questions, and gives approval before the changes get merged in.</p>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-term">Merge</div>
+        <p class="gloss-def">Combining a branch's changes back into the main version. Once a PR is approved, you merge it — and the main branch now includes the new work.</p>
       </div>
     </section>
   </div>
+
+  <script>
+    (function() {
+      const input = document.getElementById('glossary-search');
+      const results = document.getElementById('search-results');
+      if (!input || !results) return;
+
+      // Build index: ensure every .gloss-item has an id, capture primary + alias text
+      const terms = [];
+      document.querySelectorAll('.gloss-item').forEach((item) => {
+        const termEl = item.querySelector('.gloss-term');
+        if (!termEl) return;
+        const primary = (termEl.childNodes[0].textContent || '').trim();
+        const aliasEl = termEl.querySelector('.alias');
+        const alias = aliasEl ? aliasEl.textContent.trim() : '';
+        if (!item.id) {
+          const slug = primary.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+          item.id = 'term-' + slug;
+        }
+        terms.push({
+          primary,
+          alias,
+          search: (primary + ' ' + alias).toLowerCase(),
+          id: item.id
+        });
+      });
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function render(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) {
+          results.hidden = true;
+          results.innerHTML = '';
+          return;
+        }
+        const matches = terms.filter(t => t.search.includes(q)).slice(0, 12);
+        results.hidden = false;
+        if (matches.length === 0) {
+          results.innerHTML = '<div class="search-empty">No matches</div>';
+          return;
+        }
+        results.innerHTML = matches.map(t => {
+          const alias = t.alias ? `<span class="term-alias">${escapeHtml(t.alias)}</span>` : '';
+          return `<a class="search-result" href="#${t.id}"><span class="term-name">${escapeHtml(t.primary)}</span>${alias}</a>`;
+        }).join('');
+      }
+
+      input.addEventListener('input', (e) => render(e.target.value));
+      input.addEventListener('focus', (e) => { if (e.target.value) render(e.target.value); });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          input.value = '';
+          results.hidden = true;
+          input.blur();
+        }
+      });
+
+      results.addEventListener('click', (e) => {
+        const link = e.target.closest('.search-result');
+        if (link) {
+          results.hidden = true;
+          input.value = '';
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-box')) {
+          results.hidden = true;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
