@@ -525,10 +525,15 @@
       min-width: 0;
       padding: 4px;
     }
-    /* Zero out section margins inside the carousel */
+    /* Zero out section margins/dividers inside the carousel */
     .shift-slide .contrast,
     .shift-slide .bridge {
       margin-bottom: 0;
+    }
+    .shift-slide .proactive {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
     }
     .shift-controls {
       display: flex;
@@ -761,6 +766,60 @@
                 <li><strong>Today:</strong> use an agent to build <strong>another agent</strong> — a thing that just does the job.</li>
               </ul>
               <p class="bridge-closing">You've been using agents the whole time. Today we stop using the ones someone else built and start building our own.</p>
+            </section>
+          </div>
+
+          <!-- Slide 3: How proactive -->
+          <div class="shift-slide">
+            <section class="proactive">
+              <div class="proactive-eyebrow">One more decision</div>
+              <h2 class="proactive-title">How proactive should your agent be?</h2>
+              <p class="proactive-intro">Every agent needs a trigger — something that tells it to start. You have three options, from "you push a button" to "it runs without you."</p>
+
+              <div class="levels">
+                <div class="level-card manual">
+                  <div class="level-header">
+                    <div class="level-num">1</div>
+                    <div class="level-label">Manual</div>
+                    <span class="level-pill">Start here</span>
+                  </div>
+                  <div class="level-name">You run it yourself</div>
+                  <p class="level-what">A slash command or prompt you fire off when you want it. Something like "run my morning briefing" right when you need it.</p>
+                  <ul class="level-notes">
+                    <li>Works anytime you open Claude Code</li>
+                    <li>Easy to change and iterate</li>
+                    <li>You control exactly when it runs</li>
+                  </ul>
+                </div>
+
+                <div class="level-card scheduled">
+                  <div class="level-header">
+                    <div class="level-num">2</div>
+                    <div class="level-label">Scheduled</div>
+                  </div>
+                  <div class="level-name">Cron job on your computer</div>
+                  <p class="level-what">A schedule you set — "every weekday at 7am." The catch: your computer has to be on and awake at that time.</p>
+                  <ul class="level-notes">
+                    <li>Runs while your laptop is open</li>
+                    <li>Won't fire if it's closed or asleep</li>
+                    <li>Works best for schedules that match your working hours</li>
+                  </ul>
+                </div>
+
+                <div class="level-card always-on">
+                  <div class="level-header">
+                    <div class="level-num">3</div>
+                    <div class="level-label">Always-on</div>
+                  </div>
+                  <div class="level-name">Dedicated machine or cloud</div>
+                  <p class="level-what">A Mac mini at home, or a cloud server. Always running, so the agent can fire overnight or while you're away.</p>
+                  <ul class="level-notes">
+                    <li>Runs anytime, anywhere</li>
+                    <li>More setup and maintenance</li>
+                    <li>Worth it only for agents you've proven</li>
+                  </ul>
+                </div>
+              </div>
             </section>
           </div>
         </div>
@@ -1063,59 +1122,6 @@
       </div>
     </section>
 
-    <!-- PROACTIVITY -->
-    <section class="proactive">
-      <div class="proactive-eyebrow">One more decision</div>
-      <h2 class="proactive-title">How proactive should your agent be?</h2>
-      <p class="proactive-intro">Every agent needs a trigger — something that tells it to start. You have three options, from "you push a button" to "it runs without you."</p>
-
-      <div class="levels">
-        <div class="level-card manual">
-          <div class="level-header">
-            <div class="level-num">1</div>
-            <div class="level-label">Manual</div>
-            <span class="level-pill">Start here</span>
-          </div>
-          <div class="level-name">You run it yourself</div>
-          <p class="level-what">A slash command or prompt you fire off when you want it. Something like "run my morning briefing" right when you need it.</p>
-          <ul class="level-notes">
-            <li>Works anytime you open Claude Code</li>
-            <li>Easy to change and iterate</li>
-            <li>You control exactly when it runs</li>
-          </ul>
-          <p class="level-cta"><strong>Our recommendation.</strong> Run manually first — automate only once you'd miss it on a day it doesn't run.</p>
-        </div>
-
-        <div class="level-card scheduled">
-          <div class="level-header">
-            <div class="level-num">2</div>
-            <div class="level-label">Scheduled</div>
-          </div>
-          <div class="level-name">Cron job on your computer</div>
-          <p class="level-what">A schedule you set — "every weekday at 7am." The catch: your computer has to be on and awake at that time.</p>
-          <ul class="level-notes">
-            <li>Runs while your laptop is open</li>
-            <li>Won't fire if it's closed or asleep</li>
-            <li>Works best for schedules that match your working hours</li>
-          </ul>
-        </div>
-
-        <div class="level-card always-on">
-          <div class="level-header">
-            <div class="level-num">3</div>
-            <div class="level-label">Always-on</div>
-          </div>
-          <div class="level-name">Dedicated machine or cloud</div>
-          <p class="level-what">A Mac mini at home, or a cloud server. Always running, so the agent can fire overnight or while you're away.</p>
-          <ul class="level-notes">
-            <li>Runs anytime, anywhere</li>
-            <li>More setup and maintenance</li>
-            <li>Worth it only for agents you've proven</li>
-          </ul>
-        </div>
-      </div>
-
-    </section>
   </div>
 
   <script>
