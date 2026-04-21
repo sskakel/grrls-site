@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon-180.png">
+  <title>Work like an engineer — Grrls in the Loop</title>
+  <meta name="description" content="Small habits engineers use that will save you from the pitfalls people usually hit on their first build. A module from the Grrls in the Loop workshop.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grrlsintheloop.ai/party/content/engineering-habits.html">
+  <meta property="og:title" content="Work like an engineer">
+  <meta property="og:description" content="Small habits engineers use that will save you from the pitfalls people usually hit on their first build.">
+  <meta property="og:image" content="https://grrlsintheloop.ai/images/Grrls_01_yellow.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --mint-light: #d8f5e7;
+      --coral: #F08080;
+      --coral-light: #fce4e4;
+      --yellow: #E8C840;
+      --yellow-light: #faf0c8;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--blue-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 64px 56px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--grey);
+      font-size: 14px;
+      text-decoration: none;
+      margin-bottom: 32px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--black); }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .intro {
+      font-size: 18px;
+      color: var(--grey);
+      margin-bottom: 40px;
+    }
+
+    /* ---- TOC ---- */
+    .toc {
+      background: var(--light-grey);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 56px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+    }
+    .toc ol li {
+      counter-increment: toc;
+      padding: 6px 0;
+      font-size: 15px;
+    }
+    .toc ol li::before {
+      content: counter(toc) ". ";
+      color: var(--grey);
+      font-weight: 600;
+    }
+    .toc ol li a {
+      color: var(--black);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .toc ol li a:hover {
+      border-bottom-color: var(--yellow);
+    }
+
+    /* ---- Lesson ---- */
+    .lesson {
+      border-top: 1px solid var(--light-grey);
+      padding-top: 56px;
+      margin-top: 56px;
+    }
+    .lesson:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .lesson-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .lesson h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .lesson > p {
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    .lesson ul {
+      margin: 12px 0 20px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .lesson ul li {
+      font-size: 15px;
+      line-height: 1.55;
+      padding: 8px 0 8px 24px;
+      position: relative;
+    }
+    .lesson ul li::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 17px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--black);
+      opacity: 0.4;
+    }
+    .lesson ul li strong {
+      font-weight: 700;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    /* ---- Prompt block (reuses pattern from other modules) ---- */
+    .prompt {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.08);
+      overflow: hidden;
+      margin: 14px 0 8px;
+    }
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: rgba(0,0,0,0.02);
+    }
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--grey);
+    }
+    .copy-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn.copied { background: var(--mint); color: var(--black); }
+    .prompt-body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 16px;
+      white-space: pre-wrap;
+      color: var(--black);
+    }
+
+    /* ---- Callouts ---- */
+    .callout {
+      background: var(--coral-light);
+      border-left: 4px solid var(--coral);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .callout strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #b23a3a;
+      margin-bottom: 6px;
+    }
+    .tip {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .tip strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #3a7a96;
+      margin-bottom: 6px;
+    }
+    .lesson p code,
+    .lesson li code,
+    .tip code,
+    .callout code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--light-grey);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 40px 28px; }
+      .lesson h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/party/content/" class="back-link">← Back to resources</a>
+
+    <div class="eyebrow">Day 1 · Module</div>
+    <h1>Work like an engineer</h1>
+    <p class="intro">Engineers have a bunch of small habits that make their work go smoother — not because they're smarter, but because they've learned what usually goes wrong. You don't need to become an engineer, but borrowing a few of these habits will save you from the pitfalls people hit on their first build.</p>
+
+    <div class="toc">
+      <div class="toc-title">In this module</div>
+      <ol>
+        <li><a href="#lesson-1">Set up Claude Code with standing instructions</a></li>
+        <li><a href="#lesson-2">Know what to handle carefully</a></li>
+        <li><a href="#lesson-3">Troubleshoot like an engineer</a></li>
+        <li><a href="#lesson-4">Use GitHub without fear</a></li>
+      </ol>
+    </div>
+
+    <!-- LESSON 1 -->
+    <section class="lesson" id="lesson-1">
+      <div class="lesson-num">1</div>
+      <h2>Set up Claude Code with standing instructions</h2>
+      <p>When you use Claude Code in a project, it reads a file called <code>CLAUDE.md</code> at the start of every session. Anything in that file becomes standing instructions — so you only have to say it once.</p>
+      <p>Here are four habits worth giving Claude up front. Paste them into <code>CLAUDE.md</code> at the root of your project.</p>
+
+      <div class="prompt">
+        <div class="prompt-header">
+          <span class="prompt-label">Add to CLAUDE.md</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="prompt-body"># Coding habits
+
+- Think before coding: ask when unsure; don't silently pick one interpretation and run with it.
+- Simplicity first: write the minimum code. Any overengineering shows at a glance.
+- Surgical edits: only touch what's required. Don't "fix up" neighboring code on the way by.
+- Goal-driven: translate fuzzy instructions into verifiable targets before starting.</div>
+      </div>
+
+      <p>These four cover most of the "why did it do that?" moments people hit. They're the difference between Claude quietly rewriting half your file and Claude pausing to ask.</p>
+
+      <div class="tip">
+        <strong>Tip</strong>
+        You can layer more into <code>CLAUDE.md</code> over time — specific tools you use, your preferred libraries, edge cases to watch for. Treat it like a living onboarding doc for the coworker who never reads it twice.
+      </div>
+    </section>
+
+    <!-- LESSON 2 -->
+    <section class="lesson" id="lesson-2">
+      <div class="lesson-num">2</div>
+      <h2>Know what to handle carefully</h2>
+      <p>Three categories of information you should never paste casually, commit to a repo, or share in a chat:</p>
+
+      <ul>
+        <li><strong>API keys and tokens.</strong> Treat them like bank passwords. If one leaks, whoever has it can run queries that cost <em>you</em> money, read your data, or send messages on your behalf. Never paste them into chat, never commit them to a repo, never share them in Slack. If you think one got exposed — rotate it immediately.</li>
+        <li><strong>Personal information (PII).</strong> Real names, emails, phone numbers, addresses, health data. Anonymize before asking AI to analyze real customer data. For personal projects, your own data is fine; for work, follow your company's rules.</li>
+        <li><strong>Proprietary or confidential work information.</strong> Anything you'd mark "internal only." Many companies have specific AI-use policies — read yours. When in doubt, ask your team before pasting.</li>
+      </ul>
+
+      <div class="section-label">A few more things worth knowing</div>
+      <ul>
+        <li><strong>Read permission scopes before you connect.</strong> "Read your calendar" and "read and modify your calendar" are very different asks. Don't rubber-stamp the approval screen.</li>
+        <li><strong>Test destructive actions on one item first.</strong> Before you let an agent loose on your whole inbox, have it run on a single email. Sends, deletes, and overwrites are easy to fire off and hard to undo.</li>
+        <li><strong>Read what AI wrote before accepting it.</strong> It's the #1 way people end up with bugs they can't explain. Even a 10-second skim catches most of them.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>If a secret leaks</strong>
+        Rotate (change) the key right away — don't wait to see if anyone used it. Then check where it went: chat logs, commit history, screenshots. If it's in a public GitHub repo, assume it's already compromised even if you delete it.
+      </div>
+    </section>
+
+    <!-- LESSON 3 -->
+    <section class="lesson" id="lesson-3">
+      <div class="lesson-num">3</div>
+      <h2>Troubleshoot like an engineer</h2>
+      <p>The single biggest habit that separates people who feel confident vs. stuck is the willingness to just… look stuff up. Engineers constantly google error messages, skim docs, and ask AI what something means. That's the job, not a sign of weakness.</p>
+
+      <ul>
+        <li><strong>Read the error first.</strong> Nine times out of ten it tells you exactly what broke. The bottom line of the stack trace is usually the one that matters.</li>
+        <li><strong>Paste the error into Claude.</strong> Include what you were trying to do and what actually happened. It's faster than Googling for most modern errors.</li>
+        <li><strong>Ask Claude to explain.</strong> "What does this code do?" "Why would this function return undefined?" "Walk me through what just happened." Don't just stare at it.</li>
+        <li><strong>Describe the bug like a detective.</strong> "I expected X, I saw Y, I already tried Z." That structure unlocks better help — from humans or AI.</li>
+      </ul>
+
+      <div class="tip">
+        <strong>Tip</strong>
+        If Claude's first answer doesn't fix it, don't just keep asking the same question. Tell it what you tried and what happened. Each round of context makes the next answer better.
+      </div>
+    </section>
+
+    <!-- LESSON 4 -->
+    <section class="lesson" id="lesson-4">
+      <div class="lesson-num">4</div>
+      <h2>Use GitHub without fear</h2>
+      <p>GitHub is just version control for folders of code — a backup system with history. You save snapshots (commits), push them online, and if something breaks you can roll back to the last working version. That's really it.</p>
+
+      <p>A few habits that'll save you hours:</p>
+
+      <ul>
+        <li><strong>Commit often, commit small.</strong> Every time you get something working, save a checkpoint. Rolling back one small commit is way easier than untangling a week of changes.</li>
+        <li><strong>Write commit messages about what changed, not what code you touched.</strong> "Fix login button alignment" &gt; "Update app.html line 47."</li>
+        <li><strong>Never commit secrets.</strong> API keys, passwords, <code>.env</code> files. Once a secret lands in commit history, it's there forever — even if you delete it in a later commit. If it happens, rotate the key right away.</li>
+        <li><strong>Push after every meaningful commit.</strong> Pushing is your offsite backup. If your laptop dies, you still have everything.</li>
+      </ul>
+
+      <div class="tip">
+        <strong>Want the full picture?</strong>
+        The <a href="/party/content/glossary.html#github" style="color: var(--black); border-bottom: 2px solid var(--yellow); text-decoration: none;">glossary's GitHub section</a> has a diagram of the full pull → branch → edit → commit → push → PR → merge flow, plus a link to Hannah Stulberg's Tool School: GitHub 101 for a deeper walkthrough.
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Copy button (event delegation)
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      const body = btn.closest('.prompt').querySelector('.prompt-body');
+      try {
+        await navigator.clipboard.writeText(body.innerText);
+      } catch (err) {
+        const range = document.createRange();
+        range.selectNode(body);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        document.execCommand('copy');
+        window.getSelection().removeAllRanges();
+      }
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
