@@ -590,6 +590,18 @@
     .expansion-body em {
       font-style: italic;
     }
+    .expansion-body .heads-up {
+      background: var(--yellow-light);
+      border-left: 3px solid var(--yellow);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 4px 0 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .expansion-body .heads-up strong {
+      font-weight: 700;
+    }
     .expansion-body .prompt {
       margin-top: 4px;
     }
@@ -1402,12 +1414,13 @@
           <div class="expansion-body">
             <p><strong>What it adds.</strong> Some things can wait for tomorrow's 7am email. Some things can't. This adds a second channel — a text message — for the truly urgent things (due today, signature needed by EOD, money owed within 24 hours).</p>
             <p><strong>Why it's useful.</strong> You stop missing same-day stuff that arrives after the morning digest goes out.</p>
+            <p class="heads-up"><strong>Heads up.</strong> Two realistic ways to send the text: <strong>Twilio</strong> (cloud SMS, ~$0.01/text, needs sign-up and a phone number) or <strong>Mac Shortcuts / iMessage</strong> (free, works only when your Mac is awake). Claude will walk you through the tradeoffs.</p>
             <div class="prompt">
               <div class="prompt-header">
                 <span class="prompt-label">Expansion prompt</span>
                 <button class="copy-btn" type="button">Copy</button>
               </div>
-              <div class="prompt-body">I have an agent that emails me a school digest every morning. I want to add urgency detection. Anything due today, requiring a signature by end of day, or involving money owed in the next 24 hours should trigger a text message to my phone — not wait for tomorrow's email. First, walk me through the options for sending myself a text (I've never set this up before — tell me the easiest one). Then update the agent to split items into "urgent → text" and "everything else → email." Explain each step in plain English, and pause to let me confirm before making changes.</div>
+              <div class="prompt-body">I have an agent that emails me a school digest every morning. I want to add urgency detection. Anything due today, requiring a signature by end of day, or involving money owed in the next 24 hours should trigger a text message to my phone — not wait for tomorrow's email. First, walk me through the two realistic options for sending myself a text — Twilio (cloud SMS, ~$0.01/text, requires sign-up and a phone number) or Mac Shortcuts / iMessage (free, only works when your Mac is awake) — and help me pick one based on my setup. Then update the agent to split items into "urgent → text" and "everything else → email." Plain English, pause for my questions.</div>
             </div>
           </div>
         </details>
@@ -1467,7 +1480,7 @@
           <div class="flow-label">Plan</div>
           <h4>Researches each person and topic</h4>
           <ul>
-            <li>LinkedIn + company website</li>
+            <li>Company website + public writing</li>
             <li>Recent news about their company</li>
             <li>Prior context from past threads</li>
           </ul>
@@ -1491,7 +1504,6 @@
         <span class="tool-pill">Google Calendar</span>
         <span class="tool-pill">Gmail</span>
         <span class="tool-pill">Web search</span>
-        <span class="tool-pill">LinkedIn</span>
         <span class="tool-pill">Claude</span>
       </div>
 
@@ -1547,21 +1559,6 @@
         <div class="setup-step">
           <div class="setup-step-header">
             <div class="setup-step-num">4</div>
-            <div class="setup-step-title">Figure out LinkedIn access</div>
-          </div>
-          <p class="setup-step-desc">Heads up: LinkedIn is the trickiest of the bunch — it doesn't have a simple public API. Claude will lay out your options.</p>
-          <div class="prompt">
-            <div class="prompt-header">
-              <span class="prompt-label">Setup prompt</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <div class="prompt-body">Walk me through the easiest way for my agent to look up someone's LinkedIn profile — I know LinkedIn doesn't have a simple public API. Tell me my realistic options (official API with limits, a third-party search, browser automation, etc.), which one is easiest and safest for a beginner, and set that one up. Plain English.</div>
-          </div>
-        </div>
-
-        <div class="setup-step">
-          <div class="setup-step-header">
-            <div class="setup-step-num">5</div>
             <div class="setup-step-title">Put it on a schedule</div>
           </div>
           <p class="setup-step-desc">Only after the manual version works. Runs nightly at 9pm so prep docs are ready by morning.</p>
@@ -1582,7 +1579,7 @@
             <span class="prompt-label">Spec prompt</span>
             <button class="copy-btn" type="button">Copy</button>
           </div>
-          <div class="prompt-body">I want to build an agent that runs every night at 9pm, looks at tomorrow's Google Calendar, and writes a short prep doc for each meeting. For each attendee it should pull context from past emails, their LinkedIn, and recent news about their company. It should email me the prep docs overnight so I have them first thing in the morning. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
+          <div class="prompt-body">I want to build an agent that runs every night at 9pm, looks at tomorrow's Google Calendar, and writes a short prep doc for each meeting. For each attendee it should pull context from past emails, the company website, and any public writing or interviews they've done (articles, podcasts, public profiles). It should email me the prep docs overnight so I have them first thing in the morning. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
         </div>
       </div>
 
@@ -1625,14 +1622,15 @@
         <details class="expansion">
           <summary>Signal layer</summary>
           <div class="expansion-body">
-            <p><strong>What it adds.</strong> Generic company news is low-signal. This narrows the research to the actual person — recent LinkedIn posts, podcasts they've been on, articles they've written or been quoted in.</p>
+            <p><strong>What it adds.</strong> Generic company news is low-signal. This narrows the research to content the person produced themselves — articles they wrote or were quoted in, podcast appearances, their personal blog or Substack, conference talks on YouTube. All reachable through the web search the agent already has.</p>
             <p><strong>Why it's useful.</strong> "Here's the article she wrote last week about pricing strategy" is a way better opener than "Here's their latest earnings."</p>
+            <p class="heads-up"><strong>Heads up.</strong> Skipping LinkedIn and Twitter/X on purpose — LinkedIn blocks bots, and Twitter/X's API is paid with tight limits. Everything else here comes through plain web search, which you already have set up.</p>
             <div class="prompt">
               <div class="prompt-header">
                 <span class="prompt-label">Expansion prompt</span>
                 <button class="copy-btn" type="button">Copy</button>
               </div>
-              <div class="prompt-body">My meeting-prep agent researches each attendee. Right now it pulls generic company news. I want it to prioritize content the person themselves produced — their LinkedIn posts, tweets, podcast appearances, or articles they wrote or were quoted in — before falling back to generic company news. Walk me through which sources are easiest to search, how to update the agent's research logic, and how the prep doc should surface this info. Explain step by step in plain English.</div>
+              <div class="prompt-body">My meeting-prep agent researches each attendee. Right now it pulls generic company news. I want it to prioritize content the person themselves produced — articles they wrote or were quoted in, podcast appearances, their personal blog or Substack, conference talks on YouTube. (Skip LinkedIn and Twitter/X — LinkedIn blocks bots and the X API is paid and limited. Everything else can come through the web search the agent already has.) Walk me through how to update the research logic to prefer these sources, and how the prep doc should surface this info. Step by step in plain English.</div>
             </div>
           </div>
         </details>
@@ -1682,7 +1680,7 @@
           <ul>
             <li>Press release pages and RSS</li>
             <li>News search for each company</li>
-            <li>Their LinkedIn and blog posts</li>
+            <li>Their blog and company announcements</li>
           </ul>
         </div>
         <div class="flow-arrow">
@@ -1791,7 +1789,7 @@
             <span class="prompt-label">Spec prompt</span>
             <button class="copy-btn" type="button">Copy</button>
           </div>
-          <div class="prompt-body">I want to build an agent that runs every Monday at 7am and scans news about a list of competitors. It should check press release pages, RSS feeds, and LinkedIn for each one, filter for strategically meaningful news (launches, pricing changes, key hires, funding, M&amp;A), group by theme, and email me a ranked digest with urgent items flagged separately. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
+          <div class="prompt-body">I want to build an agent that runs every Monday at 7am and scans news about a list of competitors. It should check press release pages, RSS feeds, and each competitor's own blog, filter for strategically meaningful news (launches, pricing changes, key hires, funding, M&amp;A), group by theme, and email me a ranked digest with urgent items flagged separately. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
         </div>
       </div>
 
@@ -1821,12 +1819,13 @@
           <div class="expansion-body">
             <p><strong>What it adds.</strong> Pricing is the highest-signal competitive move and the easiest to miss. This takes a snapshot of each competitor's pricing page every week, compares it to last week's, and highlights exactly what changed.</p>
             <p><strong>Why it's useful.</strong> "Figma lowered their team tier from $15 to $12" lands in your inbox without you ever visiting their site.</p>
+            <p class="heads-up"><strong>Heads up.</strong> Works cleanly on many sites, blocked on some — Cloudflare-protected pages and "contact us" pricing won't scrape. Claude will tell you which of <em>your</em> competitors are reachable and set up a "flag for manual screenshot" fallback for the rest.</p>
             <div class="prompt">
               <div class="prompt-header">
                 <span class="prompt-label">Expansion prompt</span>
                 <button class="copy-btn" type="button">Copy</button>
               </div>
-              <div class="prompt-body">I want to add a pricing-change tracker to my competitor-digest agent. Each week, it should visit each competitor's pricing page, save a snapshot, and compare it to the snapshot from last week. If anything changed (prices, plans, feature lists), it should call that out in the digest. Walk me through how to save snapshots, how to compare them, and what to do the first time it runs (no previous week to compare). Explain in plain English — I've never worked with web scraping before.</div>
+              <div class="prompt-body">I want to add a pricing-change tracker to my competitor-digest agent. Each week, it should visit each competitor's pricing page, save a snapshot, and compare it to the snapshot from last week. If anything changed (prices, plans, feature lists), it should call that out in the digest. First, check which of my competitors' pricing pages are actually reachable (some will be behind bot-walls like Cloudflare, and some will be "contact us" with no public pricing) and tell me which ones are and aren't. For unreachable sites, set up a "flag for manual screenshot" step instead. Walk me through saving snapshots, comparing them, and what to do the first run (no previous week to compare). Plain English — I've never worked with web scraping before.</div>
             </div>
           </div>
         </details>
@@ -1836,12 +1835,13 @@
           <div class="expansion-body">
             <p><strong>What it adds.</strong> Where a company is hiring is where they're investing. This counts open roles on each competitor's careers page every week and flags big jumps by department — a strategy leak before any announcement.</p>
             <p><strong>Why it's useful.</strong> "Anthropic added 8 GTM roles this week, up from 2 last week" is a strong signal about priorities before they're ever shared publicly.</p>
+            <p class="heads-up"><strong>Heads up.</strong> Much easier when a competitor uses a standard hiring tool — <strong>Greenhouse, Lever, or Ashby</strong> — because those publish role data as JSON that's simple to read. Custom-built career pages are harder. Claude will tell you which of yours fall into which bucket.</p>
             <div class="prompt">
               <div class="prompt-header">
                 <span class="prompt-label">Expansion prompt</span>
                 <button class="copy-btn" type="button">Copy</button>
               </div>
-              <div class="prompt-body">I want my competitor-digest agent to track hiring as well. Each week, it should visit each competitor's careers page, count the number of open roles, and group them by department (engineering, sales, marketing, etc.). It should compare to last week and flag any department with a big jump. Walk me through how to find and parse careers pages (they vary a lot — help me handle that), how to save counts over time, and what qualifies as a "big jump." Plain English, step by step.</div>
+              <div class="prompt-body">I want my competitor-digest agent to track hiring as well. Each week, it should visit each competitor's careers page, count the number of open roles, and group them by department (engineering, sales, marketing, etc.). It should compare to last week and flag any department with a big jump. First, check which of my competitors use standard hiring tools (Greenhouse, Lever, Ashby, Workable) vs. custom career pages — the standard ones publish JSON that's much easier to parse. For the easy ones, pull the structured data; for the hard ones, tell me what's possible and what isn't. Walk me through saving counts over time and defining a "big jump." Plain English, step by step.</div>
             </div>
           </div>
         </details>
@@ -1849,14 +1849,15 @@
         <details class="expansion">
           <summary>Customer voice</summary>
           <div class="expansion-body">
-            <p><strong>What it adds.</strong> What competitors say about themselves is spin. What their customers say is signal. This pulls mentions from G2, Reddit, and Twitter/X each week and flags sentiment shifts.</p>
+            <p><strong>What it adds.</strong> What competitors say about themselves is spin. What their customers say is signal. This pulls mentions from the places you can actually reach as a solo builder — <strong>Reddit</strong>, <strong>Hacker News</strong>, and product reviews (App Store, Trustpilot) where they apply — and flags sentiment shifts each week.</p>
             <p><strong>Why it's useful.</strong> If complaints about a competitor's new feature just spiked, that might be your window. Normally you'd miss it.</p>
+            <p class="heads-up"><strong>Heads up.</strong> Skipping G2 and Twitter/X on purpose — G2 blocks scraping and has no public API, and Twitter/X's API is paid with tight limits. The sources above are reachable: Reddit has a working API, Hacker News has a free Algolia search endpoint, and app/product review data is public.</p>
             <div class="prompt">
               <div class="prompt-header">
                 <span class="prompt-label">Expansion prompt</span>
                 <button class="copy-btn" type="button">Copy</button>
               </div>
-              <div class="prompt-body">I want my competitor-digest agent to also listen to what customers are saying. Each week, it should search G2, Reddit, and Twitter/X for mentions of each competitor, summarize the general sentiment, and flag notable shifts (e.g., a spike in complaints). Walk me through which of these sources are easiest to access, how to pull mentions from each, and how to summarize sentiment in a way that's useful. Explain in plain English — assume I haven't used search APIs before.</div>
+              <div class="prompt-body">I want my competitor-digest agent to also listen to what customers are saying. Each week, it should search Reddit (using their API), Hacker News (using the free Algolia search API), and product reviews where they apply (App Store, Trustpilot) for mentions of each competitor, summarize the general sentiment, and flag notable shifts (e.g., a spike in complaints). Skip G2 and Twitter/X — G2 blocks scraping and X's API is paid and limited. Walk me through connecting to each reachable source, how to pull mentions, and how to summarize sentiment. Plain English — assume I haven't used search APIs before.</div>
             </div>
           </div>
         </details>
@@ -2014,12 +2015,13 @@
           <div class="expansion-body">
             <p><strong>What it adds.</strong> Most meal planning happens by pasting recipe links into a note. This has the agent open each link, read the recipe, and extract the ingredients automatically — so you don't have to type them.</p>
             <p><strong>Why it's useful.</strong> Closes the loop between "I saw a recipe I want to try" and "the ingredients are in the cart."</p>
+            <p class="heads-up"><strong>Heads up.</strong> Works for 100+ common food blogs (Smitten Kitchen, Serious Eats, most independent cooking sites) — they publish recipes with structured data that's easy to parse. A few won't work: <strong>NYT Cooking</strong> is paywalled, and Pinterest doesn't expose the recipe. For those, Claude will set up a "paste the recipe in as text" fallback.</p>
             <div class="prompt">
               <div class="prompt-header">
                 <span class="prompt-label">Expansion prompt</span>
                 <button class="copy-btn" type="button">Copy</button>
               </div>
-              <div class="prompt-body">I want my grocery agent to pull recipes directly from URLs I paste into my meal plan doc. When it sees a link (to NYT Cooking, Smitten Kitchen, Serious Eats, etc.), it should open the page, find the ingredient list, and extract the ingredients and quantities. Then add them to the shopping list as usual. Walk me through handling different recipe websites (they format things differently — help me handle that), and what to do when a site blocks automated access. Explain step by step in plain English.</div>
+              <div class="prompt-body">I want my grocery agent to pull recipes directly from URLs I paste into my meal plan doc. When it sees a link (Smitten Kitchen, Serious Eats, most food blogs), it should open the page, find the ingredient list, and extract the ingredients and quantities. Then add them to the shopping list as usual. Start by checking for schema.org/Recipe structured data — most common sites have it and it's easy to parse. For sites that don't (like NYT Cooking behind a paywall, or Pinterest), tell me the limitation and set up a "paste the recipe in as text" fallback the agent can read. Step by step in plain English.</div>
             </div>
           </div>
         </details>
