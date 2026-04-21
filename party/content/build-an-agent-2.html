@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon-180.png">
+  <title>Let's build an agent together — Part 2 [draft] — Grrls in the Loop</title>
+  <meta name="description" content="Draft: from Skill to Sub-agent. A working doc for the Grrls in the Loop workshop.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --mint-light: #d8f5e7;
+      --coral: #F08080;
+      --coral-light: #fce4e4;
+      --yellow: #E8C840;
+      --yellow-light: #faf0c8;
+      --purple: #c7a8ea;
+      --purple-light: #ecdffa;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--purple-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 64px 56px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--grey); font-size: 14px;
+      text-decoration: none; margin-bottom: 32px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--black); }
+
+    .eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 12px;
+    }
+    .eyebrow .draft-tag {
+      display: inline-block; background: var(--yellow);
+      color: var(--black); padding: 2px 8px;
+      border-radius: 4px; font-size: 10px;
+      letter-spacing: 0.1em; margin-left: 6px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px); font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 16px; line-height: 1.15;
+    }
+
+    .intro { font-size: 18px; color: var(--grey); margin-bottom: 32px; line-height: 1.6; }
+
+    p { font-size: 16px; margin-bottom: 16px; line-height: 1.6; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ---- Draft banner ---- */
+    .draft-banner {
+      background: var(--yellow-light);
+      border: 1px dashed #b8931a;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 36px;
+    }
+    .draft-banner .draft-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #8a6f1c; margin-bottom: 8px;
+    }
+    .draft-banner p { font-size: 14px; color: var(--black); margin-bottom: 8px; }
+    .draft-banner p:last-child { margin-bottom: 0; }
+
+    /* ---- What is an agent / shift grid (from Part 1) ---- */
+    .shift-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+      margin: 28px 0;
+    }
+    @media (max-width: 600px) { .shift-grid { grid-template-columns: 1fr; } }
+    .shift-card {
+      background: var(--light-grey);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .shift-from {
+      font-size: 12px; font-weight: 600; color: var(--grey);
+      text-decoration: line-through; margin-bottom: 4px;
+    }
+    .shift-arrow { font-size: 16px; color: var(--grey); margin-bottom: 4px; }
+    .shift-to {
+      font-size: 15px; font-weight: 700; color: var(--black); margin-bottom: 6px;
+    }
+    .shift-desc { font-size: 13px; color: var(--grey); line-height: 1.5; }
+
+    .example-briefing {
+      background: var(--black); color: var(--white);
+      border-radius: 16px; padding: 24px 28px; margin: 28px 0;
+    }
+    .example-briefing .ex-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--mint); margin-bottom: 10px;
+    }
+    .example-briefing p {
+      font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.6; margin-bottom: 8px;
+    }
+    .example-briefing p:last-child { margin-bottom: 0; }
+    .example-briefing strong { color: var(--white); }
+
+    /* ---- Agenda ---- */
+    .agenda {
+      background: var(--light-grey);
+      border-radius: 16px; padding: 22px 28px; margin-bottom: 32px;
+    }
+    .agenda-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 14px;
+    }
+    .agenda-list { list-style: none; padding: 0; display: flex; flex-direction: column; }
+    .agenda-list li { border-top: 1px solid rgba(0,0,0,0.07); }
+    .agenda-list li:first-child { border-top: none; }
+    .agenda-list li a {
+      display: flex; gap: 12px; align-items: center;
+      padding: 11px 0; text-decoration: none; color: var(--black);
+      font-size: 15px; font-weight: 500;
+      transition: opacity 0.15s ease;
+    }
+    .agenda-list li a:hover { opacity: 0.6; }
+    .agenda-list li .n {
+      min-width: 26px; height: 26px; border-radius: 50%;
+      background: var(--black); color: var(--white);
+      font-size: 12px; font-weight: 700; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ---- Vocabulary callout ---- */
+    .vocab-card {
+      background: var(--black); color: var(--white);
+      border-radius: 16px; padding: 24px 28px; margin: 20px 0 32px;
+    }
+    .vocab-card .vocab-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--mint); margin-bottom: 10px;
+    }
+    .vocab-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; color: var(--white); }
+    .vocab-card p { font-size: 14.5px; color: rgba(255,255,255,0.85); line-height: 1.6; margin-bottom: 10px; }
+    .vocab-card p:last-child { margin-bottom: 0; }
+    .vocab-card .defn {
+      background: rgba(168, 230, 206, 0.1);
+      border-left: 3px solid var(--mint);
+      padding: 10px 14px; border-radius: 6px;
+      margin-top: 6px;
+    }
+    .vocab-card .defn p { margin-bottom: 6px; font-size: 13.5px; }
+    .vocab-card .defn p:last-child { margin-bottom: 0; }
+    .vocab-card .defn strong { color: var(--mint); font-weight: 700; }
+
+    /* ---- Steps (collapsible) ---- */
+    details.step {
+      border-top: 1px solid var(--light-grey);
+      padding-top: 40px;
+      margin-top: 40px;
+    }
+    details.step[open] { padding-bottom: 16px; }
+    details.step > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 16px;
+      padding-bottom: 16px;
+      user-select: none;
+    }
+    details.step > summary::-webkit-details-marker { display: none; }
+    details.step > summary .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--black); color: var(--white);
+      font-size: 14px; font-weight: 700; flex-shrink: 0;
+    }
+    details.step > summary h2 {
+      font-size: 26px; font-weight: 700;
+      letter-spacing: -0.015em; line-height: 1.2; flex: 1;
+    }
+    details.step > summary .chevron {
+      width: 22px; height: 22px; flex-shrink: 0; color: var(--grey);
+      transition: transform 0.2s ease;
+    }
+    details.step[open] > summary .chevron { transform: rotate(180deg); }
+    details.step > .step-body { padding-top: 4px; }
+    details.step .step-desc {
+      font-size: 16px; color: var(--grey); margin-bottom: 20px; line-height: 1.6;
+    }
+
+    details.step .step-tag {
+      display: inline-block; background: var(--yellow);
+      color: var(--black); padding: 2px 8px;
+      border-radius: 4px; font-size: 10px;
+      letter-spacing: 0.1em; font-weight: 700;
+      margin-left: 8px; vertical-align: middle;
+      text-transform: uppercase;
+    }
+
+    code, .inline-code {
+      font-family: 'JetBrains Mono', monospace; font-size: 13px;
+      background: var(--light-grey); padding: 2px 6px; border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    /* ---- Placeholder block (for collaborator to fill) ---- */
+    .placeholder-block {
+      background: repeating-linear-gradient(
+        45deg,
+        #fff8d1,
+        #fff8d1 10px,
+        #faf0c8 10px,
+        #faf0c8 20px
+      );
+      border: 2px dashed #b8931a;
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin: 12px 0 20px;
+    }
+    .placeholder-block .ph-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #8a6f1c; margin-bottom: 12px;
+    }
+    .placeholder-block h4 {
+      font-size: 17px; font-weight: 700; margin-bottom: 8px;
+    }
+    .placeholder-block p { font-size: 14.5px; color: var(--black); margin-bottom: 10px; }
+    .placeholder-block p:last-child { margin-bottom: 0; }
+    .placeholder-block ul { margin: 8px 0 0 20px; }
+    .placeholder-block ul li { font-size: 14px; margin-bottom: 6px; color: var(--black); }
+
+    /* ---- Code block for sub-agent YAML ---- */
+    .codeblock {
+      background: var(--black); color: var(--white);
+      border-radius: 12px; padding: 18px 22px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px;
+      line-height: 1.7; overflow-x: auto;
+      margin: 14px 0 20px;
+    }
+    .codeblock .k { color: #a8d8ea; }
+    .codeblock .s { color: #A8E6CE; }
+    .codeblock .c { color: rgba(255,255,255,0.45); }
+    .codeblock .h { color: #E8C840; }
+
+    /* ---- Frontmatter field walkthrough ---- */
+    .fields-list {
+      display: flex; flex-direction: column; gap: 10px; margin: 14px 0 20px;
+    }
+    .field-card {
+      background: var(--light-grey);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .field-card:nth-child(2) { border-left-color: var(--mint); }
+    .field-card:nth-child(3) { border-left-color: var(--coral); }
+    .field-card:nth-child(4) { border-left-color: var(--yellow); }
+    .field-card:nth-child(5) { border-left-color: var(--purple); }
+    .field-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px; font-weight: 700;
+      color: var(--black); margin-bottom: 4px;
+    }
+    .field-what {
+      font-size: 13.5px; color: var(--grey);
+      line-height: 1.5; margin-bottom: 6px;
+    }
+    .field-bridge {
+      font-size: 13px; color: var(--black);
+      background: rgba(255,255,255,0.7); padding: 8px 12px;
+      border-radius: 6px; line-height: 1.5;
+      margin-top: 4px;
+    }
+    .field-bridge strong { color: #2e7d58; font-weight: 700; }
+
+    /* ---- Callback ---- */
+    .callback {
+      background: var(--mint-light);
+      border-left: 4px solid #2e7d58;
+      border-radius: 12px; padding: 18px 22px;
+      margin: 20px 0;
+    }
+    .callback-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #2e7d58; margin-bottom: 8px;
+    }
+    .callback p { font-size: 14.5px; color: var(--black); margin-bottom: 8px; }
+    .callback p:last-child { margin-bottom: 0; }
+
+    /* ---- Debrief / milestone ---- */
+    .debrief {
+      background: var(--coral-light);
+      border-radius: 14px; padding: 20px 24px; margin-top: 20px;
+    }
+    .debrief-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #b23a3a; margin-bottom: 10px;
+    }
+    .debrief p { font-size: 15px; color: var(--black); margin-bottom: 10px; }
+    .debrief p:last-child { margin-bottom: 0; }
+
+    .milestone {
+      background: var(--yellow-light);
+      border-left: 4px solid var(--yellow);
+      border-radius: 8px; padding: 16px 20px; margin-top: 28px;
+    }
+    .milestone-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 6px;
+    }
+    .milestone p { font-size: 15px; color: var(--black); margin: 0; }
+
+    /* ---- Collaborator notes ---- */
+    .collab-notes {
+      background: var(--light-grey);
+      border-radius: 16px; padding: 24px 28px;
+      margin-top: 48px;
+      border-top: 4px solid var(--purple);
+    }
+    .collab-notes h2 {
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.01em; margin-bottom: 10px; line-height: 1.2;
+    }
+    .collab-notes > p { font-size: 14.5px; color: var(--grey); margin-bottom: 16px; }
+    .collab-notes ol { margin-left: 20px; }
+    .collab-notes li { font-size: 14.5px; margin-bottom: 10px; line-height: 1.55; }
+
+    /* ---- What's next section ---- */
+    .next-section {
+      border-top: 1px solid var(--light-grey);
+      padding-top: 40px;
+      margin-top: 40px;
+    }
+    .next-section h2 {
+      font-size: 26px; font-weight: 700;
+      letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.2;
+    }
+    .next-section > p.lead {
+      font-size: 16px; color: var(--grey); margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/party/content/" class="back-link">← Back to resources</a>
+
+    <div class="eyebrow">Day 2 · Session · Part 2 <span class="draft-tag">DRAFT</span></div>
+    <h1>Let's build an agent together — Part 2</h1>
+    <p class="intro">Part 1 built the recipe. Part 2 gives it a body — tools, scoped permissions, and its own context to work in. That's what turns a <strong>Skill</strong> into a <strong>Sub-agent</strong>.</p>
+
+    <div class="draft-banner">
+      <div class="draft-label">⚠ This page is a working draft</div>
+      <p>The skeleton is set. The <strong>skill → sub-agent</strong> bridge (steps 2–3) is drafted as teaching language; connector-specific content (step 1) and scheduling are open for whoever teaches that section.</p>
+      <p>See the <a href="#collab-notes" style="color:var(--black);font-weight:600;">collaborator notes</a> at the bottom for open questions.</p>
+    </div>
+
+    <!-- ==================== WHAT CHANGES TODAY ==================== -->
+    <section>
+      <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:14px;">What changes today?</h2>
+      <p style="color:var(--grey);font-size:16px;margin-bottom:20px;">Yesterday your skill knew <em>how</em> to do the job — but you had to hand it the ingredients. Today, we give it the ability to fetch its own.</p>
+
+      <div class="shift-grid">
+        <div class="shift-card">
+          <div class="shift-from">Knows things</div>
+          <div class="shift-arrow">↓</div>
+          <div class="shift-to">Fetches things</div>
+          <div class="shift-desc">Connectors let it reach into your calendar, inbox, and tools — instead of waiting on you to paste.</div>
+        </div>
+        <div class="shift-card">
+          <div class="shift-from">Lives in your chat</div>
+          <div class="shift-arrow">↓</div>
+          <div class="shift-to">Has its own context</div>
+          <div class="shift-desc">A sub-agent runs in its own window, doing focused work without flooding your main conversation.</div>
+        </div>
+        <div class="shift-card">
+          <div class="shift-from">One loadout for everything</div>
+          <div class="shift-arrow">↓</div>
+          <div class="shift-to">Scoped tools per job</div>
+          <div class="shift-desc">You decide what it can and can't touch — guardrails enforced by design, not by hope.</div>
+        </div>
+      </div>
+
+      <div class="example-briefing">
+        <div class="ex-label">Our running example, continued</div>
+        <p>We're still building the morning briefing. Yesterday the Skill knew the format and the guardrails. Today we give it a <strong>sub-agent body</strong> — one file that bundles your Skill with calendar access, email access, and weather — all scoped so it can't accidentally reach into your personal inbox or post to random channels.</p>
+        <p>At the end of today, you invoke the agent by name from Claude Code and it fetches its own data. No more copy-paste.</p>
+      </div>
+    </section>
+
+    <!-- ==================== AGENDA ==================== -->
+    <div class="agenda" style="margin-top:32px;">
+      <div class="agenda-label">What we'll do</div>
+      <ol class="agenda-list">
+        <li><a href="#vocab"><span class="n">·</span>Vocabulary: tool / MCP / connector</a></li>
+        <li><a href="#step-1"><span class="n">1</span>Turn on your first connector</a></li>
+        <li><a href="#step-2"><span class="n">2</span>Create your sub-agent file</a></li>
+        <li><a href="#step-3"><span class="n">3</span>Invoke it from Claude Code</a></li>
+        <li><a href="#next"><span class="n">·</span>What's next: make it autonomous</a></li>
+      </ol>
+    </div>
+
+    <!-- ==================== VOCABULARY ==================== -->
+    <section id="vocab">
+      <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:14px;">Settling the vocabulary</h2>
+      <p style="color:var(--grey);font-size:16px;margin-bottom:4px;">Three words that mean overlapping things. One analogy, then we move on.</p>
+
+      <div class="vocab-card">
+        <div class="vocab-label">The analogy</div>
+        <h3>A connector is a plug. MCP is the outlet standard. Tools are the appliances inside.</h3>
+
+        <div class="defn">
+          <p><strong>Tool</strong> — a single capability Claude can invoke. "Read this email." "Search this file." "Check the weather." Plural: tools.</p>
+          <p><strong>MCP (Model Context Protocol)</strong> — the open standard for exposing tools to an AI. Any MCP-compatible server can hand tools to Claude. You rarely need to know this exists.</p>
+          <p><strong>Connector</strong> — a pre-packaged MCP bundle for a specific service. Google Calendar has a connector. Gmail has a connector. Slack has a connector. You turn them on; you don't build them.</p>
+        </div>
+
+        <p style="margin-top:14px;">For the rest of this session we'll just say <strong>connector</strong>.</p>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 1 ==================== -->
+    <details class="step" id="step-1" open>
+      <summary>
+        <span class="step-num">1</span>
+        <h2>Turn on your first connector<span class="step-tag">placeholder</span></h2>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="step-body">
+        <p class="step-desc">Before the sub-agent can fetch anything, the connectors it needs have to be turned on. We'll start with just one: <strong>Google Calendar</strong> (probably — collaborator decides).</p>
+
+        <div class="placeholder-block">
+          <div class="ph-label">⚠ For the collaborator teaching this section</div>
+          <h4>This section needs the exact connector flow for whichever tool you demo.</h4>
+          <p>Fill in:</p>
+          <ul>
+            <li>Which connector(s) are reliably set up in Claude Code for workshop attendees</li>
+            <li>Step-by-step how to enable one — screenshots or copy of the UI flow</li>
+            <li>A one-line test prompt to confirm the connector works (e.g. <em>"what's on my calendar tomorrow?"</em>)</li>
+            <li>What to do if attendees don't have the underlying account (backup connector? mock data?)</li>
+            <li>Gotchas — OAuth scopes, workspace admin approvals, org-level restrictions</li>
+          </ul>
+          <p>Keep it hands-on. The goal: every attendee gets <strong>one connector working</strong> before they open step 2.</p>
+        </div>
+
+        <div class="milestone">
+          <div class="milestone-label">You're done when</div>
+          <p>You can ask Claude Code a question that uses the connector, and it returns real data from your account.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== STEP 2 ==================== -->
+    <details class="step" id="step-2" open>
+      <summary>
+        <span class="step-num">2</span>
+        <h2>Create your sub-agent file</h2>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="step-body">
+        <p class="step-desc">A sub-agent is one markdown file in <code>~/.claude/agents/</code>. YAML frontmatter at the top, instructions below — just like a Skill, but with extra fields that bundle tools, connectors, and scope into one package.</p>
+
+        <p class="step-desc" style="margin-bottom:10px;"><strong>The file:</strong> <code>~/.claude/agents/briefing.md</code></p>
+
+        <div class="codeblock"><span class="c">---</span>
+<span class="k">name:</span> <span class="s">briefing</span>
+<span class="k">description:</span> <span class="s">Generate my morning briefing — calendar, messages, weather, and one article. Use when I ask for today's briefing, daily summary, or what's happening today.</span>
+<span class="k">skills:</span> <span class="s">[briefing]</span>
+<span class="k">tools:</span> <span class="s">[Read, WebFetch]</span>
+<span class="k">mcpServers:</span> <span class="s">[gcal, gmail, weather]</span>
+<span class="k">model:</span> <span class="s">haiku</span>
+<span class="c">---</span>
+
+<span class="h">You are the morning briefing agent.</span>
+
+<span class="c"># Short-form reminder of what this agent does.</span>
+<span class="c"># The full instructions live in the "briefing" skill (loaded via `skills:` above).</span>
+
+Your job: fetch today's calendar, unread messages from the last 12 hours,
+local weather, and one article that matches my stated interests — then
+format a briefing exactly as the skill specifies. Stay inside the guardrails
+the skill names.</div>
+
+        <p class="step-desc" style="margin-top:6px;">Six fields do the work. Each one teaches something.</p>
+
+        <div class="fields-list">
+          <div class="field-card">
+            <div class="field-name">name</div>
+            <div class="field-what">A short lowercase identifier. Attendees invoke the agent by this name: <em>"use the briefing agent."</em></div>
+          </div>
+          <div class="field-card">
+            <div class="field-name">description</div>
+            <div class="field-what">One sentence telling Claude <strong>when to delegate</strong> to this agent. Include natural phrases you'd actually say ("today's briefing," "morning summary").</div>
+            <div class="field-bridge">Same pattern as Skill descriptions from Part 1 — Claude reads this to decide whether to invoke.</div>
+          </div>
+          <div class="field-card">
+            <div class="field-name">skills</div>
+            <div class="field-what">References Skills this sub-agent should load at startup. The Skill's full body is injected into the sub-agent's system prompt.</div>
+            <div class="field-bridge"><strong>This is the bridge from Part 1.</strong> Your <code>briefing</code> Skill plugs in here. The sub-agent is not replacing the Skill — it's wrapping it.</div>
+          </div>
+          <div class="field-card">
+            <div class="field-name">tools</div>
+            <div class="field-what">An allowlist of capabilities. Leave it off and it inherits everything; specify it and you lock the sub-agent down.</div>
+            <div class="field-bridge">This is where the <strong>guardrails</strong> story from Part 1 becomes real. "Data it should never access" stops being a wish — it's enforced because you didn't give the sub-agent the tool that could reach it.</div>
+          </div>
+          <div class="field-card">
+            <div class="field-name">mcpServers</div>
+            <div class="field-what">Which connectors the sub-agent can reach. In our example: calendar, gmail, weather. Not Slack DMs. Not Drive. Not whatever else is connected in your main session.</div>
+            <div class="field-bridge">This is where the <strong>reach</strong> story from Part 1 becomes real. Inputs stop being "pasted in" and become "fetched live."</div>
+          </div>
+          <div class="field-card">
+            <div class="field-name">model</div>
+            <div class="field-what">Which model the sub-agent uses. Haiku is fast and cheap — great for a briefing. Sonnet or Opus when the task needs more reasoning.</div>
+            <div class="field-bridge">A sub-agent lets you pick a <strong>cheaper, faster model</strong> for a narrow job without affecting your main session.</div>
+          </div>
+        </div>
+
+        <p class="step-desc" style="margin-top:10px;">You can either write this file by hand, or use Claude Code's <code>/agents</code> command to generate it interactively. Either way, the structure above is what lands on disk.</p>
+
+        <div class="debrief">
+          <div class="debrief-label">What's actually happening here</div>
+          <p>Your Skill from Part 1 is <em>the recipe</em>. This sub-agent file is <em>the kitchen</em> — a scoped space with the exact tools it needs, the right model for the job, and no access to anything it doesn't need.</p>
+          <p>When you invoke this sub-agent, Claude opens a fresh context window, loads your Skill's instructions, gives it just those tools and connectors, and lets it work. When it's done, you get the briefing back — not the 20 tool calls it took to produce it.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== STEP 3 ==================== -->
+    <details class="step" id="step-3" open>
+      <summary>
+        <span class="step-num">3</span>
+        <h2>Invoke it from Claude Code</h2>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="step-body">
+        <p class="step-desc">Restart Claude Code so it picks up your new sub-agent. Then in any session, ask for it by name:</p>
+
+        <div class="codeblock" style="background:var(--light-grey);color:var(--black);border:1px solid rgba(0,0,0,0.08);">Use the briefing agent to give me today's briefing.</div>
+
+        <p class="step-desc" style="margin-top:6px;">Or just describe what you want — if your <code>description</code> is good, Claude matches automatically:</p>
+
+        <div class="codeblock" style="background:var(--light-grey);color:var(--black);border:1px solid rgba(0,0,0,0.08);">What's my morning briefing?</div>
+
+        <p class="step-desc" style="margin-top:20px;"><strong>What you should see:</strong></p>
+        <ul style="font-size:15px;color:var(--black);margin:0 0 20px 20px;line-height:1.7;">
+          <li>Claude Code announces it's delegating to the <code>briefing</code> sub-agent</li>
+          <li>A separate context window opens (you'll see it in the UI)</li>
+          <li>The sub-agent fetches data from your connectors, runs the Skill's instructions, and returns the formatted briefing</li>
+          <li>Your main session gets the final output — not the raw tool calls</li>
+        </ul>
+
+        <div class="callback">
+          <div class="callback-label">Callback to evals</div>
+          <p>Remember the success criteria you wrote in Part 1? <em>"I know how to dress based on the weather. I know what workout I have coming up. One article I'm excited to read — tech, finance, or politics, under 10 minutes."</em></p>
+          <p>Until now, those were <strong>aspirational</strong>. The Skill couldn't actually fetch the weather; it worked with whatever you pasted in. Now the sub-agent fetches real weather, real calendar, real articles. Your criteria finally become <strong>testable</strong>.</p>
+          <p>Run the briefing three days in a row. For each run, grade it against your criteria. If one criterion keeps failing — your evals just told you what to fix next.</p>
+        </div>
+
+        <div class="milestone">
+          <div class="milestone-label">You're done when</div>
+          <p>You invoke the briefing by name, the sub-agent runs in its own context, fetches live data, and returns a briefing that passes your eval criteria.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== WHAT'S NEXT ==================== -->
+    <section id="next" class="next-section">
+      <h2>What's next: autonomy</h2>
+      <p class="lead">Your sub-agent is stage two. Stage three flips the last switch — it runs without you invoking it.</p>
+
+      <div class="vocab-card" style="background:var(--black);">
+        <div class="vocab-label">Stage three</div>
+        <h3>Add a trigger.</h3>
+        <p>A cron job at 7:30am. A webhook when a calendar event is created. An event when an email with a certain subject lands. Any of these can invoke your sub-agent without a human in the loop.</p>
+        <p>This is where sub-agents stop being "things I use" and start being "things running for me."</p>
+        <p class="defn" style="background:rgba(199,168,234,0.1);border-left-color:var(--purple);">
+          <strong>Heads-up for the collaborator:</strong> scheduling is open-ended — could be Claude Code's built-in scheduling (if available), macOS <code style="background:rgba(255,255,255,0.1);color:#ecdffa;">launchd</code>, cron, GitHub Actions, a simple Python loop. Pick one and teach it concretely.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== COLLABORATOR NOTES ==================== -->
+    <section id="collab-notes" class="collab-notes">
+      <h2>Collaborator notes</h2>
+      <p>Open questions and decisions for whoever fills in the placeholder sections.</p>
+
+      <ol>
+        <li><strong>Which connector(s) do we demo in step 1?</strong> Google Calendar is the safest bet — Gmail is a close second. Slack usually requires workspace admin. What's reliably available for the room on the day?</li>
+        <li><strong>How deep do we go on MCP-as-protocol?</strong> Current draft teaches it once in the vocabulary callout and then never again. Is that enough?</li>
+        <li><strong>Do we teach <code>/agents</code> (the interactive command) or raw file creation?</strong> Interactive is easier for non-technical attendees. Raw file is more honest. Could show both.</li>
+        <li><strong>Is scheduling in scope for Part 2, or separate?</strong> Current draft punts it to a "Stage 3" section at the end. Could fold it in as a real Step 4 if time allows.</li>
+        <li><strong>What's the safest demo account?</strong> We don't want attendees connecting their real personal Gmail on a shared WiFi. Throwaway test accounts?</li>
+        <li><strong>How do attendees who can't get a connector working not get stuck?</strong> A "mocked connector" backup plan — maybe a local JSON file the sub-agent reads — so they can still complete the session.</li>
+        <li><strong>Does the sub-agent file get checked into version control?</strong> Part 1's Skill lives in <code>~/.claude/</code> (user scope). Sub-agents can be either user or project scope. Current draft uses user scope for consistency — open to change.</li>
+      </ol>
+    </section>
+
+  </div>
+</body>
+</html>
