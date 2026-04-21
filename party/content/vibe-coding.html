@@ -252,55 +252,23 @@
     }
 
     /* ---- Session dividers ---- */
-    .session {
+    /* ---- Phase header ---- */
+    .phase {
       border-top: 1px solid var(--light-grey);
       padding-top: 48px;
       margin-top: 48px;
     }
-
-    /* ---- Collapsible details ---- */
-    .session-details { width: 100%; }
-    .session-details > summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex; align-items: flex-start;
-      justify-content: space-between; gap: 12px;
-      user-select: none; outline: none;
+    .phase-eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--coral); margin-bottom: 8px;
     }
-    .session-details > summary::-webkit-details-marker { display: none; }
-    .session-summary-main { flex: 1; min-width: 0; }
-    .session-tag {
-      display: inline-flex; align-items: center;
-      gap: 8px; margin-bottom: 12px;
-    }
-    .session-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--black); color: var(--white);
-      font-size: 14px; font-weight: 700; flex-shrink: 0;
-    }
-    .session-label {
-      font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--grey);
-    }
-    .session-details h2 {
+    .phase-title {
       font-size: 26px; font-weight: 700;
-      letter-spacing: -0.015em; margin-bottom: 0; line-height: 1.2;
+      letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.2;
     }
-    .chevron {
-      width: 32px; height: 32px; flex-shrink: 0;
-      background: var(--light-grey); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--grey); margin-top: 4px;
-      transition: transform 0.2s ease, background 0.15s ease;
-    }
-    .session-details[open] .chevron { transform: rotate(180deg); }
-    .session-details > summary:hover .chevron { background: #ebebea; }
-    .session-body {
-      padding-top: 16px;
-    }
-    .session-body .session-desc {
-      font-size: 16px; color: var(--grey); margin-bottom: 32px; line-height: 1.6;
+    .phase-desc {
+      font-size: 16px; color: var(--grey);
+      margin-bottom: 32px; line-height: 1.6;
     }
 
     /* ---- Step labels within a session ---- */
@@ -428,20 +396,6 @@
     }
     .deploy-card ol li { font-size: 14.5px; margin-bottom: 6px; line-height: 1.55; }
     .deploy-card strong { color: var(--white); }
-
-    /* ---- Milestone ---- */
-    .milestone {
-      background: var(--yellow-light);
-      border-left: 4px solid var(--yellow);
-      border-radius: 8px; padding: 16px 20px; margin-top: 32px;
-    }
-    .milestone-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--grey); margin-bottom: 6px;
-    }
-    .milestone p { font-size: 15px; color: var(--black); margin: 0; }
-    .milestone ul { margin: 6px 0 0 22px; padding: 0; }
-    .milestone ul li { font-size: 14.5px; margin-bottom: 4px; }
 
     /* =====================================================
        ---- Carousel: "What goes wrong in AI builds" ----
@@ -728,20 +682,10 @@
     </div>
 
     <!-- ==================== SESSION 1 ==================== -->
-    <section class="session" id="v1">
-      <details class="session-details" open>
-      <summary>
-        <div class="session-summary-main">
-          <div class="session-tag">
-            <div class="session-num">1</div>
-            <span class="session-label">Step 1</span>
-          </div>
-          <h2>Build your V1</h2>
-        </div>
-        <span class="chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </summary>
-      <div class="session-body">
-      <p class="session-desc">The goal is one thing: get something working. Take the spec you wrote in the last session and paste it directly into Lovable. Don't rewrite it, don't summarize it — just drop it in as-is.</p>
+    <section class="phase" id="v1">
+      <div class="phase-eyebrow">Step 1</div>
+      <h2 class="phase-title">Build your V1</h2>
+      <p class="phase-desc">The goal is one thing: get something working. Take the spec you wrote in the last session and paste it directly into Lovable. Don't rewrite it, don't summarize it — just drop it in as-is.</p>
 
       <div class="activity">
         <div class="activity-label">Do this</div>
@@ -758,30 +702,13 @@
         <p>Don't judge the design. Ask: does this do the core job? Can a user do the thing the spec describes? Are the main screens there?</p>
         <p>It will be imperfect. That's the point. You now have something real to react to — which is far more useful than a blank page.</p>
       </div>
-
-      <div class="milestone">
-        <div class="milestone-label">You're done when</div>
-        <p>Every section in your spec has a visible counterpart in the Lovable preview — even if ugly — and you have a written list of 3–5 specific things to change.</p>
-      </div>
-      </div><!-- /session-body -->
-      </details>
     </section>
 
     <!-- ==================== SESSION 2 / ITERATE ==================== -->
-    <section class="session" id="iterate">
-      <details class="session-details">
-      <summary>
-        <div class="session-summary-main">
-          <div class="session-tag">
-            <div class="session-num">2</div>
-            <span class="session-label">Step 2</span>
-          </div>
-          <h2>Iterate</h2>
-        </div>
-        <span class="chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </summary>
-      <div class="session-body">
-      <p class="session-desc">You will not get it right on the first build. That's not a failure — that's the process. The skill isn't building a perfect V1. It's knowing how to give good feedback and turn it into specific, actionable instructions for Lovable.</p>
+    <section class="phase" id="iterate">
+      <div class="phase-eyebrow">Step 2</div>
+      <h2 class="phase-title">Iterate</h2>
+      <p class="phase-desc">You will not get it right on the first build. That's not a failure — that's the process. The skill isn't building a perfect V1. It's knowing how to give good feedback and turn it into specific, actionable instructions for Lovable.</p>
 
       <div class="insight">
         <div class="insight-label">The iteration loop</div>
@@ -1021,30 +948,13 @@
         <p>Review what changed. Does it look closer to what you meant? Are there new problems the fix introduced? Write down a fresh set of observations and repeat the loop.</p>
         <p>Most apps need 3–5 rounds of iteration before they feel right. That's normal.</p>
       </div>
-
-      <div class="milestone">
-        <div class="milestone-label">You're done when</div>
-        <p>You can walk through the core user flow from your spec end-to-end in Lovable without hitting anything broken, missing, or clearly wrong. Visual polish can still be rough — that's the next step.</p>
-      </div>
-      </div><!-- /session-body -->
-      </details>
     </section>
 
     <!-- ==================== SESSION 3 / DESIGN ==================== -->
-    <section class="session" id="design">
-      <details class="session-details">
-      <summary>
-        <div class="session-summary-main">
-          <div class="session-tag">
-            <div class="session-num">3</div>
-            <span class="session-label">Step 3</span>
-          </div>
-          <h2>Design &amp; refine</h2>
-        </div>
-        <span class="chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </summary>
-      <div class="session-body">
-      <p class="session-desc">Now that you have something working, make it feel intentional. Visual design is a lot easier to get right when the structure is already solid.</p>
+    <section class="phase" id="design">
+      <div class="phase-eyebrow">Step 3</div>
+      <h2 class="phase-title">Design &amp; refine</h2>
+      <p class="phase-desc">Now that you have something working, make it feel intentional. Visual design is a lot easier to get right when the structure is already solid.</p>
 
       <div class="step-label">Step 1 — Define your visual style</div>
 
@@ -1132,49 +1042,26 @@
         <div class="prompt-body" data-prompt-body="tighten"></div>
       </div>
 
-      <div class="step-label">Step 3 — Deploy and share</div>
+      <div class="step-label">Step 3 — Deploy</div>
 
       <div class="deploy-card">
-        <div class="deploy-eyebrow">Ship after every round</div>
-        <h3>Deploy and get it in front of one person</h3>
-        <p>Lovable has a one-click deploy in the top-right. Use it every round — not just at the end. A live URL is infinitely more useful than a preview inside the tool.</p>
+        <div class="deploy-eyebrow">Your first deploy</div>
+        <h3>Deploy</h3>
+        <p>This is your first deploy — you'll redeploy at the end after making more changes.</p>
         <ol>
-          <li>Hit <strong>Publish</strong> in Lovable. Copy the live URL.</li>
-          <li>Send it to one person who might actually use it. Not a crowd — one person.</li>
-          <li>Ask them: <em>"What do you think this does? Would you use it? Where did you get stuck?"</em> Don't explain the app first.</li>
-          <li>Write down what they said verbatim. That becomes the next round of observations for Step 2.</li>
+          <li>In Lovable, click <strong>Share</strong> (or <strong>Publish</strong> depending on your version)</li>
+          <li>Follow the prompts to deploy</li>
+          <li>You'll get a URL — this is your live page</li>
+          <li>Open it on your phone to make sure it works</li>
         </ol>
-        <p><strong>Real feedback beats your own intuition every time.</strong> Your brain fills in gaps a stranger's won't.</p>
       </div>
-
-      <div class="milestone">
-        <div class="milestone-label">You're done when</div>
-        <p>Your app is live at a shareable URL, and one person who hasn't seen it before can:</p>
-        <ul>
-          <li>Describe what the app does without you explaining it</li>
-          <li>Complete the core flow on their own</li>
-          <li>Tell you — unprompted — whether they'd use it</li>
-        </ul>
-      </div>
-      </div><!-- /session-body -->
-      </details>
     </section>
 
     <!-- ==================== SESSION 4 / INTELLIGENCE ==================== -->
-    <section class="session" id="intelligence">
-      <details class="session-details">
-      <summary>
-        <div class="session-summary-main">
-          <div class="session-tag">
-            <div class="session-num">4</div>
-            <span class="session-label">Step 4</span>
-          </div>
-          <h2>Add the intelligence layer</h2>
-        </div>
-        <span class="chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </summary>
-      <div class="session-body">
-      <p class="session-desc">Now that you have a working, good-looking app, you can ask: where does AI actually belong? This is much easier to answer now than it was before you built anything.</p>
+    <section class="phase" id="intelligence">
+      <div class="phase-eyebrow">Step 4</div>
+      <h2 class="phase-title">Add the intelligence layer</h2>
+      <p class="phase-desc">Now that you have a working, good-looking app, you can ask: where does AI actually belong? This is much easier to answer now than it was before you built anything.</p>
 
       <div class="step-label">Step 1 — Find the right place for AI</div>
 
@@ -1224,12 +1111,14 @@
         <p>If it doesn't clear that bar, remove it. A clean app beats a cluttered one with AI in it.</p>
       </div>
 
-      <div class="milestone">
-        <div class="milestone-label">You're done when</div>
-        <p>You can point to the specific step the AI improved, show before/after, and say in one sentence why the app is better with it than without it. If you can't — cut it.</p>
+      <div class="step-label">Step 3 — Redeploy</div>
+
+      <div class="deploy-card">
+        <div class="deploy-eyebrow">Ship your updates</div>
+        <h3>Redeploy</h3>
+        <p>You've made changes since you last published. Your live URL is still showing the old version. Hit <strong>Publish</strong> again in Lovable to push your updates live.</p>
+        <p>Every time you make changes you want people to see, you need to redeploy. It takes a few seconds.</p>
       </div>
-      </div><!-- /session-body -->
-      </details>
     </section>
 
   </div>
@@ -1573,28 +1462,16 @@ Be explicit about where in the UI this lives and exactly what the AI returns.`
     renderAllPrompts();
 
     // =====================================================
-    // Agenda links: open section + scroll
+    // Agenda links: smooth-scroll to section
     // =====================================================
     document.querySelectorAll('.agenda-list a[href^="#"]').forEach(link => {
       link.addEventListener('click', e => {
         e.preventDefault();
         const id = link.getAttribute('href').slice(1);
         const section = document.getElementById(id);
-        if (section) {
-          const details = section.querySelector('.session-details');
-          if (details) details.open = true;
-          setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 10);
-        }
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
-
-    if (window.location.hash) {
-      const section = document.querySelector(window.location.hash);
-      if (section) {
-        const details = section.querySelector('.session-details');
-        if (details) details.open = true;
-      }
-    }
   </script>
 </body>
 </html>
