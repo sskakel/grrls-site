@@ -915,6 +915,21 @@
     .help-form .gen-actions {
       margin-top: 14px;
     }
+    .placeholder-slot {
+      background: var(--yellow-light);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border-bottom: 2px dashed var(--yellow);
+      font-style: italic;
+      color: var(--grey);
+    }
+    .placeholder-slot.filled {
+      background: transparent;
+      padding: 0;
+      border-bottom: none;
+      font-style: normal;
+      color: inherit;
+    }
     @media (max-width: 600px) {
       .help-section { padding: 28px 22px; }
       .help-card { padding: 18px; }
@@ -944,14 +959,11 @@
       <!-- Prompt 1: getting started -->
       <div class="help-card">
         <div class="help-card-label">When you don't know how to get started</div>
-        <form class="help-form" id="help-form" autocomplete="off">
+        <form class="help-form" id="help-form" autocomplete="off" onsubmit="return false;">
           <div class="gen-field">
             <label for="help-goal">What do you want to get done?</label>
             <div class="gen-hint">e.g., "connect Claude to my Google Calendar"</div>
             <input id="help-goal" type="text" placeholder="">
-          </div>
-          <div class="gen-actions">
-            <button type="submit" class="btn-generate">Generate prompt →</button>
           </div>
         </form>
 
@@ -960,7 +972,7 @@
             <span class="prompt-label">Paste into Claude</span>
             <button class="copy-btn" type="button">Copy</button>
           </div>
-          <div class="prompt-body" id="help-prompt-1-body">I'm trying to [describe what you want to do]. Walk me through the simplest way to accomplish this and be very clear about what I have to do and what you can help me with. Assume I'm smart but not technical and have never done this before. Also, if anything I'm doing is risky, please call that out and help me calibrate the level of risk and whether I need to be concerned.</div>
+          <div class="prompt-body" id="help-prompt-1-body">I'm trying to <span class="placeholder-slot" id="help-placeholder">[describe what you want to do]</span>. Walk me through the simplest way to accomplish this and be very clear about what I have to do and what you can help me with. Assume I'm smart but not technical and have never done this before. Also, if anything I'm doing is risky, please call that out and help me calibrate the level of risk and whether I need to be concerned.</div>
         </div>
       </div>
 
@@ -1944,23 +1956,22 @@ On Tuesday we had a 47-minute outage that affected roughly 12% of our customers.
       update();
     })();
 
-    // ---- Help prompt generator ----
+    // ---- Help prompt live fill ----
     (function() {
-      const form = document.getElementById('help-form');
-      if (!form) return;
       const input = document.getElementById('help-goal');
-      const body = document.getElementById('help-prompt-1-body');
-      const placeholder = "I'm trying to [describe what you want to do]. Walk me through the simplest way to accomplish this and be very clear about what I have to do and what you can help me with. Assume I'm smart but not technical and have never done this before. Also, if anything I'm doing is risky, please call that out and help me calibrate the level of risk and whether I need to be concerned.";
-      const template = (goal) => `I'm trying to ${goal}. Walk me through the simplest way to accomplish this and be very clear about what I have to do and what you can help me with. Assume I'm smart but not technical and have never done this before. Also, if anything I'm doing is risky, please call that out and help me calibrate the level of risk and whether I need to be concerned.`;
+      const slot = document.getElementById('help-placeholder');
+      if (!input || !slot) return;
+      const emptyText = '[describe what you want to do]';
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const goal = input.value.trim();
-        body.textContent = goal ? template(goal) : placeholder;
-        const btn = form.querySelector('.btn-generate');
-        const original = btn.textContent;
-        btn.textContent = 'Generated ✓';
-        setTimeout(() => { btn.textContent = original; }, 1400);
+      input.addEventListener('input', () => {
+        const raw = input.value;
+        if (raw.trim()) {
+          slot.textContent = raw;
+          slot.classList.add('filled');
+        } else {
+          slot.textContent = emptyText;
+          slot.classList.remove('filled');
+        }
       });
     })();
   </script>
