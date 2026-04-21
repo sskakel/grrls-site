@@ -304,9 +304,11 @@
       <div class="toc-title">In this module</div>
       <ol>
         <li><a href="#lesson-1">Four principles to work by</a></li>
-        <li><a href="#lesson-2">Know what to handle carefully</a></li>
-        <li><a href="#lesson-3">Troubleshoot like an engineer</a></li>
-        <li><a href="#lesson-4">Use GitHub without fear</a></li>
+        <li><a href="#lesson-2">Know when to use AI</a></li>
+        <li><a href="#lesson-3">Know what to handle carefully</a></li>
+        <li><a href="#lesson-4">Use the least access that gets the job done</a></li>
+        <li><a href="#lesson-5">Troubleshoot like an engineer</a></li>
+        <li><a href="#lesson-6">Use GitHub without fear</a></li>
       </ol>
     </div>
 
@@ -338,6 +340,26 @@
     <!-- LESSON 2 -->
     <section class="lesson" id="lesson-2">
       <div class="lesson-num">2</div>
+      <h2>Know when to use AI</h2>
+      <p>AI is <em>non-deterministic</em> — ask it the same question twice and you might get two slightly different answers. That's a feature for some tasks (judgment, generation, summarization) and a bug for others (classifying the same thing consistently, thousands of times).</p>
+      <p>If a task has a right answer that should be the same every time, that's a <em>deterministic</em> task. Filters, rules, and plain code will do it cheaper, faster, and more reliably than AI ever will. For those tasks, don't use AI to run them — use AI to <em>build</em> them.</p>
+
+      <div class="section-label">An example: flagging priority email</div>
+      <ul>
+        <li><strong>Expensive way.</strong> Have AI read every email in real time and decide if it's priority. Costs money per email, adds latency, and the answer can drift day to day.</li>
+        <li><strong>Better way.</strong> Paste 200 of your recent emails into Claude. Tell it what priority looks like for you. Have a conversation to design a set of Gmail filters that would catch them. Then set those filters up (or have AI do it). Gmail now runs the classification — deterministically, for free, forever.</li>
+      </ul>
+      <p>You're still using AI. You're just using it to build the tool, not to run the tool.</p>
+
+      <div class="tip">
+        <strong>Rule of thumb</strong>
+        If the task has a consistent answer every time ("is this from my boss?", "is this over $1,000?"), use AI to <em>design the rules</em>. If it genuinely needs fresh judgment each time ("does this draft strike the right tone?"), use AI to <em>do the task</em>.
+      </div>
+    </section>
+
+    <!-- LESSON 3 -->
+    <section class="lesson" id="lesson-3">
+      <div class="lesson-num">3</div>
       <h2>Know what to handle carefully</h2>
       <p>Three categories of information you should never paste casually, commit to a repo, or share in a chat:</p>
 
@@ -360,9 +382,32 @@
       </div>
     </section>
 
-    <!-- LESSON 3 -->
-    <section class="lesson" id="lesson-3">
-      <div class="lesson-num">3</div>
+    <!-- LESSON 4 -->
+    <section class="lesson" id="lesson-4">
+      <div class="lesson-num">4</div>
+      <h2>Use the least access that gets the job done</h2>
+      <p>When you connect an AI or an agent to your data — email, calendar, docs, a database — start with the minimum access you can get away with. Engineers call this <em>principle of least privilege</em>. It's one of the most reliable ways to not ruin your own day.</p>
+
+      <div class="section-label">A ladder, from safest to riskiest</div>
+      <ul>
+        <li><strong>One-time export.</strong> Download the data, feed it in, done. No live connection. Great for analysis or designing a rule-based system (see the email filter example above).</li>
+        <li><strong>Read-only.</strong> The agent can see but can't change anything. Worst case: it looked at the wrong thing — nothing got broken.</li>
+        <li><strong>Read + create.</strong> Can make new things but can't modify or delete existing ones. "Draft this email in my drafts folder" — you still review and send.</li>
+        <li><strong>Full read + write + delete.</strong> Everything. Use for things you've tested repeatedly, on non-critical data first.</li>
+      </ul>
+
+      <div class="section-label">Practical rules</div>
+      <ul>
+        <li><strong>Start one rung lower than you think you need.</strong> You can always add access later; undoing damage is much harder.</li>
+        <li><strong>Scope by time or folder when you can.</strong> If the task only needs last week's emails, don't grant access to the whole archive.</li>
+        <li><strong>Test on a non-real version first.</strong> A test folder, a test calendar, a sample spreadsheet — before pointing the agent at the real thing.</li>
+        <li><strong>For work data, read your company's AI policy first.</strong> Most have rules about what data can go into outside AI tools, and those rules matter.</li>
+      </ul>
+    </section>
+
+    <!-- LESSON 5 -->
+    <section class="lesson" id="lesson-5">
+      <div class="lesson-num">5</div>
       <h2>Troubleshoot like an engineer</h2>
       <p>The single biggest habit that separates people who feel confident vs. stuck is the willingness to just… look stuff up. Engineers constantly google error messages, skim docs, and ask AI what something means. That's the job, not a sign of weakness.</p>
 
@@ -379,9 +424,9 @@
       </div>
     </section>
 
-    <!-- LESSON 4 -->
-    <section class="lesson" id="lesson-4">
-      <div class="lesson-num">4</div>
+    <!-- LESSON 6 -->
+    <section class="lesson" id="lesson-6">
+      <div class="lesson-num">6</div>
       <h2>Use GitHub without fear</h2>
       <p>GitHub is just version control for folders of code — a backup system with history. You save snapshots (commits), push them online, and if something breaks you can roll back to the last working version. That's really it.</p>
 
