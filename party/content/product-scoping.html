@@ -649,6 +649,12 @@
       padding: 1px 6px;
       color: var(--grey);
       font-style: italic;
+      border-bottom: 2px dashed var(--yellow);
+    }
+    .prompt-body .placeholder.filled {
+      color: var(--black);
+      font-style: normal;
+      border-bottom: none;
     }
 
     /* ---- Prework (pre-AI warm up) ---- */
@@ -1311,32 +1317,32 @@ Then tell me: which one of these feels most worth going after, and why?</div>
       const conceptField = document.getElementById('f-concept');
 
       const TEMPLATES = {
-        'step-3': (p, c) => ({
-          text: `Here's the problem I want to solve: ${p || '{{PROBLEM}}'}
+        'step-3': () => ({
+          text: `Here's the problem I want to solve: {{PROBLEM}}
 
 Is this better solved by an app (a UI I interact with) or an agent (something that runs automatically in the background without me)? Think about: does the user need to make choices along the way? Do they need to review output before acting on it? Would they want control over timing or specifics?
 
 For this session I'm focused on apps — things with a UI. If you think this is actually better as an agent, say so, and I'll come back to it later.`,
           requires: ['problem']
         }),
-        'step-4': (p, c) => ({
-          text: `Imagine the best version of an app that solves this problem: ${p || '{{PROBLEM}}'}
+        'step-4': () => ({
+          text: `Imagine the best version of an app that solves this problem: {{PROBLEM}}
 
 Walk me through what the app does and how I use it. What do I see when I open it? What do I do? What does the app do for me? What would make it feel magical vs. tedious?
 
 Be concrete — describe actual screens and interactions, not features in the abstract.`,
           requires: ['problem']
         }),
-        'step-5': (p, c) => ({
-          text: `For this problem — ${p || '{{PROBLEM}}'} — propose 3-4 meaningfully different app concepts that could solve it. Not three versions of the same idea; different shapes entirely.
+        'step-5': () => ({
+          text: `For this problem — {{PROBLEM}} — propose 3-4 meaningfully different app concepts that could solve it. Not three versions of the same idea; different shapes entirely.
 
 For each, tell me: what the user does, what makes it good, and what might make it not worth building. Then tell me which one you'd personally pick if you were going to build it this weekend, and why.`,
           requires: ['problem']
         }),
-        'step-6': (p, c) => ({
-          text: `My problem: ${p || '{{PROBLEM}}'}
+        'step-6': () => ({
+          text: `My problem: {{PROBLEM}}
 
-My app concept: ${c || '{{CONCEPT}}'}
+My app concept: {{CONCEPT}}
 
 Help me scope this down to the simplest version that still solves the core problem — the kind of thing I could get working in a weekend.
 
@@ -1345,20 +1351,30 @@ What's the ONE flow that HAS to work? What should I explicitly cut from v1 and l
         })
       };
 
-      function renderPromptBody(el, text) {
-        // Split text by our placeholder tokens and render placeholders with a visual style
+      function renderPromptBody(el, text, values) {
+        // Split on placeholder tokens; render each as a styled span (filled or empty)
         const parts = text.split(/(\{\{PROBLEM\}\}|\{\{CONCEPT\}\})/g);
         el.innerHTML = '';
         parts.forEach(part => {
           if (part === '{{PROBLEM}}') {
             const span = document.createElement('span');
-            span.className = 'placeholder';
-            span.textContent = '[fill in the problem above]';
+            if (values.problem) {
+              span.className = 'placeholder filled';
+              span.textContent = values.problem;
+            } else {
+              span.className = 'placeholder';
+              span.textContent = '[fill in the problem above]';
+            }
             el.appendChild(span);
           } else if (part === '{{CONCEPT}}') {
             const span = document.createElement('span');
-            span.className = 'placeholder';
-            span.textContent = '[fill in the concept above]';
+            if (values.concept) {
+              span.className = 'placeholder filled';
+              span.textContent = values.concept;
+            } else {
+              span.className = 'placeholder';
+              span.textContent = '[fill in the concept above]';
+            }
             el.appendChild(span);
           } else {
             el.appendChild(document.createTextNode(part));
@@ -1374,8 +1390,8 @@ What's the ONE flow that HAS to work? What should I explicitly cut from v1 and l
           const key = body.dataset.template;
           const tmpl = TEMPLATES[key];
           if (!tmpl) return;
-          const { text, requires } = tmpl(p, c);
-          renderPromptBody(body, text);
+          const { text, requires } = tmpl();
+          renderPromptBody(body, text, { problem: p, concept: c });
 
           // Enable copy button only when all required fields are filled
           const card = body.closest('.step-card');
