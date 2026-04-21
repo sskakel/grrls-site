@@ -657,6 +657,56 @@
       border-bottom: none;
     }
 
+    /* ---- Criteria picker ---- */
+    .criteria-picker {
+      margin: 6px 0 16px;
+      padding: 18px 20px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .criteria-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      color: var(--black);
+    }
+    .criteria-hint {
+      font-size: 12px;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+    .criteria-options {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .criteria-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .criteria-option:hover {
+      background: var(--light-grey);
+    }
+    .criteria-option input[type="checkbox"] {
+      margin-top: 3px;
+      flex-shrink: 0;
+      accent-color: var(--yellow);
+    }
+    .criteria-option input:disabled + span {
+      color: var(--grey);
+      opacity: 0.5;
+    }
+    .criteria-option input:disabled ~ * { cursor: not-allowed; }
+
     /* ---- Prework (pre-AI warm up) ---- */
     .prework {
       background: var(--yellow-light);
@@ -1100,24 +1150,36 @@
       </div>
 
       <!-- Step 2 -->
-      <div class="step-card">
+      <div class="step-card" data-step="2">
         <div class="step-header">
           <div class="step-num">2</div>
-          <div class="step-title">Interrogate the top candidates</div>
+          <div class="step-title">Rank by what matters to you</div>
         </div>
-        <div class="step-thinking">Not every problem is worth solving. Which ones are real enough that solving them would actually matter?</div>
+        <div class="step-thinking">Lots of problems are interesting. The right question isn't "which is interesting" — it's "which matters most given what I care about today."</div>
+
+        <div class="criteria-picker">
+          <div class="criteria-label">What matters to you today?</div>
+          <div class="criteria-hint">Pick up to 3. The prompt below updates as you select.</div>
+          <div class="criteria-options" id="criteria-options">
+            <label class="criteria-option"><input type="checkbox" value="It would save me meaningful time"><span>It would save me meaningful time</span></label>
+            <label class="criteria-option"><input type="checkbox" value="I'd actually keep using it, not just build it once"><span>I'd actually keep using it, not just build it once</span></label>
+            <label class="criteria-option"><input type="checkbox" value="It solves a problem I hit often"><span>It solves a problem I hit often</span></label>
+            <label class="criteria-option"><input type="checkbox" value="It fits the tools I'm allowed to use at work"><span>It fits the tools I'm allowed to use at work</span></label>
+            <label class="criteria-option"><input type="checkbox" value="It would help my team or people I manage"><span>It would help my team or people I manage</span></label>
+            <label class="criteria-option"><input type="checkbox" value="I could share it with friends or coworkers"><span>I could share it with friends or coworkers</span></label>
+            <label class="criteria-option"><input type="checkbox" value="It teaches me something new about AI or building"><span>It teaches me something new about AI or building</span></label>
+            <label class="criteria-option"><input type="checkbox" value="It could make money someday"><span>It could make money someday</span></label>
+          </div>
+        </div>
+
         <div class="prompt">
           <div class="prompt-header">
-            <span class="prompt-label">Paste your top 3-5 problems, then this</span>
+            <span class="prompt-label">Paste into the same Claude chat as Step 1</span>
             <button class="copy-btn" type="button">Copy</button>
           </div>
-          <div class="prompt-body">I've narrowed the list to these candidates: [paste your top 3-5 problems]
-
-For each one, interrogate the problem. Who actually has this problem — just me, or a broader group? How often do they hit it? What do they do now instead? What would it cost them if it never got solved?
-
-Then tell me: which one of these feels most worth going after, and why?</div>
+          <div class="prompt-body" data-template="step-2"></div>
         </div>
-        <div class="step-do">Pick the one that's most real, most frequent, and most yours to solve. <strong>Type it into the field below</strong> — every downstream prompt will use it.</div>
+        <div class="step-do">Pick the one that's most worth going after. <strong>Type it into the field below</strong> — every downstream prompt will use it.</div>
       </div>
 
       <!-- Form 1: Problem -->
@@ -1304,19 +1366,21 @@ Then tell me: which one of these feels most worth going after, and why?</div>
       const CONCEPT_KEY = 'grrls-party-scoping-concept';
       const PREWORK_KEY = 'grrls-party-scoping-prework';
 
-      // Prework (no downstream prompts, just persist)
       const preworkField = document.getElementById('f-prework');
-      if (preworkField) {
-        try { preworkField.value = localStorage.getItem(PREWORK_KEY) || ''; } catch (e) {}
-        preworkField.addEventListener('input', () => {
-          try { localStorage.setItem(PREWORK_KEY, preworkField.value); } catch (e) {}
-        });
-      }
-
       const problemField = document.getElementById('f-problem');
       const conceptField = document.getElementById('f-concept');
 
       const TEMPLATES = {
+        'step-2': () => ({
+          text: `Here are some ideas I came up with on my own:
+{{PREWORK}}
+
+Add these to the list you just generated, then rank all of them based on what matters most to me:
+{{CRITERIA}}
+
+Tell me which one you'd pick and why — base it on how well it fits these criteria, not on how novel or exciting it sounds.`,
+          requires: []
+        }),
         'step-3': () => ({
           text: `Here's the problem I want to solve: {{PROBLEM}}
 
@@ -1352,46 +1416,53 @@ What's the ONE flow that HAS to work? What should I explicitly cut from v1 and l
       };
 
       function renderPromptBody(el, text, values) {
-        // Split on placeholder tokens; render each as a styled span (filled or empty)
-        const parts = text.split(/(\{\{PROBLEM\}\}|\{\{CONCEPT\}\})/g);
+        const parts = text.split(/(\{\{PROBLEM\}\}|\{\{CONCEPT\}\}|\{\{PREWORK\}\}|\{\{CRITERIA\}\})/g);
         el.innerHTML = '';
+        const append = (filled, content) => {
+          const span = document.createElement('span');
+          span.className = filled ? 'placeholder filled' : 'placeholder';
+          span.textContent = content;
+          el.appendChild(span);
+        };
         parts.forEach(part => {
           if (part === '{{PROBLEM}}') {
-            const span = document.createElement('span');
-            if (values.problem) {
-              span.className = 'placeholder filled';
-              span.textContent = values.problem;
-            } else {
-              span.className = 'placeholder';
-              span.textContent = '[fill in the problem above]';
-            }
-            el.appendChild(span);
+            values.problem
+              ? append(true, values.problem)
+              : append(false, '[fill in the problem below]');
           } else if (part === '{{CONCEPT}}') {
-            const span = document.createElement('span');
-            if (values.concept) {
-              span.className = 'placeholder filled';
-              span.textContent = values.concept;
-            } else {
-              span.className = 'placeholder';
-              span.textContent = '[fill in the concept above]';
-            }
-            el.appendChild(span);
+            values.concept
+              ? append(true, values.concept)
+              : append(false, '[fill in the concept below]');
+          } else if (part === '{{PREWORK}}') {
+            values.prework
+              ? append(true, values.prework)
+              : append(false, '[your brainstorm — fill in the textarea above]');
+          } else if (part === '{{CRITERIA}}') {
+            values.criteria.length
+              ? append(true, values.criteria.map(c => `- ${c}`).join('\n'))
+              : append(false, '[pick up to 3 criteria above]');
           } else {
             el.appendChild(document.createTextNode(part));
           }
         });
       }
 
+      function getCriteria() {
+        return [...document.querySelectorAll('.criteria-options input:checked')].map(cb => cb.value);
+      }
+
       function updateAll() {
         const p = problemField.value.trim();
         const c = conceptField.value.trim();
+        const prework = preworkField ? preworkField.value.trim() : '';
+        const criteria = getCriteria();
 
         document.querySelectorAll('.prompt-body[data-template]').forEach(body => {
           const key = body.dataset.template;
           const tmpl = TEMPLATES[key];
           if (!tmpl) return;
           const { text, requires } = tmpl();
-          renderPromptBody(body, text, { problem: p, concept: c });
+          renderPromptBody(body, text, { problem: p, concept: c, prework, criteria });
 
           // Enable copy button only when all required fields are filled
           const card = body.closest('.step-card');
@@ -1401,6 +1472,36 @@ What's the ONE flow that HAS to work? What should I explicitly cut from v1 and l
           copyBtn.title = hasAll ? '' : `Fill in the ${requires.join(' and ')} above first`;
         });
       }
+
+      // Prework: persist + trigger prompt updates
+      if (preworkField) {
+        try { preworkField.value = localStorage.getItem(PREWORK_KEY) || ''; } catch (e) {}
+        preworkField.addEventListener('input', () => {
+          try { localStorage.setItem(PREWORK_KEY, preworkField.value); } catch (e) {}
+          updateAll();
+        });
+      }
+
+      // Criteria: persist selections, cap at 3, trigger prompt updates
+      const CRITERIA_KEY = 'grrls-party-scoping-criteria';
+      const criteriaBoxes = document.querySelectorAll('.criteria-options input[type="checkbox"]');
+      function syncCriteriaDisabled() {
+        const checkedCount = [...criteriaBoxes].filter(cb => cb.checked).length;
+        const atMax = checkedCount >= 3;
+        criteriaBoxes.forEach(cb => { cb.disabled = atMax && !cb.checked; });
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(CRITERIA_KEY) || '[]');
+        criteriaBoxes.forEach(cb => { if (saved.includes(cb.value)) cb.checked = true; });
+      } catch (e) {}
+      syncCriteriaDisabled();
+      criteriaBoxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          try { localStorage.setItem(CRITERIA_KEY, JSON.stringify(getCriteria())); } catch (e) {}
+          syncCriteriaDisabled();
+          updateAll();
+        });
+      });
 
       function showSaveIndicator(id) {
         const el = document.getElementById(id);
