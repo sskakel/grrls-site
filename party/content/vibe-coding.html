@@ -40,6 +40,8 @@
       --grey: #6b6b6b;
       --light-grey: #f7f7f5;
       --white: #ffffff;
+      --claude-orange: #c96442;
+      --lovable-pink: #ff4d7d;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -85,7 +87,7 @@
     /* ---- Agenda ---- */
     .agenda {
       background: var(--light-grey);
-      border-radius: 16px; padding: 24px 28px; margin-bottom: 48px;
+      border-radius: 16px; padding: 24px 28px; margin-bottom: 32px;
     }
     .agenda-label {
       font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
@@ -111,6 +113,143 @@
 
     p { font-size: 16px; margin-bottom: 16px; line-height: 1.6; }
     p:last-child { margin-bottom: 0; }
+
+    /* ---- Top-level context card (the spec) ---- */
+    .context-card {
+      background: var(--mint-light);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 48px;
+      border: 1px solid rgba(46, 125, 88, 0.2);
+    }
+    .context-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #2e7d58; margin-bottom: 6px;
+    }
+    .context-card h3 {
+      font-size: 18px; font-weight: 700;
+      letter-spacing: -0.01em; margin-bottom: 6px;
+    }
+    .context-hint { font-size: 14px; color: var(--grey); margin-bottom: 14px; line-height: 1.5; }
+    #f-spec {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      font-family: 'Inter', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      padding: 14px 16px;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--black);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #f-spec:focus {
+      outline: none;
+      border-color: #2e7d58;
+      box-shadow: 0 0 0 3px rgba(168, 230, 206, 0.4);
+    }
+    #f-spec::placeholder { color: #aaa; }
+    .save-indicator {
+      font-size: 12px; color: var(--grey);
+      margin-top: 8px; height: 16px;
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .save-indicator.visible { opacity: 1; }
+
+    /* ---- Form field (inline per-prompt) ---- */
+    .field label {
+      display: block;
+      font-size: 13px; font-weight: 600;
+      color: var(--black); margin-bottom: 4px;
+    }
+    .field .field-hint {
+      font-size: 12px; color: var(--grey); margin-bottom: 8px; line-height: 1.45;
+    }
+    .field textarea,
+    .field input[type="text"],
+    .field input[type="url"] {
+      width: 100%;
+      font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.55;
+      padding: 12px 14px;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--black);
+      resize: vertical;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field textarea:focus,
+    .field input[type="text"]:focus,
+    .field input[type="url"]:focus {
+      outline: none;
+      border-color: #2e7d58;
+      box-shadow: 0 0 0 3px rgba(168, 230, 206, 0.4);
+    }
+    .field textarea::placeholder,
+    .field input::placeholder { color: #aaa; }
+
+    /* ---- Inline form card (before each prompt) ---- */
+    .form-card {
+      background: var(--light-grey);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+    }
+    .form-card .form-card-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 10px;
+    }
+    .form-card .field + .field { margin-top: 12px; }
+    .form-card .form-footnote {
+      font-size: 12px; color: var(--grey);
+      margin-top: 8px; font-style: italic;
+      line-height: 1.45;
+    }
+
+    /* ---- "Uses your spec above" note ---- */
+    .spec-pull-note {
+      font-size: 13px;
+      color: var(--grey);
+      background: var(--mint-light);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .spec-pull-note::before {
+      content: "↑";
+      font-weight: 700;
+      color: #2e7d58;
+    }
+
+    /* ---- Visual style toggle ---- */
+    .style-toggle {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--light-grey);
+      border-radius: 100px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+    .style-toggle button {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px; font-weight: 600;
+      background: transparent;
+      color: var(--grey);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .style-toggle button:hover { color: var(--black); }
+    .style-toggle button.active {
+      background: var(--white);
+      color: var(--black);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
 
     /* ---- Session dividers ---- */
     .session {
@@ -197,17 +336,47 @@
       padding: 10px 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
       background: rgba(0,0,0,0.02);
     }
-    .prompt-label { font-size: 12px; font-weight: 600; color: var(--grey); }
+    .prompt-dest {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600;
+    }
+    .prompt-dest .dest-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .prompt-dest .dest-icon svg { width: 11px; height: 11px; }
+    .prompt-dest.for-claude .dest-icon { background: var(--claude-orange); color: var(--white); }
+    .prompt-dest.for-claude .dest-label { color: var(--claude-orange); }
+    .prompt-dest.for-lovable .dest-icon { background: var(--lovable-pink); color: var(--white); }
+    .prompt-dest.for-lovable .dest-label { color: var(--lovable-pink); }
+    .dest-label-muted { color: var(--grey); font-weight: 500; }
+
     .copy-btn {
       font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
       background: var(--black); color: var(--white); border: none;
       padding: 6px 12px; border-radius: 100px; cursor: pointer; transition: all 0.15s ease;
     }
-    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn:hover:not(:disabled) { opacity: 0.85; }
+    .copy-btn:disabled { opacity: 0.3; cursor: not-allowed; }
     .copy-btn.copied { background: var(--mint); color: var(--black); }
     .prompt-body {
       font-family: 'JetBrains Mono', monospace; font-size: 13px;
       line-height: 1.65; padding: 16px; white-space: pre-wrap; color: var(--black);
+    }
+    .prompt-body .placeholder {
+      background: var(--yellow-light);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: #8a6f1c;
+      font-style: italic;
+    }
+    .prompt-body .filled {
+      background: var(--mint-light);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: #2e7d58;
+      font-style: normal;
     }
 
     /* ---- Debrief ---- */
@@ -234,6 +403,32 @@
     .insight p:last-child { margin-bottom: 0; }
     .insight strong { color: var(--white); }
 
+    /* ---- Deploy step ---- */
+    .deploy-card {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-top: 24px;
+    }
+    .deploy-card .deploy-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint); margin-bottom: 8px;
+    }
+    .deploy-card h3 {
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -0.01em; margin-bottom: 10px; color: var(--white);
+    }
+    .deploy-card p { font-size: 15px; color: rgba(255,255,255,0.85); margin-bottom: 12px; line-height: 1.6; }
+    .deploy-card p:last-child { margin-bottom: 0; }
+    .deploy-card ol {
+      margin: 8px 0 12px 22px;
+      color: rgba(255,255,255,0.9);
+    }
+    .deploy-card ol li { font-size: 14.5px; margin-bottom: 6px; line-height: 1.55; }
+    .deploy-card strong { color: var(--white); }
+
     /* ---- Milestone ---- */
     .milestone {
       background: var(--yellow-light);
@@ -245,9 +440,263 @@
       text-transform: uppercase; color: var(--grey); margin-bottom: 6px;
     }
     .milestone p { font-size: 15px; color: var(--black); margin: 0; }
+    .milestone ul { margin: 6px 0 0 22px; padding: 0; }
+    .milestone ul li { font-size: 14.5px; margin-bottom: 4px; }
+
+    /* =====================================================
+       ---- Carousel: "What goes wrong in AI builds" ----
+       ===================================================== */
+    .carousel {
+      margin: 24px 0 24px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--coral-light);
+    }
+    .carousel-header {
+      padding: 20px 28px 0;
+    }
+    .carousel-header .carousel-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #b23a3a; margin-bottom: 6px;
+    }
+    .carousel-header h3 {
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -0.01em; margin-bottom: 4px;
+    }
+    .carousel-header p {
+      font-size: 14px; color: var(--grey); margin-bottom: 0;
+    }
+    .carousel-viewport { overflow: hidden; }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .carousel-slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      padding: 24px 28px 28px;
+    }
+    .slide-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 10px;
+    }
+    .slide-title {
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -0.01em; line-height: 1.25; margin-bottom: 14px;
+    }
+    .slide-desc {
+      font-size: 14.5px; color: var(--black);
+      line-height: 1.6; margin-bottom: 16px;
+    }
+
+    .slide-checkpoints {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-top: 14px;
+    }
+    @media (max-width: 600px) { .slide-checkpoints { grid-template-columns: 1fr; } }
+    .slide-checkpoint {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .slide-checkpoint .cp-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .slide-checkpoint.catch .cp-label { color: #b23a3a; }
+    .slide-checkpoint.defend .cp-label { color: #2e7d58; }
+    .slide-checkpoint p {
+      font-size: 13px; line-height: 1.5;
+      color: var(--black); margin: 0;
+    }
+
+    /* Slide visuals */
+    .mock-screen {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .mock-screen .mock-titlebar {
+      display: flex; gap: 6px; margin-bottom: 12px;
+    }
+    .mock-screen .mock-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(0,0,0,0.12);
+    }
+    .mock-screen .mock-row {
+      height: 10px; border-radius: 3px; background: var(--light-grey);
+      margin-bottom: 8px;
+    }
+    .mock-screen .mock-row.short { width: 55%; }
+    .mock-screen .mock-row.mid { width: 75%; }
+    .mock-button {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--black); color: var(--white);
+      font-size: 12px; font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+    .mock-callout {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-left: 10px;
+      font-size: 12px; font-weight: 600;
+      color: #b23a3a;
+    }
+    .mock-callout::before {
+      content: "←"; font-weight: 700;
+    }
+
+    /* Side-by-side mock states (slide 2) */
+    .mock-split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-bottom: 14px;
+    }
+    @media (max-width: 600px) { .mock-split { grid-template-columns: 1fr; } }
+    .mock-state {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .mock-state .mock-state-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 10px;
+    }
+    .mock-state.before .mock-state-label { color: #2e7d58; }
+    .mock-state.after .mock-state-label { color: #b23a3a; }
+    .mock-item {
+      background: var(--light-grey);
+      border-radius: 5px;
+      padding: 7px 10px;
+      font-size: 12px;
+      margin-bottom: 5px;
+      color: var(--black);
+    }
+    .mock-empty {
+      font-size: 12px; color: var(--grey);
+      font-style: italic;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    /* Spec-vs-built (slide 3) */
+    .ask-vs-got {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-bottom: 14px;
+    }
+    @media (max-width: 600px) { .ask-vs-got { grid-template-columns: 1fr; } }
+    .avg-col {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .avg-col .avg-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .avg-col.asked .avg-label { color: #2e7d58; }
+    .avg-col.got .avg-label { color: #b23a3a; }
+    .avg-col ul { list-style: none; padding: 0; margin: 0; }
+    .avg-col li {
+      font-size: 13px; line-height: 1.5;
+      padding: 3px 0;
+      color: var(--black);
+    }
+    .avg-col.got li::before {
+      content: "+ "; color: #b23a3a; font-weight: 700;
+    }
+    .avg-col.asked li::before {
+      content: "• "; color: #2e7d58; font-weight: 700;
+    }
+
+    /* Fake data list (slide 4) */
+    .fake-list {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .fake-list .fake-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--light-grey);
+      font-size: 13px;
+    }
+    .fake-list .fake-item:last-child { border-bottom: none; }
+    .fake-list .fake-name { font-weight: 600; color: var(--black); }
+    .fake-list .fake-meta { color: var(--grey); font-size: 12px; }
+    .fake-list .fake-annotation {
+      display: flex; gap: 8px; align-items: center;
+      margin-top: 10px;
+      font-size: 12px; color: #b23a3a;
+      font-weight: 600;
+    }
+    .fake-list .fake-annotation::before {
+      content: "↑";
+      font-weight: 700;
+    }
+
+    /* Vague vs specific prompts (slide 5) */
+    .prompt-compare {
+      display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .prompt-compare .pc-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--coral);
+    }
+    .prompt-compare .pc-card.good {
+      border-left-color: var(--mint);
+    }
+    .prompt-compare .pc-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+    .prompt-compare .pc-card .pc-label { color: #b23a3a; }
+    .prompt-compare .pc-card.good .pc-label { color: #2e7d58; }
+    .prompt-compare .pc-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--black);
+    }
+
+    /* Carousel controls */
+    .carousel-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; background: rgba(0,0,0,0.04);
+    }
+    .carousel-nav {
+      background: var(--white); border: 1px solid rgba(0,0,0,0.1);
+      color: var(--black); border-radius: 50%;
+      width: 36px; height: 36px; font-size: 16px;
+      font-family: inherit; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s ease; padding: 0;
+    }
+    .carousel-nav:hover:not(:disabled) {
+      background: var(--black); color: var(--white); border-color: var(--black);
+    }
+    .carousel-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+    .carousel-dots { display: flex; gap: 10px; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(0,0,0,0.2); border: none; padding: 0;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .dot.active { background: var(--black); transform: scale(1.3); }
+    .dot:hover:not(.active) { background: rgba(0,0,0,0.4); }
 
     @media (max-width: 600px) {
       .container { padding: 40px 24px; }
+      .carousel-slide { padding: 20px 22px 22px; }
+      .slide-title { font-size: 18px; }
     }
   </style>
 </head>
@@ -267,6 +716,15 @@
         <li><a href="#design"><span class="agenda-n">3</span><strong>Design &amp; refine</strong></a></li>
         <li><a href="#intelligence"><span class="agenda-n">4</span><strong>Add the intelligence layer</strong></a></li>
       </ol>
+    </div>
+
+    <!-- ==================== YOUR PRODUCT SPEC ==================== -->
+    <div class="context-card">
+      <div class="context-label">Fill this in first</div>
+      <h3>Your product spec</h3>
+      <p class="context-hint">Paste the full spec you wrote in the Product Spec session — scope, who it's for, core flow, pages, data, out-of-scope, risks, open questions. Every prompt below pulls from it so you don't have to re-explain your app each time.</p>
+      <textarea id="f-spec" placeholder="Paste your full product spec here. It should include your product scope, who it's for, the core flow, the pages and sections, what data the app remembers, what's out of scope for V1, and any risks or open questions."></textarea>
+      <div class="save-indicator" id="spec-save">Saved ✓</div>
     </div>
 
     <!-- ==================== SESSION 1 ==================== -->
@@ -303,7 +761,7 @@
 
       <div class="milestone">
         <div class="milestone-label">You're done when</div>
-        <p>You have a working V1 and a list of observations. Keep them close — you'll need them for the next step.</p>
+        <p>Every section in your spec has a visible counterpart in the Lovable preview — even if ugly — and you have a written list of 3–5 specific things to change.</p>
       </div>
       </div><!-- /session-body -->
       </details>
@@ -328,29 +786,234 @@
       <div class="insight">
         <div class="insight-label">The iteration loop</div>
         <p>Vibe coding works best in tight loops: observe → articulate → fix → repeat. The mistake most people make is trying to fix everything at once, or giving Lovable vague direction like "make it better." <strong>Specific beats comprehensive every time.</strong></p>
-        <p>The prompts below give you a two-step process: first, bring your raw observations to Claude and get structured feedback. Then take that structured feedback and have Claude write the Lovable prompt for you.</p>
+        <p>The prompt below does a two-step handoff for you: first Claude turns your raw observations into structured feedback, then it writes the Lovable prompt you need.</p>
+      </div>
+
+      <!-- ==================== CAROUSEL: WHAT GOES WRONG ==================== -->
+      <div class="carousel" data-carousel role="region" aria-label="Things that go wrong in AI builds">
+        <div class="carousel-header">
+          <div class="carousel-eyebrow">Before you diagnose</div>
+          <h3>Things that commonly go wrong in an AI build</h3>
+          <p>If any of these look familiar, you already know what to put in "what's going wrong."</p>
+        </div>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track" data-carousel-track>
+
+            <!-- Slide 1: polished but broken -->
+            <div class="carousel-slide">
+              <div class="slide-num">1 of 5</div>
+              <h3 class="slide-title">The preview looks polished, but clicking the main button does nothing</h3>
+              <p class="slide-desc">Lovable's default output is a beautiful UI — real buttons, real layouts, real forms. What's missing is what happens when you interact. The button is there, but it's not wired to anything. The form accepts input but doesn't submit. The "Delete" button doesn't delete. First impressions make you think the app works; clicking through proves it doesn't.</p>
+
+              <div class="mock-screen">
+                <div class="mock-titlebar">
+                  <span class="mock-dot"></span>
+                  <span class="mock-dot"></span>
+                  <span class="mock-dot"></span>
+                </div>
+                <div class="mock-row mid"></div>
+                <div class="mock-row short"></div>
+                <div class="mock-row mid"></div>
+                <div style="margin-top: 14px;">
+                  <span class="mock-button">Generate briefing</span>
+                  <span class="mock-callout">nothing happens on click</span>
+                </div>
+              </div>
+
+              <div class="slide-checkpoints">
+                <div class="slide-checkpoint catch">
+                  <div class="cp-label">How to catch it</div>
+                  <p>Before you look at design, walk the happy path end-to-end. Click every button on the core flow. If nothing responds, the "app" is a sketch.</p>
+                </div>
+                <div class="slide-checkpoint defend">
+                  <div class="cp-label">How to fix it</div>
+                  <p>In your next prompt, name the button and the behavior: "When I click <em>Generate briefing</em>, the draft should appear below the input field."</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: data vanishes -->
+            <div class="carousel-slide">
+              <div class="slide-num">2 of 5</div>
+              <h3 class="slide-title">Everything you add disappears the moment you refresh the page</h3>
+              <p class="slide-desc">When Lovable first builds your app, it often stores data in React state — memory that lives only while the tab is open. You add three items, they show up, everything feels alive. Then you hit refresh and the page is empty. Nothing was ever saved to a database.</p>
+
+              <div class="mock-split">
+                <div class="mock-state before">
+                  <div class="mock-state-label">Before refresh</div>
+                  <div class="mock-item">Monday brief · draft</div>
+                  <div class="mock-item">Launch checklist · v2</div>
+                  <div class="mock-item">Roadmap notes</div>
+                </div>
+                <div class="mock-state after">
+                  <div class="mock-state-label">After refresh</div>
+                  <div class="mock-empty">No entries yet</div>
+                </div>
+              </div>
+
+              <div class="slide-checkpoints">
+                <div class="slide-checkpoint catch">
+                  <div class="cp-label">How to catch it</div>
+                  <p>After any action that adds or changes data, refresh the page. If it's gone, you don't have persistence yet — you have memory.</p>
+                </div>
+                <div class="slide-checkpoint defend">
+                  <div class="cp-label">How to fix it</div>
+                  <p>Say it explicitly: "Save each brief to the database and load them on the dashboard." Lovable uses Supabase for storage, but only when you ask for it.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: extra features -->
+            <div class="carousel-slide">
+              <div class="slide-num">3 of 5</div>
+              <h3 class="slide-title">Lovable adds features you never asked for — nav bars, settings pages, sign-up flows</h3>
+              <p class="slide-desc">AI fills ambiguity with averages. If your spec doesn't clearly state what's <em>not</em> in V1, you'll often get a full navigation structure, a settings page, an auth flow, a team dashboard — features pulled from generic SaaS templates. Your one-page checklist becomes a five-page product.</p>
+
+              <div class="ask-vs-got">
+                <div class="avg-col asked">
+                  <div class="avg-label">What your spec asked for</div>
+                  <ul>
+                    <li>A one-page checklist</li>
+                    <li>Task rows with checkboxes</li>
+                    <li>Notes field per task</li>
+                  </ul>
+                </div>
+                <div class="avg-col got">
+                  <div class="avg-label">What Lovable built</div>
+                  <ul>
+                    <li>Sidebar navigation</li>
+                    <li>Sign-up / login</li>
+                    <li>Settings page</li>
+                    <li>Team management</li>
+                    <li>Analytics dashboard</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="slide-checkpoints">
+                <div class="slide-checkpoint catch">
+                  <div class="cp-label">How to catch it</div>
+                  <p>Count the pages. Read the nav. Does everything on screen trace back to something in your spec? If there's a sidebar with five items and your spec had two, you've been expanded.</p>
+                </div>
+                <div class="slide-checkpoint defend">
+                  <div class="cp-label">How to fix it</div>
+                  <p>Be explicit in the next prompt about what to remove: "Remove the sidebar, the settings page, and the sign-up flow. Keep only the checklist page."</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: fake data -->
+            <div class="carousel-slide">
+              <div class="slide-num">4 of 5</div>
+              <h3 class="slide-title">The app shows fake data that looks real, but it's not tied to anything you input</h3>
+              <p class="slide-desc">To make the demo feel alive, Lovable often hardcodes plausible-looking data: "Sarah Chen — 3 tasks", "Acme Corp — last updated 2h ago". It looks like the app is working. It's a static mock. When you try to add your own entry, it may not show up, or it shows up alongside the stubbed rows that won't go away.</p>
+
+              <div class="fake-list">
+                <div class="fake-item">
+                  <span class="fake-name">Sarah Chen</span>
+                  <span class="fake-meta">3 tasks · updated 2h ago</span>
+                </div>
+                <div class="fake-item">
+                  <span class="fake-name">Acme Corp launch</span>
+                  <span class="fake-meta">12 tasks · updated yesterday</span>
+                </div>
+                <div class="fake-item">
+                  <span class="fake-name">Q4 roadmap</span>
+                  <span class="fake-meta">5 tasks · updated last week</span>
+                </div>
+                <div class="fake-annotation">Hardcoded in the UI. None of this came from you.</div>
+              </div>
+
+              <div class="slide-checkpoints">
+                <div class="slide-checkpoint catch">
+                  <div class="cp-label">How to catch it</div>
+                  <p>Read the names, numbers, and dates. Did you enter any of them? Do they reset to the same values on every reload? That's a stub, not your data.</p>
+                </div>
+                <div class="slide-checkpoint defend">
+                  <div class="cp-label">How to fix it</div>
+                  <p>Ask for an empty state on purpose: "Start the app with no entries. The user adds the first one." Test with your own inputs before you trust it.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 5: vague asks -->
+            <div class="carousel-slide">
+              <div class="slide-num">5 of 5</div>
+              <h3 class="slide-title">Asking "make it better" changes five things — and none of them were the actual problem</h3>
+              <p class="slide-desc">Vague prompts get vague interpretations. "Improve the design" might redesign your layout, change your colors, and move your buttons — but leave the broken form alone. You can't predict what will change, and you can't reliably reverse it. Each round of vague asks drifts further from where you wanted to land.</p>
+
+              <div class="prompt-compare">
+                <div class="pc-card">
+                  <div class="pc-label">Vague — unpredictable output</div>
+                  <div class="pc-text">Make the dashboard nicer.</div>
+                </div>
+                <div class="pc-card good">
+                  <div class="pc-label">Specific — buildable</div>
+                  <div class="pc-text">On the dashboard, move the <em>New entry</em> button above the list and make it full-width. Group entries by week. Keep everything else the same.</div>
+                </div>
+              </div>
+
+              <div class="slide-checkpoints">
+                <div class="slide-checkpoint catch">
+                  <div class="cp-label">How to catch it</div>
+                  <p>Before you hit send, ask: could someone else read this and interpret it three different ways? If yes, the output will surprise you.</p>
+                </div>
+                <div class="slide-checkpoint defend">
+                  <div class="cp-label">How to fix it</div>
+                  <p>Every ask names the page, the element, and the expected behavior. The prompt below helps you do that — it turns your rough observations into precise instructions.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-nav" data-carousel-prev aria-label="Previous failure mode" type="button">←</button>
+          <div class="carousel-dots" role="tablist">
+            <button class="dot" data-carousel-dot aria-label="Failure mode 1" type="button"></button>
+            <button class="dot" data-carousel-dot aria-label="Failure mode 2" type="button"></button>
+            <button class="dot" data-carousel-dot aria-label="Failure mode 3" type="button"></button>
+            <button class="dot" data-carousel-dot aria-label="Failure mode 4" type="button"></button>
+            <button class="dot" data-carousel-dot aria-label="Failure mode 5" type="button"></button>
+          </div>
+          <button class="carousel-nav" data-carousel-next aria-label="Next failure mode" type="button">→</button>
+        </div>
       </div>
 
       <div class="step-label">Step 1 — Turn your observations into structured feedback</div>
-      <div class="prompt">
-        <div class="prompt-header">
-          <span class="prompt-label">Paste into Claude</span>
-          <button class="copy-btn" data-prompt="iterate-step1">Copy</button>
+
+      <div class="form-card">
+        <div class="form-card-label">Fill in for this prompt</div>
+        <div class="field">
+          <label for="f-whats-wrong">What's going wrong here?</label>
+          <div class="field-hint">Your raw observations from the V1. One per line. Don't edit yet — specificity beats polish. Use the carousel above to jog your thinking.</div>
+          <textarea id="f-whats-wrong" rows="6" placeholder="- The Generate button doesn't do anything when I click it
+- Three fake entries appear at the top — I never added them
+- When I refresh, the draft I wrote is gone
+- There's a Settings page and a sidebar I didn't ask for"></textarea>
         </div>
-        <div class="prompt-body">I've built a V1 of my app in Lovable and I need help making sense of my observations. Here's what I noticed:
+        <div class="field">
+          <label for="f-what-good">What would good look like now?</label>
+          <div class="field-hint">An evolution of your original spec, now that you've seen V1. What should the app actually do or feel like in the next round? Describe the outcome — not the implementation.</div>
+          <textarea id="f-what-good" rows="5" placeholder="- Generate button produces a draft below the input
+- The app starts empty and fills only with what I type
+- My draft persists across refresh, and past drafts show on the dashboard newest-first
+- One page, no sidebar or settings"></textarea>
+        </div>
+      </div>
 
-[PASTE YOUR 3–5 OBSERVATIONS]
-
-Here's what my spec says the app should do:
-[PASTE YOUR SPEC OR CORE FEATURES]
-
-First, help me organize my observations into structured feedback — separate what's a functional issue (broken, missing, or wrong) from what's a layout or design issue (confusing, cluttered, or unclear). Ignore anything that's just visual polish for now.
-
-Then, write me a Lovable prompt that:
-- Fixes the functional issues first
-- Addresses layout and design problems as needed, but does not go into visual polish
-- Is specific — describes exact changes, not goals
-- Groups the improvements into steps so Lovable tackles one thing at a time, not everything at once</div>
+      <div class="prompt" data-prompt="iterate">
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L13.2 10.8 L22 12 L13.2 13.2 L12 22 L10.8 13.2 L2 12 L10.8 10.8 Z"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="iterate" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="iterate"></div>
       </div>
 
       <div class="debrief">
@@ -360,14 +1023,14 @@ Then, write me a Lovable prompt that:
       </div>
 
       <div class="milestone">
-        <div class="milestone-label">Milestone</div>
-        <p>A functional wireframe — it does the thing, even if it's not beautiful yet.</p>
+        <div class="milestone-label">You're done when</div>
+        <p>You can walk through the core user flow from your spec end-to-end in Lovable without hitting anything broken, missing, or clearly wrong. Visual polish can still be rough — that's the next step.</p>
       </div>
       </div><!-- /session-body -->
       </details>
     </section>
 
-    <!-- ==================== SESSION 2 ==================== -->
+    <!-- ==================== SESSION 3 / DESIGN ==================== -->
     <section class="session" id="design">
       <details class="session-details">
       <summary>
@@ -384,64 +1047,120 @@ Then, write me a Lovable prompt that:
       <p class="session-desc">Now that you have something working, make it feel intentional. Visual design is a lot easier to get right when the structure is already solid.</p>
 
       <div class="step-label">Step 1 — Define your visual style</div>
-      <div class="prompt">
-        <div class="prompt-header">
-          <span class="prompt-label">Paste into Claude</span>
-          <button class="copy-btn" data-prompt="s2-step1">Copy</button>
+
+      <p style="font-size:14.5px; color:var(--grey); margin-bottom:12px;">Two ways to do this. Describing a feeling works when you have strong opinions about the vibe. Matching a reference site works when you don't — especially for work apps where you want to look on-brand without writing a brief.</p>
+
+      <div class="style-toggle" role="tablist" aria-label="Visual style approach">
+        <button class="active" data-style-mode="adjectives" type="button" role="tab">Describe the feeling</button>
+        <button data-style-mode="url" type="button" role="tab">Match a reference site</button>
+      </div>
+
+      <div class="form-card" data-style-panel="adjectives">
+        <div class="form-card-label">Fill in for this prompt</div>
+        <div class="field">
+          <label for="f-style-adjectives">The feeling you want</label>
+          <div class="field-hint">2–3 adjectives — e.g. "calm, professional, trustworthy" or "playful, energetic, bold."</div>
+          <input id="f-style-adjectives" type="text" placeholder="e.g. warm, confident, a little playful">
         </div>
-        <div class="prompt-body">I need to give my app a visual identity. Help me define it and write a Lovable prompt I can use to apply it.
+      </div>
 
-My app: [ONE SENTENCE DESCRIPTION]
-Who uses it: [YOUR TARGET USER]
-The feeling I want: [2–3 ADJECTIVES — e.g. "calm, professional, trustworthy" or "playful, energetic, bold"]
+      <div class="form-card" data-style-panel="url" hidden>
+        <div class="form-card-label">Fill in for this prompt</div>
+        <div class="field">
+          <label for="f-style-url">Reference site URL</label>
+          <div class="field-hint">Paste a URL whose visual language you want to borrow — your company's marketing site, a product you admire, anything.</div>
+          <input id="f-style-url" type="url" placeholder="https://lyrahealth.com">
+          <p class="form-footnote">Claude will visit the site, infer the brand — colors, type, tone, density — and write a Lovable prompt to apply it.</p>
+        </div>
+      </div>
 
-Give me:
-1. A simple color palette (primary, secondary, accent, background, text) with hex codes
-2. A font pairing recommendation
-3. 3 design principles for this app specifically — what should every screen feel like?
-4. A Lovable prompt I can paste in to apply this visual direction to my existing app
+      <div class="prompt" data-prompt="style-adjectives">
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L13.2 10.8 L22 12 L13.2 13.2 L12 22 L10.8 13.2 L2 12 L10.8 10.8 Z"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="style-adjectives" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="style-adjectives"></div>
+      </div>
 
-Don't redesign the layout. Just apply a clear visual language to what's already there.</div>
+      <div class="prompt" data-prompt="style-url" hidden>
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L13.2 10.8 L22 12 L13.2 13.2 L12 22 L10.8 13.2 L2 12 L10.8 10.8 Z"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="style-url" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="style-url"></div>
       </div>
 
       <div class="step-label">Step 2 — Tighten your inputs and outputs</div>
-      <div class="prompt">
-        <div class="prompt-header">
-          <span class="prompt-label">Paste into Claude</span>
-          <button class="copy-btn" data-prompt="s2-step2">Copy</button>
+
+      <div class="form-card">
+        <div class="form-card-label">Fill in for this prompt</div>
+        <div class="field">
+          <label for="f-current-inputs">What the user currently inputs</label>
+          <div class="field-hint">Fields, uploads, buttons they interact with — in order if possible.</div>
+          <textarea id="f-current-inputs" rows="3" placeholder="e.g. A single textarea where they paste Slack links, Linear links, and Google Doc URLs all together."></textarea>
         </div>
-        <div class="prompt-body">My app is mostly working but I want to make the core interaction feel cleaner. Help me write a Lovable prompt to tighten it up.
-
-What the user currently inputs:
-[DESCRIBE THE INPUT FIELDS OR ACTIONS IN YOUR APP]
-
-What they currently get back:
-[DESCRIBE WHAT THE APP SHOWS THEM AS A RESULT]
-
-What feels off or clunky about it:
-[1–3 THINGS THAT FEEL AWKWARD OR UNCLEAR]
-
-Write a Lovable prompt that:
-- Makes the input experience cleaner (fewer fields, better labels, smarter defaults)
-- Makes the output clearer (better layout, easier to scan, obvious next action)
-- Doesn't add new features — just improves what's already there</div>
+        <div class="field">
+          <label for="f-current-outputs">What the app currently shows them back</label>
+          <textarea id="f-current-outputs" rows="3" placeholder="e.g. A block of plain text — the full draft update, no formatting."></textarea>
+        </div>
+        <div class="field">
+          <label for="f-feels-off">1–3 things that feel awkward or unclear</label>
+          <textarea id="f-feels-off" rows="3" placeholder="e.g. It's unclear what kinds of URLs are supported. The output isn't editable. No way to tell the app to skip a section."></textarea>
+        </div>
       </div>
 
-      <div class="insight">
-        <div class="insight-label">The move</div>
-        <p>Deploy after every round of changes. Lovable has a one-click deploy — use it. You want a live URL you can send to someone and get real feedback from, not just your own opinion of a preview.</p>
-        <p><strong>Real feedback beats your own intuition every time.</strong> Send it to one person. Ask: "What do you think this does? Would you use it?"</p>
+      <div class="prompt" data-prompt="tighten">
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L13.2 10.8 L22 12 L13.2 13.2 L12 22 L10.8 13.2 L2 12 L10.8 10.8 Z"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="tighten" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="tighten"></div>
+      </div>
+
+      <div class="step-label">Step 3 — Deploy and share</div>
+
+      <div class="deploy-card">
+        <div class="deploy-eyebrow">Ship after every round</div>
+        <h3>Deploy and get it in front of one person</h3>
+        <p>Lovable has a one-click deploy in the top-right. Use it every round — not just at the end. A live URL is infinitely more useful than a preview inside the tool.</p>
+        <ol>
+          <li>Hit <strong>Publish</strong> in Lovable. Copy the live URL.</li>
+          <li>Send it to one person who might actually use it. Not a crowd — one person.</li>
+          <li>Ask them: <em>"What do you think this does? Would you use it? Where did you get stuck?"</em> Don't explain the app first.</li>
+          <li>Write down what they said verbatim. That becomes the next round of observations for Step 2.</li>
+        </ol>
+        <p><strong>Real feedback beats your own intuition every time.</strong> Your brain fills in gaps a stranger's won't.</p>
       </div>
 
       <div class="milestone">
-        <div class="milestone-label">Milestone 2</div>
-        <p>A deployed app that looks like you meant it.</p>
+        <div class="milestone-label">You're done when</div>
+        <p>Your app is live at a shareable URL, and one person who hasn't seen it before can:</p>
+        <ul>
+          <li>Describe what the app does without you explaining it</li>
+          <li>Complete the core flow on their own</li>
+          <li>Tell you — unprompted — whether they'd use it</li>
+        </ul>
       </div>
       </div><!-- /session-body -->
       </details>
     </section>
 
-    <!-- ==================== SESSION 3 ==================== -->
+    <!-- ==================== SESSION 4 / INTELLIGENCE ==================== -->
     <section class="session" id="intelligence">
       <details class="session-details">
       <summary>
@@ -458,49 +1177,45 @@ Write a Lovable prompt that:
       <p class="session-desc">Now that you have a working, good-looking app, you can ask: where does AI actually belong? This is much easier to answer now than it was before you built anything.</p>
 
       <div class="step-label">Step 1 — Find the right place for AI</div>
-      <div class="prompt">
+
+      <div class="spec-pull-note">This prompt pulls your full spec from the top of the page — no inline fields needed.</div>
+
+      <div class="prompt" data-prompt="ai-placement">
         <div class="prompt-header">
-          <span class="prompt-label">Paste into Claude</span>
-          <button class="copy-btn" data-prompt="s3-step1">Copy</button>
+          <span class="prompt-dest for-claude">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L13.2 10.8 L22 12 L13.2 13.2 L12 22 L10.8 13.2 L2 12 L10.8 10.8 Z"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="ai-placement" disabled>Copy</button>
         </div>
-        <div class="prompt-body">I've built a working V1 of my app and I want to add one AI feature. Help me figure out where it belongs.
-
-Here's what my app does:
-[DESCRIBE YOUR APP IN 2–3 SENTENCES]
-
-Here's the core user flow:
-[STEP BY STEP: WHAT DOES THE USER DO, IN ORDER?]
-
-I want you to identify ONE place where adding AI would make the biggest difference. Not the flashiest — the most genuinely useful. Look for:
-- A step that requires the user to think hard or make a judgment call
-- A place where they currently have to input a lot to get a little back
-- A moment where AI could save them time without removing their control
-
-Tell me:
-1. Which specific step you'd add AI to and why
-2. What the AI would actually do (what goes in, what comes out)
-3. What would make this feel helpful rather than gimmicky</div>
+        <div class="prompt-body" data-prompt-body="ai-placement"></div>
       </div>
 
       <div class="step-label">Step 2 — Build the AI feature</div>
-      <div class="prompt">
-        <div class="prompt-header">
-          <span class="prompt-label">Paste into Claude (same conversation)</span>
-          <button class="copy-btn" data-prompt="s3-step2">Copy</button>
+
+      <div class="form-card">
+        <div class="form-card-label">Fill in for this prompt</div>
+        <div class="field">
+          <label for="f-ai-feature">The AI feature you chose (from Step 1)</label>
+          <div class="field-hint">Which step AI adds to, what it does, what goes in and what comes out. Paste Claude's answer from the previous step, or summarize it.</div>
+          <textarea id="f-ai-feature" rows="5" placeholder="e.g. At the generate step, the AI reads all pasted links and drafts a manager update in my voice. In: links + my last 3 sent updates (for voice). Out: a structured draft with a section per project and callouts for blockers."></textarea>
         </div>
-        <div class="prompt-body">Great. Now help me write a Lovable prompt to build this AI feature into my existing app.
+      </div>
 
-The AI feature we identified:
-[PASTE THE ANSWER FROM STEP 1 — WHAT STEP, WHAT IT DOES, WHAT GOES IN AND OUT]
-
-Write a Lovable prompt that:
-- Adds this specific AI feature to my existing app
-- Connects it to a real AI API (OpenAI or similar) — Lovable can handle this
-- Shows the user what's happening (loading state, clear output)
-- Keeps the user in control — they can edit or ignore the AI suggestion
-- Doesn't redesign anything else in the app
-
-Be explicit about where in the UI this lives and exactly what the AI returns.</div>
+      <div class="prompt" data-prompt="ai-build">
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L13.2 10.8 L22 12 L13.2 13.2 L12 22 L10.8 13.2 L2 12 L10.8 10.8 Z"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude</span>
+            <span class="dest-label-muted">(same chat)</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="ai-build" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="ai-build"></div>
       </div>
 
       <div class="debrief">
@@ -510,8 +1225,8 @@ Be explicit about where in the UI this lives and exactly what the AI returns.</d
       </div>
 
       <div class="milestone">
-        <div class="milestone-label">Milestone 3</div>
-        <p>A deployed app with intelligence built in.</p>
+        <div class="milestone-label">You're done when</div>
+        <p>You can point to the specific step the AI improved, show before/after, and say in one sentence why the app is better with it than without it. If you can't — cut it.</p>
       </div>
       </div><!-- /session-body -->
       </details>
@@ -520,24 +1235,346 @@ Be explicit about where in the UI this lives and exactly what the AI returns.</d
   </div>
 
   <script>
-    // ---- Copy buttons ----
-    document.querySelectorAll('.copy-btn[data-prompt]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const body = btn.closest('.prompt').querySelector('.prompt-body');
-        const text = body.textContent;
-        try { await navigator.clipboard.writeText(text); } catch {
-          const ta = document.createElement('textarea');
-          ta.value = text; document.body.appendChild(ta);
-          ta.select(); document.execCommand('copy');
-          document.body.removeChild(ta);
+    // =====================================================
+    // Field registry + localStorage persistence
+    // =====================================================
+    const FIELDS = {
+      spec:            { id: 'f-spec',              key: 'vibe-spec' },
+      whatsWrong:      { id: 'f-whats-wrong',       key: 'vibe-whats-wrong' },
+      whatGood:        { id: 'f-what-good',         key: 'vibe-what-good' },
+      styleAdjectives: { id: 'f-style-adjectives',  key: 'vibe-style-adjectives' },
+      styleUrl:        { id: 'f-style-url',         key: 'vibe-style-url' },
+      currentInputs:   { id: 'f-current-inputs',    key: 'vibe-current-inputs' },
+      currentOutputs:  { id: 'f-current-outputs',   key: 'vibe-current-outputs' },
+      feelsOff:        { id: 'f-feels-off',         key: 'vibe-feels-off' },
+      aiFeature:       { id: 'f-ai-feature',        key: 'vibe-ai-feature' }
+    };
+
+    function getVal(name) {
+      const field = FIELDS[name];
+      if (!field) return '';
+      const el = document.getElementById(field.id);
+      return el ? el.value.trim() : '';
+    }
+
+    // Placeholder labels shown in the preview when a field is empty
+    const PLACEHOLDERS = {
+      spec:            '[paste your product spec at the top of the page]',
+      whatsWrong:      '[what\u2019s going wrong — fill in above]',
+      whatGood:        '[what good would look like — fill in above]',
+      styleAdjectives: '[your 2\u20133 adjectives above]',
+      styleUrl:        '[your reference site URL above]',
+      currentInputs:   '[what the user currently inputs — above]',
+      currentOutputs:  '[what the app currently shows — above]',
+      feelsOff:        '[what feels off — above]',
+      aiFeature:       '[the AI feature from step 1 — above]'
+    };
+
+    // Tagged-template helper: separates text parts from field interpolations
+    function tpl(strings, ...fields) {
+      const parts = [];
+      strings.forEach((s, i) => {
+        if (s) parts.push({ type: 'text', value: s });
+        if (i < fields.length) parts.push({ type: 'field', value: fields[i] });
+      });
+      return parts;
+    }
+
+    const TEMPLATES = {
+      'iterate': {
+        required: ['spec', 'whatsWrong', 'whatGood'],
+        parts: tpl`I've built a V1 of my app in Lovable and I need help turning my observations into precise, actionable feedback.
+
+Here's my original product spec (what I asked Lovable to build):
+${'spec'}
+
+Here's what's going wrong in the current V1:
+${'whatsWrong'}
+
+Here's what good should look like in the next round — an evolution of the spec now that I've seen V1:
+${'whatGood'}
+
+First, organize my observations into three buckets:
+1. Functional — things that are broken, missing, or doing the wrong thing against the spec
+2. Layout / structure — things that are confusing, in the wrong place, or missing hierarchy
+3. Defer — anything that's just visual polish (save for the design session)
+
+Then write me a Lovable prompt that closes the gap between the current V1 and "what good looks like." The prompt should:
+- Fix functional issues first, layout issues second
+- Be specific — reference exact screens, elements, and behaviors, not goals
+- Tell Lovable what to keep identical, so it doesn't redesign things that are already working
+- Group changes into clear steps so Lovable tackles one thing at a time
+- Explicitly remove any features that weren't in the spec`
+      },
+
+      'style-adjectives': {
+        required: ['spec', 'styleAdjectives'],
+        parts: tpl`I need to give my app a visual identity. Help me define it and write a Lovable prompt I can use to apply it.
+
+Here's my product spec for context on who the app is for and what it does:
+${'spec'}
+
+The feeling I want the app to have: ${'styleAdjectives'}
+
+Give me:
+1. A simple color palette (primary, secondary, accent, background, text) with hex codes
+2. A font pairing recommendation
+3. 3 design principles for this app specifically — what should every screen feel like?
+4. A Lovable prompt I can paste in to apply this visual direction to my existing app
+
+Don't redesign the layout. Just apply a clear visual language to what's already there.`
+      },
+
+      'style-url': {
+        required: ['spec', 'styleUrl'],
+        parts: tpl`I need to give my app a visual identity. Help me borrow it from an existing site and write a Lovable prompt I can use to apply it.
+
+Here's my product spec for context on who the app is for and what it does:
+${'spec'}
+
+Match the visual style of: ${'styleUrl'}
+
+Visit that site and infer the brand: colors, typography, tone, density, level of polish. Then give me:
+1. A color palette (primary, secondary, accent, background, text) with hex codes that match
+2. The font pairing they use (or a close web-safe alternative)
+3. 3 design principles that describe the feeling of that site, applied to my app
+4. A Lovable prompt I can paste in that applies this visual direction to my existing app — reference the URL explicitly so Lovable can pull visuals if it needs to
+
+Don't redesign my layout. Just apply the visual language from ${'styleUrl'} to what's already there.`
+      },
+
+      'tighten': {
+        required: ['spec', 'currentInputs', 'currentOutputs', 'feelsOff'],
+        parts: tpl`My app is mostly working but I want to make the core interaction feel cleaner. Help me write a Lovable prompt to tighten it up.
+
+Here's my product spec for context:
+${'spec'}
+
+What the user currently inputs:
+${'currentInputs'}
+
+What they currently get back:
+${'currentOutputs'}
+
+What feels off or clunky about it:
+${'feelsOff'}
+
+Write a Lovable prompt that:
+- Makes the input experience cleaner (fewer fields, better labels, smarter defaults)
+- Makes the output clearer (better layout, easier to scan, obvious next action)
+- Doesn't add new features — just improves what's already there
+- Tells Lovable what to keep identical so existing, working parts don't change`
+      },
+
+      'ai-placement': {
+        required: ['spec'],
+        parts: tpl`I've built a working V1 of my app and I want to add one AI feature. Help me figure out where it belongs.
+
+Here's my product spec — the app I built:
+${'spec'}
+
+I want you to identify ONE place where adding AI would make the biggest difference. Not the flashiest — the most genuinely useful. Look at the core flow in the spec and find:
+- A step that requires the user to think hard or make a judgment call
+- A place where they currently have to input a lot to get a little back
+- A moment where AI could save them time without removing their control
+
+Tell me:
+1. Which specific step you'd add AI to and why
+2. What the AI would actually do (what goes in, what comes out)
+3. What would make this feel helpful rather than gimmicky
+
+Don't pick more than one. The goal is a single, well-placed AI feature — not AI sprinkled across the app.`
+      },
+
+      'ai-build': {
+        required: ['aiFeature'],
+        parts: tpl`Great. Now help me write a Lovable prompt to build this AI feature into my existing app.
+
+The AI feature we identified:
+${'aiFeature'}
+
+Write a Lovable prompt that:
+- Adds this specific AI feature to my existing app
+- Connects it to a real AI API (OpenAI or similar) — Lovable can handle this
+- Shows the user what's happening (loading state, clear output)
+- Keeps the user in control — they can edit or ignore the AI suggestion
+- Doesn't redesign anything else in the app
+
+Be explicit about where in the UI this lives and exactly what the AI returns.`
+      }
+    };
+
+    // =====================================================
+    // Render a prompt body (HTML with highlighted spans)
+    // =====================================================
+    function renderPrompt(promptName) {
+      const tmpl = TEMPLATES[promptName];
+      if (!tmpl) return;
+      const bodyEl = document.querySelector(`[data-prompt-body="${promptName}"]`);
+      const copyBtn = document.querySelector(`[data-prompt-btn="${promptName}"]`);
+      if (!bodyEl) return;
+
+      bodyEl.innerHTML = '';
+      let plain = '';
+
+      tmpl.parts.forEach(part => {
+        if (part.type === 'text') {
+          bodyEl.appendChild(document.createTextNode(part.value));
+          plain += part.value;
+        } else {
+          const val = getVal(part.value);
+          if (val) {
+            const span = document.createElement('span');
+            span.className = 'filled';
+            span.textContent = val;
+            bodyEl.appendChild(span);
+            plain += val;
+          } else {
+            const span = document.createElement('span');
+            span.className = 'placeholder';
+            span.textContent = PLACEHOLDERS[part.value] || `[${part.value}]`;
+            bodyEl.appendChild(span);
+            plain += PLACEHOLDERS[part.value] || `[${part.value}]`;
+          }
         }
-        const orig = btn.textContent;
-        btn.textContent = 'Copied!'; btn.classList.add('copied');
-        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
+      });
+
+      if (copyBtn) {
+        const allFilled = tmpl.required.every(name => getVal(name).length > 0);
+        copyBtn.disabled = !allFilled;
+        copyBtn.dataset.plainText = plain;
+        copyBtn.title = allFilled ? '' : 'Fill in the required fields first (including the spec at the top)';
+      }
+    }
+
+    function renderAllPrompts() {
+      Object.keys(TEMPLATES).forEach(renderPrompt);
+    }
+
+    // =====================================================
+    // Wire up fields: restore from localStorage, persist, re-render
+    // =====================================================
+    function showSavedIndicator(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('visible');
+      clearTimeout(el._hideTimer);
+      el._hideTimer = setTimeout(() => el.classList.remove('visible'), 1200);
+    }
+
+    Object.entries(FIELDS).forEach(([name, { id, key }]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved !== null) el.value = saved;
+      } catch (e) { /* ignore */ }
+      el.addEventListener('input', () => {
+        try { localStorage.setItem(key, el.value); } catch (e) {}
+        if (name === 'spec') showSavedIndicator('spec-save');
+        renderAllPrompts();
       });
     });
 
-    // ---- Agenda links: open section + scroll ----
+    // =====================================================
+    // Copy buttons
+    // =====================================================
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-btn[data-prompt-btn]');
+      if (!btn || btn.disabled) return;
+      const text = btn.dataset.plainText || '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!'; btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
+    });
+
+    // =====================================================
+    // Visual style mode toggle
+    // =====================================================
+    const STYLE_MODE_KEY = 'vibe-style-mode';
+    function setStyleMode(mode) {
+      document.querySelectorAll('[data-style-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.styleMode === mode);
+      });
+      document.querySelectorAll('[data-style-panel]').forEach(panel => {
+        panel.hidden = panel.dataset.stylePanel !== mode;
+      });
+      document.querySelectorAll('[data-prompt="style-adjectives"], [data-prompt="style-url"]').forEach(p => {
+        const wantsMode = p.dataset.prompt === 'style-adjectives' ? 'adjectives' : 'url';
+        p.hidden = wantsMode !== mode;
+      });
+      try { localStorage.setItem(STYLE_MODE_KEY, mode); } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-style-mode]').forEach(btn => {
+      btn.addEventListener('click', () => setStyleMode(btn.dataset.styleMode));
+    });
+
+    try {
+      const savedMode = localStorage.getItem(STYLE_MODE_KEY);
+      if (savedMode === 'adjectives' || savedMode === 'url') setStyleMode(savedMode);
+    } catch (e) {}
+
+    // =====================================================
+    // Carousel
+    // =====================================================
+    function initCarousel(root) {
+      const track = root.querySelector('[data-carousel-track]');
+      if (!track) return;
+      const slides = Array.from(track.children);
+      const count = slides.length;
+      if (count === 0) return;
+      const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));
+      const prev = root.querySelector('[data-carousel-prev]');
+      const next = root.querySelector('[data-carousel-next]');
+      let current = 0;
+
+      function update() {
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+        if (prev) prev.disabled = current === 0;
+        if (next) next.disabled = current === count - 1;
+      }
+
+      if (prev) prev.addEventListener('click', () => { if (current > 0) { current--; update(); } });
+      if (next) next.addEventListener('click', () => { if (current < count - 1) { current++; update(); } });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { current = i; update(); }));
+
+      // Touch swipe
+      let touchStartX = null;
+      track.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          if (dx < 0 && current < count - 1) current++;
+          else if (dx > 0 && current > 0) current--;
+          update();
+        }
+        touchStartX = null;
+      });
+
+      update();
+    }
+
+    document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+
+    // =====================================================
+    // Initial render
+    // =====================================================
+    renderAllPrompts();
+
+    // =====================================================
+    // Agenda links: open section + scroll
+    // =====================================================
     document.querySelectorAll('.agenda-list a[href^="#"]').forEach(link => {
       link.addEventListener('click', e => {
         e.preventDefault();
@@ -551,7 +1588,6 @@ Be explicit about where in the UI this lives and exactly what the AI returns.</d
       });
     });
 
-    // ---- Hash on load: open target section ----
     if (window.location.hash) {
       const section = document.querySelector(window.location.hash);
       if (section) {
