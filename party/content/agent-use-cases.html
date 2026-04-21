@@ -356,6 +356,164 @@
       margin-bottom: 6px;
     }
 
+    /* ---- Shared toolkit block ---- */
+    .toolkit {
+      background: var(--mint-light);
+      border-radius: 20px;
+      padding: 32px 36px;
+      margin: 56px 0 40px;
+    }
+    .toolkit-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2e7d58;
+      margin-bottom: 8px;
+    }
+    .toolkit h2 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .toolkit-intro {
+      font-size: 15px;
+      color: var(--black);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+    .toolkit-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toolkit-step {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .toolkit-step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .toolkit-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .toolkit-step-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .toolkit-step p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--black);
+      margin: 0;
+    }
+    .toolkit-step p + p {
+      margin-top: 8px;
+    }
+    .toolkit-step code {
+      background: var(--light-grey);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .toolkit-note {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--coral);
+      background: rgba(255,255,255,0.55);
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .toolkit-note strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 6px;
+    }
+
+    /* ---- Per-agent tools & setup ---- */
+    .setup {
+      background: var(--blue-light);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin: 20px 0;
+    }
+    .setup-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #3a7a96;
+      margin-bottom: 14px;
+    }
+    .setup-intro {
+      font-size: 14px;
+      color: var(--black);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .setup-step {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .setup-step:last-child {
+      margin-bottom: 0;
+    }
+    .setup-step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .setup-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .setup-step-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .setup-step-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--grey);
+      margin-bottom: 10px;
+    }
+    .setup-step .prompt {
+      margin-top: 0;
+    }
+
     /* ---- Expansions (afternoon hacks) ---- */
     .expansions {
       margin-top: 32px;
@@ -996,6 +1154,53 @@
       </div>
     </div>
 
+    <!-- SHARED TOOLKIT -->
+    <div class="toolkit">
+      <div class="toolkit-eyebrow">Before you start · Your toolkit</div>
+      <h2>What you'll use to build these</h2>
+      <p class="toolkit-intro">On Day 1 you used Lovable, which handled everything — hosting, deployment, the works. Day 2 is more hands-on, but the same idea: you tell an agent what you want and it does the building. Your main tool is <strong>Claude Code</strong>, the coding mode in the Claude desktop app. For the agents on this page, that's what you'll use.</p>
+
+      <div class="toolkit-steps">
+        <div class="toolkit-step">
+          <div class="toolkit-step-header">
+            <div class="toolkit-step-num">1</div>
+            <div class="toolkit-step-title">Open Claude Code</div>
+          </div>
+          <p>Open the Claude desktop app and switch to Code mode. If you haven't downloaded it, grab it at <a href="https://claude.ai/download" target="_blank" rel="noopener">claude.ai/download</a>. The first time you open Code mode it'll ask for permission to access files on your computer — allow it.</p>
+        </div>
+
+        <div class="toolkit-step">
+          <div class="toolkit-step-header">
+            <div class="toolkit-step-num">2</div>
+            <div class="toolkit-step-title">Start a fresh project (with a safety net)</div>
+          </div>
+          <p>Every agent lives in its own folder. Tell Claude Code: <em>"Create a new folder called <code>school-triage</code> (or whatever you're building) in my home directory, initialize git in it, and open it as our working directory."</em></p>
+          <p>Git is a version history running quietly underneath. It means you can always say <em>"undo that last change"</em> or <em>"revert to the last working version"</em> — without learning any git commands. Think of it as unlimited undo for the whole folder.</p>
+        </div>
+
+        <div class="toolkit-step">
+          <div class="toolkit-step-header">
+            <div class="toolkit-step-num">3</div>
+            <div class="toolkit-step-title">Authorize the tools it needs</div>
+          </div>
+          <p>Each agent needs permission to read or write specific things (Gmail, Calendar, Slack, etc.). The per-agent setup block below each lesson walks you through the exact steps. One rule that applies everywhere: <strong>API keys are passwords.</strong> Don't paste them into chat, commit them to GitHub, or share them. Claude Code knows how to store them safely — just follow its instructions.</p>
+        </div>
+
+        <div class="toolkit-step">
+          <div class="toolkit-step-header">
+            <div class="toolkit-step-num">4</div>
+            <div class="toolkit-step-title">Pick a trigger</div>
+          </div>
+          <p>Three options — see the Manual / Scheduled / Always-on card up above. Start with <strong>Manual</strong>: you run it yourself with a slash command. Once it's been reliable for a few days, ask Claude Code to put it on a cron schedule. Always-on (a Mac mini or cloud server) is an afternoon stretch goal, not day-one.</p>
+        </div>
+      </div>
+
+      <div class="toolkit-note">
+        <strong>Where Cowork fits</strong>
+        Cowork is Claude's mode for polished knowledge-work artifacts — slides, docs, spreadsheets. For these agents you'll stay in Claude Code; it can do everything you need. The one place Cowork earns a spot is if an agent produces a document that needs to look nice (like a status update for your leadership team) — you can hand the content off to Cowork for final formatting.
+      </div>
+    </div>
+
     <section class="section-header">
       <div class="section-header-eyebrow">Five real agents</div>
       <h2>Breaking down agents</h2>
@@ -1078,6 +1283,71 @@
         <span class="tool-pill">Google Calendar</span>
         <span class="tool-pill">Apple Reminders</span>
         <span class="tool-pill">Claude</span>
+      </div>
+
+      <div class="setup">
+        <div class="setup-label">Tools &amp; setup</div>
+        <p class="setup-intro">One-time auth for each tool above, then schedule it. For each step, paste the prompt into Claude Code and follow its instructions.</p>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">1</div>
+            <div class="setup-step-title">Authorize Gmail (read)</div>
+          </div>
+          <p class="setup-step-desc">So the agent can scan this morning's school emails.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through giving my agent read access to my Gmail. Tell me exactly what I need to click, what keys I need to get (and where to get them), and how to save them safely so I don't leak them. I'm new to this — explain in plain English and pause for my questions.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">2</div>
+            <div class="setup-step-title">Authorize Google Calendar (write)</div>
+          </div>
+          <p class="setup-step-desc">So the agent can add events for deadlines and permission slips.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through giving my agent write access to my primary Google Calendar so it can add events. Same level of detail as Gmail — every click, every key, plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">3</div>
+            <div class="setup-step-title">Connect Apple Reminders</div>
+          </div>
+          <p class="setup-step-desc">So the agent can create tasks (forms to fill out, fees to pay).</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through letting my agent create tasks in Apple Reminders on my Mac. Tell me what permissions I need to grant on my Mac (e.g., in System Settings) and how to connect Claude Code to Reminders. Step by step, plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">4</div>
+            <div class="setup-step-title">Put it on a schedule</div>
+          </div>
+          <p class="setup-step-desc">Only after the manual version works. Runs every weekday at 7am.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Once my school-email agent works when I run it manually, I want it to run every weekday at 7am automatically. Set this up using cron on my Mac. Walk me through what gets installed, how to check that it ran successfully, and how to turn it off if I need to. Plain English.</div>
+          </div>
+        </div>
       </div>
 
       <div class="agent-prompt">
@@ -1225,6 +1495,86 @@
         <span class="tool-pill">Claude</span>
       </div>
 
+      <div class="setup">
+        <div class="setup-label">Tools &amp; setup</div>
+        <p class="setup-intro">One-time auth for each tool above, then schedule it. For each step, paste the prompt into Claude Code and follow its instructions.</p>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">1</div>
+            <div class="setup-step-title">Authorize Google Calendar (read)</div>
+          </div>
+          <p class="setup-step-desc">So the agent can see tomorrow's meetings and their attendees.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through giving my agent read access to my primary Google Calendar so it can see tomorrow's meetings. Tell me exactly what I need to click, what keys I need (and where to get them), and how to save them safely. I'm new to this — plain English, pause for my questions.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">2</div>
+            <div class="setup-step-title">Authorize Gmail (read)</div>
+          </div>
+          <p class="setup-step-desc">So the agent can pull prior context from past threads with each attendee.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through giving my agent read access to my Gmail so it can look up past email threads with each meeting attendee. Same level of detail as the Calendar step — every click, every key, plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">3</div>
+            <div class="setup-step-title">Set up web search</div>
+          </div>
+          <p class="setup-step-desc">So the agent can look up companies and recent news.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through setting up web search for my agent so it can look up attendees' companies and recent news. Tell me the easiest option, what (if anything) it costs, and how to connect it to Claude Code. Plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">4</div>
+            <div class="setup-step-title">Figure out LinkedIn access</div>
+          </div>
+          <p class="setup-step-desc">Heads up: LinkedIn is the trickiest of the bunch — it doesn't have a simple public API. Claude will lay out your options.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through the easiest way for my agent to look up someone's LinkedIn profile — I know LinkedIn doesn't have a simple public API. Tell me my realistic options (official API with limits, a third-party search, browser automation, etc.), which one is easiest and safest for a beginner, and set that one up. Plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">5</div>
+            <div class="setup-step-title">Put it on a schedule</div>
+          </div>
+          <p class="setup-step-desc">Only after the manual version works. Runs nightly at 9pm so prep docs are ready by morning.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Once my meeting-prep agent works when I run it manually, I want it to run every night at 9pm so I wake up to prep docs. Set this up using cron on my Mac. Walk me through what gets installed, how to check it ran, and how to turn it off. Plain English.</div>
+          </div>
+        </div>
+      </div>
+
       <div class="agent-prompt">
         <div class="agent-prompt-label">Want to build it? Paste into Claude.</div>
         <div class="prompt">
@@ -1367,6 +1717,71 @@
         <span class="tool-pill">RSS / news feeds</span>
         <span class="tool-pill">Gmail</span>
         <span class="tool-pill">Claude</span>
+      </div>
+
+      <div class="setup">
+        <div class="setup-label">Tools &amp; setup</div>
+        <p class="setup-intro">One-time auth for each tool above, then schedule it. For each step, paste the prompt into Claude Code and follow its instructions.</p>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">1</div>
+            <div class="setup-step-title">Build your competitor watchlist</div>
+          </div>
+          <p class="setup-step-desc">A simple file or Google Sheet the agent reads each week. Easy to edit as strategy shifts.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Help me set up a simple watchlist of the competitors my agent should track. Walk me through where the list should live (plain text file, Google Sheet, or Notion — help me pick the easiest), how to format it, and how the agent reads it at the start of each run. I want to be able to add or remove competitors later without touching code. Plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">2</div>
+            <div class="setup-step-title">Set up web search + RSS</div>
+          </div>
+          <p class="setup-step-desc">So the agent can scan news and press release pages across your watchlist.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through setting up web search and RSS feed reading for my agent. Tell me the easiest options, what any of them cost, and how to connect them to Claude Code. Plain English, every click.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">3</div>
+            <div class="setup-step-title">Authorize Gmail (send)</div>
+          </div>
+          <p class="setup-step-desc">So the agent can email you the digest each Monday.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through giving my agent permission to send email via Gmail (so it can email me the digest). Tell me exactly what to click, what keys I need, and how to save them safely. Plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">4</div>
+            <div class="setup-step-title">Put it on a schedule</div>
+          </div>
+          <p class="setup-step-desc">Only after the manual version works. Runs Monday at 7am so it's ready before your week starts.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Once my competitor-digest agent works when I run it manually, I want it to run every Monday at 7am. Set this up using cron on my Mac. Walk me through what gets installed, how to check it ran, and how to turn it off. Plain English.</div>
+          </div>
+        </div>
       </div>
 
       <div class="agent-prompt">
@@ -1512,6 +1927,56 @@
         <span class="tool-pill">Claude</span>
       </div>
 
+      <div class="setup">
+        <div class="setup-label">Tools &amp; setup</div>
+        <p class="setup-intro">One-time auth for each tool above, then schedule it. For each step, paste the prompt into Claude Code and follow its instructions.</p>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">1</div>
+            <div class="setup-step-title">Point it at your meal plan + recipes</div>
+          </div>
+          <p class="setup-step-desc">Pick where your meal plan lives (Google Doc, Apple Note, Notion), then tell the agent how to read it.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Help me set up the meal plan and recipe files my agent will read. Walk me through where they should live (Google Doc, Apple Notes, Notion, plain text — help me pick the easiest), what format works best, and how the agent finds and reads them. If I need to authorize access (like Google Docs), walk me through that too. Plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">2</div>
+            <div class="setup-step-title">Connect Instacart</div>
+          </div>
+          <p class="setup-step-desc">Heads up: Instacart doesn't have a simple public API. Claude will explain your realistic options — including "have the agent text you the list to review and copy in" as a low-tech fallback.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through the easiest way for my agent to get my grocery list into Instacart — I know Instacart doesn't have a simple public API. Tell me my realistic options (browser automation, a copy-paste workflow where the agent texts me the list, a third-party service, etc.), which is easiest and safest for a beginner, and set that one up. Plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">3</div>
+            <div class="setup-step-title">Put it on a schedule</div>
+          </div>
+          <p class="setup-step-desc">Only after the manual version works. Runs Friday afternoon so the order is ready to confirm.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Once my grocery agent works when I run it manually, I want it to run every Friday at 3pm so the cart is ready to review. Set this up using cron on my Mac. Walk me through what gets installed, how to check it ran, and how to turn it off. Plain English.</div>
+          </div>
+        </div>
+      </div>
+
       <div class="agent-prompt">
         <div class="agent-prompt-label">Want to build it? Paste into Claude.</div>
         <div class="prompt">
@@ -1655,6 +2120,101 @@
         <span class="tool-pill">Gmail</span>
         <span class="tool-pill">Google Docs</span>
         <span class="tool-pill">Claude</span>
+      </div>
+
+      <div class="setup">
+        <div class="setup-label">Tools &amp; setup</div>
+        <p class="setup-intro">One-time auth for each tool above, then schedule it. For each step, paste the prompt into Claude Code and follow its instructions. This is the one agent where Cowork has a role — see the optional last step.</p>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">1</div>
+            <div class="setup-step-title">Authorize Slack (read)</div>
+          </div>
+          <p class="setup-step-desc">So the agent can read the last 7 days of messages in specific team channels.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through connecting my agent to Slack so it can read the last 7 days of messages in specific team channels. Tell me exactly what to click (Slack app settings, tokens, scopes), what keys I need, and how to save them safely. I'm new to this — plain English, pause for my questions.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">2</div>
+            <div class="setup-step-title">Authorize your project tracker</div>
+          </div>
+          <p class="setup-step-desc">Linear, Jira, Asana — whichever your team uses. Each is slightly different; Claude will adapt.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through connecting my agent to my project tracker so it can read tickets I worked on this week. First, ask me which tool I use (Linear, Jira, Asana, Notion, something else), then walk me through every click and every key I need for that specific tool. Plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">3</div>
+            <div class="setup-step-title">Authorize Gmail (read sent)</div>
+          </div>
+          <p class="setup-step-desc">So the agent can see emails you sent to stakeholders this week.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through giving my agent read access to my Gmail so it can look up emails I sent to stakeholders this week. Every click, every key, plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">4</div>
+            <div class="setup-step-title">Authorize Google Docs (create drafts)</div>
+          </div>
+          <p class="setup-step-desc">So the agent can leave a draft for you to edit — without posting anywhere.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Walk me through giving my agent permission to create draft Google Docs (not send or share — just create). Every click, every key, plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">5</div>
+            <div class="setup-step-title">Put it on a schedule</div>
+          </div>
+          <p class="setup-step-desc">Only after the manual version works. Runs Thursday afternoon so you have time to review before sending.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Once my status-update agent works when I run it manually, I want it to run every Thursday at 2pm. Set this up using cron on my Mac. Walk me through what gets installed, how to check it ran, and how to turn it off. Plain English.</div>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-header">
+            <div class="setup-step-num">6</div>
+            <div class="setup-step-title">Optional: hand the draft to Cowork for polish</div>
+          </div>
+          <p class="setup-step-desc">This is the one tutorial where Cowork earns a spot — for turning a solid draft into something that looks executive-ready.</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Setup prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Once Claude Code has produced my status-update draft, I want to hand it to Cowork for final formatting before I share with my leadership team. Walk me through switching from Code mode to Cowork, opening my draft there, and what to ask Cowork to do (cleaner headings, a summary up top, brand-appropriate formatting). Plain English — I've used Cowork for docs before but not as a handoff from Claude Code.</div>
+          </div>
+        </div>
       </div>
 
       <div class="agent-prompt">
