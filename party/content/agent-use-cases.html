@@ -356,6 +356,86 @@
       margin-bottom: 6px;
     }
 
+    /* ---- Expansions (afternoon hacks) ---- */
+    .expansions {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px dashed rgba(0,0,0,0.12);
+    }
+    .expansions-header {
+      margin-bottom: 18px;
+    }
+    .expansions-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 8px;
+    }
+    .expansions-header p {
+      font-size: 14px;
+      color: var(--grey);
+      line-height: 1.55;
+      margin: 0;
+    }
+    details.expansion {
+      background: var(--light-grey);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      transition: background 0.15s ease;
+    }
+    details.expansion[open] {
+      background: var(--coral-light);
+      padding-bottom: 20px;
+    }
+    details.expansion summary {
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--black);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      line-height: 1.3;
+    }
+    details.expansion summary::-webkit-details-marker { display: none; }
+    details.expansion summary::before {
+      content: "+";
+      font-weight: 700;
+      color: var(--coral);
+      font-size: 20px;
+      width: 14px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    details.expansion[open] summary::before { content: "−"; }
+    .expansion-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+    .expansion-body p {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      color: var(--black);
+    }
+    .expansion-body p:last-of-type {
+      margin-bottom: 14px;
+    }
+    .expansion-body strong {
+      font-weight: 700;
+    }
+    .expansion-body em {
+      font-style: italic;
+    }
+    .expansion-body .prompt {
+      margin-top: 4px;
+    }
+
     /* ---- Why it works (collapsible) ---- */
     details.why {
       margin-top: 20px;
@@ -1010,6 +1090,88 @@
           <div class="prompt-body">I want to build an agent that runs every morning and scans my Gmail for school emails. It should pull out dates, deadlines, forms I need to fill out, and money I owe, then add events to my Google Calendar, create tasks in Apple Reminders, and email me a short digest. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
         </div>
       </div>
+
+      <div class="expansions">
+        <div class="expansions-header">
+          <div class="expansions-eyebrow">Expand it · afternoon hacks</div>
+          <p>Finished the base version early? Pick one of these and keep going. Each adds new data, a new feature, or a new audience. Tap to open, then paste the prompt into Claude Code — it'll walk you through the changes step by step.</p>
+        </div>
+
+        <details class="expansion">
+          <summary>Family calendar merge</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Your agent already knows about school events, but it doesn't know about your family's other commitments. This makes it check your shared family calendar <em>before</em> scheduling anything, so it can warn you when a school event clashes with something you already have planned.</p>
+            <p><strong>Why it's useful.</strong> Instead of "permission slip due Friday," you get "permission slip due Friday — FYI, you've got a doctor's appointment that afternoon, might want to handle this Thursday night."</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I already have an agent that reads my school emails and adds events to my Google Calendar. I want to expand it so that before suggesting or adding any event, it first checks my family's shared Google Calendar for conflicts. If there's a clash, it should flag it in the digest instead of silently scheduling. Walk me through exactly what I need to change, step by step. Explain any technical parts in plain English — I'm new to coding. Ask me any questions you need (like which calendar is the "family" one) before you start.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Co-parent digest</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Right now the agent emails only you. This sends a second copy to your partner, in a tone that suits them — so they see the same info at the same time, no forwarding required.</p>
+            <p><strong>Why it's useful.</strong> You stop being the bottleneck. If your partner likes bullet points and no preamble, they get that version. You keep yours.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">My agent currently emails me a school digest every morning. I want to add a second recipient — my partner — who gets the same information but in a different tone. First, ask me what tone works best for my partner (e.g., shorter, more direct, just bullets). Then help me update the agent to produce a second version of the digest in that tone and email it to them at the same time. Walk me through the changes step by step and explain what each part of the code is doing.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Escalate what's urgent</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Some things can wait for tomorrow's 7am email. Some things can't. This adds a second channel — a text message — for the truly urgent things (due today, signature needed by EOD, money owed within 24 hours).</p>
+            <p><strong>Why it's useful.</strong> You stop missing same-day stuff that arrives after the morning digest goes out.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I have an agent that emails me a school digest every morning. I want to add urgency detection. Anything due today, requiring a signature by end of day, or involving money owed in the next 24 hours should trigger a text message to my phone — not wait for tomorrow's email. First, walk me through the options for sending myself a text (I've never set this up before — tell me the easiest one). Then update the agent to split items into "urgent → text" and "everything else → email." Explain each step in plain English, and pause to let me confirm before making changes.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Auto-draft replies</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> For simple school emails — field trip permission, "yes my kid rides the bus next week," confirmations — your agent already saw the question. This goes one step further and leaves a pre-written reply sitting in your Gmail drafts. You open Gmail, skim, hit send.</p>
+            <p><strong>Why it's useful.</strong> The digest tells you what needs a reply. This writes the reply <em>for</em> you, so the only thing you have to do is approve it.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">My school-email agent currently flags forms and yes/no questions in the digest. I want to take it further: for any email that just needs a short reply (permission slip yes/no, confirm attendance, quick acknowledgment), the agent should draft the reply in my Gmail Drafts folder — not send it, just draft. Walk me through how to give the agent permission to create Gmail drafts, then update the logic so it knows which emails deserve a drafted reply vs. just a flag. Explain every step in plain English — assume I haven't worked with Gmail permissions before.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Priority memory</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Right now the agent treats every email the same. This gives it a simple memory file — a notepad it reads at the start of each run and updates at the end — so it can learn which teachers, kids, or topics matter most to you over time.</p>
+            <p><strong>Why it's useful.</strong> Week 1, the agent ranks items by date. Week 4, it also knows your 3rd-grader's teacher sends more urgent stuff than the kindergarten general-info list, and it puts those first.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my school-email agent to get smarter over time. Help me add a simple memory file — a plain text file the agent reads at the start of each run and updates at the end — that tracks which senders, keywords, or topics I care about most. When I reply to, forward, or act on an email, the agent should nudge that sender's priority up. Over time, the digest should use this memory to rank items. Walk me through where the memory file lives, how the agent reads and writes it, and how the ranking works. Explain in plain English — assume I haven't worked with files in code before.</div>
+            </div>
+          </div>
+        </details>
+      </div>
     </section>
 
     <!-- AGENT 2 -->
@@ -1073,6 +1235,88 @@
           <div class="prompt-body">I want to build an agent that runs every night at 9pm, looks at tomorrow's Google Calendar, and writes a short prep doc for each meeting. For each attendee it should pull context from past emails, their LinkedIn, and recent news about their company. It should email me the prep docs overnight so I have them first thing in the morning. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
         </div>
       </div>
+
+      <div class="expansions">
+        <div class="expansions-header">
+          <div class="expansions-eyebrow">Expand it · afternoon hacks</div>
+          <p>Finished the base version early? Pick one of these and keep going. Each adds new data, a new feature, or a new audience. Tap to open, then paste the prompt into Claude Code — it'll walk you through the changes step by step.</p>
+        </div>
+
+        <details class="expansion">
+          <summary>Your own CRM memory</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Right now the agent researches each person from scratch. This gives it a memory file per person — a short note it reads before building the prep and updates after the meeting — so the briefing gets richer every time you meet them again.</p>
+            <p><strong>Why it's useful.</strong> Before your first coffee with Sarah, you get her background. Before your third, the agent reminds you she asked about pricing last time and you promised to follow up with case studies.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">My meeting-prep agent currently researches each person from scratch. I want to give it a memory — a small file per person it reads before building the prep doc and updates after the meeting based on my notes. Help me set up a folder of memory files (one per person), update the prep flow to check for an existing file first, and update the file after I paste my meeting notes. Walk me through each step in plain English — assume I haven't managed files in code before.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Post-meeting follow-up</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> The agent preps you before the meeting. This extends it to after — it reads your notes and drafts the recap or thank-you email, then leaves it in Gmail drafts.</p>
+            <p><strong>Why it's useful.</strong> The hour after a meeting is when follow-up matters most and is easiest to drop. You just approve the draft instead of starting from scratch.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I have a meeting-prep agent. I want to extend it so after each meeting, it also drafts a follow-up email based on my notes. The flow: I paste my meeting notes into a shared spot (help me pick one — Apple Notes, Google Doc, wherever's easiest), the agent reads them, and drafts a recap/thank-you email in my Gmail drafts. It should never send — just draft. Walk me through setup and code changes step by step, in plain English.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Signal layer</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Generic company news is low-signal. This narrows the research to the actual person — recent LinkedIn posts, podcasts they've been on, articles they've written or been quoted in.</p>
+            <p><strong>Why it's useful.</strong> "Here's the article she wrote last week about pricing strategy" is a way better opener than "Here's their latest earnings."</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">My meeting-prep agent researches each attendee. Right now it pulls generic company news. I want it to prioritize content the person themselves produced — their LinkedIn posts, tweets, podcast appearances, or articles they wrote or were quoted in — before falling back to generic company news. Walk me through which sources are easiest to search, how to update the agent's research logic, and how the prep doc should surface this info. Explain step by step in plain English.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Meeting-type templates</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> A sales call, a 1:1, and a customer interview each need different prep. This lets you define a template per meeting type, and the agent picks the right one based on the meeting title and attendees.</p>
+            <p><strong>Why it's useful.</strong> No more sales-style prep for a 1:1 with your teammate. Each meeting gets prep that actually matches.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my meeting-prep agent to recognize different meeting types (e.g., sales call, 1:1, interview, investor update) and prep each one differently. Help me set up a template file per meeting type that defines what to include in the prep (questions to ask, what to research, what to summarize). Then help the agent classify each meeting based on its title and attendees and pick the right template. Walk me through creating the templates, classifying meetings, and applying the right one. Plain English, step by step.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Slack dossier</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Email is fine, but a pre-meeting dossier works better on your phone. This posts each prep doc to a private Slack channel so you can scroll through it on the way to the meeting.</p>
+            <p><strong>Why it's useful.</strong> You check Slack on your phone during the walk to a coffee shop. You don't dig through your email archive. This meets you where you already are.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">My meeting-prep agent currently emails me prep docs. I want to also (or instead) post each prep doc to a private Slack channel so I can read on my phone. Walk me through setting up a private Slack channel for this, getting the agent permission to post to it, and updating the delivery step to post there. Explain in plain English and assume I haven't connected a bot to Slack before.</div>
+            </div>
+          </div>
+        </details>
+      </div>
     </section>
 
     <!-- AGENT 3 -->
@@ -1135,6 +1379,88 @@
           <div class="prompt-body">I want to build an agent that runs every Monday at 7am and scans news about a list of competitors. It should check press release pages, RSS feeds, and LinkedIn for each one, filter for strategically meaningful news (launches, pricing changes, key hires, funding, M&amp;A), group by theme, and email me a ranked digest with urgent items flagged separately. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
         </div>
       </div>
+
+      <div class="expansions">
+        <div class="expansions-header">
+          <div class="expansions-eyebrow">Expand it · afternoon hacks</div>
+          <p>Finished the base version early? Pick one of these and keep going. Each adds new data, a new feature, or a new audience. Tap to open, then paste the prompt into Claude Code — it'll walk you through the changes step by step.</p>
+        </div>
+
+        <details class="expansion">
+          <summary>Editable watchlist</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Right now the competitor list is buried in the code. This moves it to a simple file (or a Google Sheet) so you can add or remove competitors anytime without touching code.</p>
+            <p><strong>Why it's useful.</strong> Strategy shifts, and so does who you're watching. Editing a shared sheet is a lot easier than finding and editing code every time.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">My competitor-digest agent has a hardcoded list of competitors. I want to move that list out of the code and into something I can edit on my own — either a plain text file, a Google Sheet, or a Notion page (help me pick the easiest). The agent should read the current list at the start of each run. Walk me through creating the list, updating the agent to read from it, and making sure adding or removing a competitor doesn't require code changes. Plain English, step by step.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Pricing diffs</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Pricing is the highest-signal competitive move and the easiest to miss. This takes a snapshot of each competitor's pricing page every week, compares it to last week's, and highlights exactly what changed.</p>
+            <p><strong>Why it's useful.</strong> "Figma lowered their team tier from $15 to $12" lands in your inbox without you ever visiting their site.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want to add a pricing-change tracker to my competitor-digest agent. Each week, it should visit each competitor's pricing page, save a snapshot, and compare it to the snapshot from last week. If anything changed (prices, plans, feature lists), it should call that out in the digest. Walk me through how to save snapshots, how to compare them, and what to do the first time it runs (no previous week to compare). Explain in plain English — I've never worked with web scraping before.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Hiring velocity</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Where a company is hiring is where they're investing. This counts open roles on each competitor's careers page every week and flags big jumps by department — a strategy leak before any announcement.</p>
+            <p><strong>Why it's useful.</strong> "Anthropic added 8 GTM roles this week, up from 2 last week" is a strong signal about priorities before they're ever shared publicly.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my competitor-digest agent to track hiring as well. Each week, it should visit each competitor's careers page, count the number of open roles, and group them by department (engineering, sales, marketing, etc.). It should compare to last week and flag any department with a big jump. Walk me through how to find and parse careers pages (they vary a lot — help me handle that), how to save counts over time, and what qualifies as a "big jump." Plain English, step by step.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Customer voice</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> What competitors say about themselves is spin. What their customers say is signal. This pulls mentions from G2, Reddit, and Twitter/X each week and flags sentiment shifts.</p>
+            <p><strong>Why it's useful.</strong> If complaints about a competitor's new feature just spiked, that might be your window. Normally you'd miss it.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my competitor-digest agent to also listen to what customers are saying. Each week, it should search G2, Reddit, and Twitter/X for mentions of each competitor, summarize the general sentiment, and flag notable shifts (e.g., a spike in complaints). Walk me through which of these sources are easiest to access, how to pull mentions from each, and how to summarize sentiment in a way that's useful. Explain in plain English — assume I haven't used search APIs before.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Team Slack post</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Right now the digest stops at your inbox. This posts it to a <code>#competitive</code> Slack channel so your team sees the same info at the same time and can react.</p>
+            <p><strong>Why it's useful.</strong> Your GTM team might notice something you missed. Your product team might want a specific section. Broadcasting it unlocks that.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">My competitor-digest agent currently emails me. I want it to also post the digest as a thread in a private Slack channel called #competitive so my team can see and react to it. Walk me through creating the channel, getting the agent permission to post there, and formatting the digest so it reads well in Slack (not just in email). Explain step by step in plain English.</div>
+            </div>
+          </div>
+        </details>
+      </div>
     </section>
 
     <!-- AGENT 4 -->
@@ -1195,6 +1521,88 @@
           </div>
           <div class="prompt-body">I want to build an agent that reads my weekly meal plan doc and my recipe file, cross-references what I already have in my pantry, and builds a grouped shopping list (produce, protein, pantry). It should skip staples I likely have on hand, then add items to Instacart or text me the list so I can review and place the order. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
         </div>
+      </div>
+
+      <div class="expansions">
+        <div class="expansions-header">
+          <div class="expansions-eyebrow">Expand it · afternoon hacks</div>
+          <p>Finished the base version early? Pick one of these and keep going. Each adds new data, a new feature, or a new audience. Tap to open, then paste the prompt into Claude Code — it'll walk you through the changes step by step.</p>
+        </div>
+
+        <details class="expansion">
+          <summary>Learning pantry</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Right now either you maintain a pantry file by hand or there isn't one. This has the agent update the pantry file automatically after each shop — so it knows what you bought and can skip duplicates more accurately each week.</p>
+            <p><strong>Why it's useful.</strong> Week 1 the agent guesses at your pantry. Week 10 it knows. The "skip staples" logic gets noticeably smarter the longer you use it.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my grocery agent to keep track of what's in my pantry automatically. After each Instacart order (or after I manually confirm what I got), it should update a pantry file — adding the items I bought and estimating when they'd run out based on how often I cook recipes that use them. When it builds next week's list, it should use this updated pantry file to skip duplicates. Walk me through creating the pantry file, updating it after each shop, and using it when building the list. Plain English, step by step.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Recipe-URL import</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Most meal planning happens by pasting recipe links into a note. This has the agent open each link, read the recipe, and extract the ingredients automatically — so you don't have to type them.</p>
+            <p><strong>Why it's useful.</strong> Closes the loop between "I saw a recipe I want to try" and "the ingredients are in the cart."</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my grocery agent to pull recipes directly from URLs I paste into my meal plan doc. When it sees a link (to NYT Cooking, Smitten Kitchen, Serious Eats, etc.), it should open the page, find the ingredient list, and extract the ingredients and quantities. Then add them to the shopping list as usual. Walk me through handling different recipe websites (they format things differently — help me handle that), and what to do when a site blocks automated access. Explain step by step in plain English.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Budget check</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Before the agent sends the cart to Instacart, it estimates the total cost and warns if you're over your weekly grocery budget.</p>
+            <p><strong>Why it's useful.</strong> "This cart is $147 — you usually stay under $120. Want me to swap the salmon for chicken thighs to save $20?"</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my grocery agent to do a budget check before finalizing the list. First, ask me what my weekly grocery budget is. Then, for each item on the list, estimate the price (use Instacart prices if available, otherwise a rough estimate). Add it up. If the total is over my budget, surface the most expensive items and propose swaps. Walk me through estimating prices, comparing to budget, and proposing swaps. Plain English, step by step.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Substitution brain</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> When an item is out of stock on Instacart, the default substitution is often random. This lets your agent suggest a smarter one based on the full recipe the item is used in.</p>
+            <p><strong>Why it's useful.</strong> If a recipe calls for fennel and it's out, the agent knows the recipe already has anise and won't suggest celery (which clashes). You get thoughtful subs instead of weird ones.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my grocery agent to handle Instacart substitutions smarter. When an item is out of stock, instead of accepting the default sub, the agent should look at the full recipe the item is used in, consider what else is in that recipe, and suggest a substitution that works with those flavors. Walk me through how to detect out-of-stock items, look up the originating recipe, and propose a thoughtful substitution. Explain step by step in plain English.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Leftovers-aware</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Right now the agent assumes a fresh start each week. This has it remember what you bought last week, estimate what you likely haven't used up yet, and avoid double-buying.</p>
+            <p><strong>Why it's useful.</strong> Stops re-buying that half jar of pesto every single Friday.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my grocery agent to stop buying stuff I'm likely to still have from last week. Help me add a "leftovers" check: at the start of each run, it reads last week's order, estimates what's likely still in my fridge or pantry based on how I cook (produce goes fast, condiments last weeks), and removes anything redundant from this week's list before ordering. Walk me through how to store last week's order, estimate "likely still have," and apply that to the new list. Plain English, step by step.</div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1258,6 +1666,88 @@
           </div>
           <div class="prompt-body">I want to build an agent that runs every Thursday afternoon and pulls the last 7 days of my team's Slack channels, our project tracker tickets, and emails I've sent to stakeholders. It should draft a status update in the format: shipped, in progress, blocked, decisions made, wins worth calling out. It should deliver it as a Google Doc draft for me to edit — it should not post on its own. Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.</div>
         </div>
+      </div>
+
+      <div class="expansions">
+        <div class="expansions-header">
+          <div class="expansions-eyebrow">Expand it · afternoon hacks</div>
+          <p>Finished the base version early? Pick one of these and keep going. Each adds new data, a new feature, or a new audience. Tap to open, then paste the prompt into Claude Code — it'll walk you through the changes step by step.</p>
+        </div>
+
+        <details class="expansion">
+          <summary>Voice learning</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> The agent's first drafts probably sound generic. This has it notice which sentences you always rewrite, save your edits as examples, and start drafting in your actual voice.</p>
+            <p><strong>Why it's useful.</strong> Week 1 you edit half the draft. Week 6 you mostly approve and ship — because the agent has learned the phrases, tone, and structure you always use.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">My status-update agent drafts in a generic voice and I rewrite most of it. I want it to learn from my edits. Every time I finalize an update, the agent should save both its draft and my final version, compare them, and save the rewrites it notices as examples it can use to draft in my voice next time. Walk me through saving before/after drafts, extracting patterns (word choices, tone, structure), and using them in future drafts. Explain in plain English — assume I've never done anything like this before.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Teammate one-liners</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Right now the agent infers team activity from Slack and tickets. This also DMs each teammate on Thursday morning with one short question ("anything worth calling out this week?") and folds the replies into the update.</p>
+            <p><strong>Why it's useful.</strong> You catch the stuff Slack didn't see — the quiet wins, the hidden blockers. The reply takes each teammate 30 seconds.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my status-update agent to get direct input from teammates. Every Thursday morning, before drafting the update, it should DM each teammate on Slack with a single short question (e.g., "one thing worth calling out this week?"), collect replies over a few hours, and fold them into the draft. If someone doesn't reply by the time it drafts, just skip them. Walk me through setting up the Slack DMs, collecting replies, and weaving them into the draft. Plain English, step by step.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Metrics block</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> "Shipped" without numbers feels like vibes. This pulls actual metrics from your dashboards or analytics and attaches them to the "shipped" and "in progress" sections.</p>
+            <p><strong>Why it's useful.</strong> "Shipped: onboarding v2" becomes "Shipped: onboarding v2 — completion rate up 18% week over week." Same fact, completely different story.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my status-update agent to back up the "shipped" and "in progress" sections with real metrics. Walk me through connecting it to whatever analytics I have (Mixpanel, Amplitude, Google Analytics, a Google Sheet, whatever's easiest — help me pick). For each item in the update, it should try to pull a related metric (e.g., completion rate for an onboarding flow). If it can find one, attach it. If not, skip. Explain in plain English — assume I've never connected an agent to analytics.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Risk escalation</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> A blocker listed as just another bullet often gets lost. This promotes any blocker that's been open for more than three days into a standalone call-out section with context.</p>
+            <p><strong>Why it's useful.</strong> Your manager reads the thing that's been stuck for a week instead of skimming past it.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">I want my status-update agent to handle blockers smarter. Each time it runs, it should check how old each blocker is (by tracking when each was first flagged in a small memory file). Any blocker older than 3 days should get promoted from a regular bullet into a standalone "needs attention" call-out with context about what's been tried. Walk me through tracking blocker ages, promoting old ones, and formatting the call-out. Plain English, step by step.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="expansion">
+          <summary>Exec cut</summary>
+          <div class="expansion-body">
+            <p><strong>What it adds.</strong> Your team wants details; your exec wants three sentences. This generates two versions from the same data — the long one for the team, a tight exec summary for the leadership email.</p>
+            <p><strong>Why it's useful.</strong> You write the update once and send both versions.</p>
+            <div class="prompt">
+              <div class="prompt-header">
+                <span class="prompt-label">Expansion prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <div class="prompt-body">My status-update agent writes one version of the update. I want it to also generate an exec cut — a 3-sentence summary (biggest win, biggest risk, one ask) for a separate leadership email. Same underlying data, different length and framing. Walk me through generating both versions from the same draft, delivering them as two separate Google Doc drafts, and making sure the exec version never includes team-internal details. Explain in plain English.</div>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="takeaway">
