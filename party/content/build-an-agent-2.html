@@ -226,6 +226,30 @@
       border: 1px solid rgba(0,0,0,0.06);
     }
 
+    /* ---- Anatomy / data-source cards ---- */
+    .anatomy-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+      margin: 20px 0 8px;
+    }
+    @media (max-width: 640px) { .anatomy-grid { grid-template-columns: 1fr; } }
+    .anatomy-card {
+      background: var(--light-grey);
+      border-radius: 14px; padding: 18px 20px;
+      border-top: 4px solid var(--blue);
+    }
+    .anatomy-card.done { border-top-color: var(--mint); }
+    .anatomy-card.now { border-top-color: var(--yellow); }
+    .anatomy-card.later { border-top-color: var(--purple); }
+    .anatomy-card .anatomy-status {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .anatomy-card.done .anatomy-status { color: #2e7d58; }
+    .anatomy-card.now .anatomy-status { color: #8a6f1c; }
+    .anatomy-card.later .anatomy-status { color: #5a3d8a; }
+    .anatomy-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+    .anatomy-card p { font-size: 13.5px; color: var(--grey); line-height: 1.5; margin-bottom: 0; }
+
     /* ---- Placeholder block (for collaborator to fill) ---- */
     .placeholder-block {
       background: repeating-linear-gradient(
@@ -381,36 +405,66 @@
       <p>See the <a href="#collab-notes" style="color:var(--black);font-weight:600;">collaborator notes</a> at the bottom for open questions.</p>
     </div>
 
-    <!-- ==================== WHAT CHANGES TODAY ==================== -->
+    <!-- ==================== ANATOMY OF AN AGENT ==================== -->
     <section>
-      <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:14px;">What changes today?</h2>
-      <p style="color:var(--grey);font-size:16px;margin-bottom:20px;">Yesterday your skill knew <em>how</em> to do the job — but you had to hand it the ingredients. Today, we give it the ability to fetch its own.</p>
+      <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:10px;">An agent has three parts</h2>
+      <p style="color:var(--grey);font-size:16px;margin-bottom:8px;">Every agent you'll ever build is a mix of these three things. Part 1 handled the first. Part 2 is mostly about the second — because it's the one people have the most questions about.</p>
 
-      <div class="shift-grid">
-        <div class="shift-card">
-          <div class="shift-from">Knows things</div>
-          <div class="shift-arrow">↓</div>
-          <div class="shift-to">Fetches things</div>
-          <div class="shift-desc">Connectors let it reach into your calendar, inbox, and tools — instead of waiting on you to paste.</div>
+      <div class="anatomy-grid">
+        <div class="anatomy-card done">
+          <div class="anatomy-status">✓ Done in part 1</div>
+          <h4>Instructions</h4>
+          <p>What the agent does, how it thinks, what "good" looks like. You wrote this as your Skill.</p>
         </div>
-        <div class="shift-card">
-          <div class="shift-from">Lives in your chat</div>
-          <div class="shift-arrow">↓</div>
-          <div class="shift-to">Has its own context</div>
-          <div class="shift-desc">A sub-agent runs in its own window, doing focused work without flooding your main conversation.</div>
+        <div class="anatomy-card now">
+          <div class="anatomy-status">Today · part 2</div>
+          <h4>Context &amp; data</h4>
+          <p>Where it reads from to actually do the job. This is the hardest piece — most questions live here.</p>
         </div>
-        <div class="shift-card">
-          <div class="shift-from">One loadout for everything</div>
-          <div class="shift-arrow">↓</div>
-          <div class="shift-to">Scoped tools per job</div>
-          <div class="shift-desc">You decide what it can and can't touch — guardrails enforced by design, not by hope.</div>
+        <div class="anatomy-card later">
+          <div class="anatomy-status">Later</div>
+          <h4>Trigger</h4>
+          <p>What makes it run. Today that's you asking; later it'll be a schedule or an event.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GETTING DATA PRIMER ==================== -->
+    <section style="margin-top:36px;">
+      <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:10px;">Getting data into Claude Code</h2>
+      <p style="color:var(--grey);font-size:16px;margin-bottom:8px;">Three ways, from "most official" to "hacky but unblocks you right now." You'll end up using all of them.</p>
+
+      <div class="anatomy-grid">
+        <div class="anatomy-card done">
+          <div class="anatomy-status">The official path</div>
+          <h4>Connectors</h4>
+          <p>Pre-built integrations — Slack, Google, GitHub, Linear, etc. — you set up once and the agent fetches data as needed. This is what we'll wire up today.</p>
+        </div>
+        <div class="anatomy-card now">
+          <div class="anatomy-status">The hacky path</div>
+          <h4>Screenshots &amp; paste</h4>
+          <p>Snap a dashboard, paste a CSV, drop in an email. Crude, but the fastest way to prove the idea works before you go hunt down the right connector.</p>
+        </div>
+        <div class="anatomy-card later">
+          <div class="anatomy-status">The org path</div>
+          <h4>Read-only access</h4>
+          <p>For data locked behind your company's admins (internal DBs, tools). Often you can get read access even when write is off-limits — you just need to ask right.</p>
         </div>
       </div>
 
+      <div class="callback" style="margin-top:20px;">
+        <div class="callback-label">How to ask for access</div>
+        <p>"Can I get access to this tool?" gets nos. A proposal — <em>"I'm building [thing] for [reason], and to do it I need read access to [specific data]"</em> — gets yeses. Frame it as the outcome you're unlocking, not the permission you want.</p>
+        <p>Screenshots are your friend while you wait on access. Get the agent working end-to-end with pasted data, then swap in the real connection later.</p>
+      </div>
+    </section>
+
+    <!-- ==================== RUNNING EXAMPLE ==================== -->
+    <section style="margin-top:32px;">
       <div class="example-briefing">
         <div class="ex-label">Our running example, continued</div>
-        <p>We're still building the morning briefing. Yesterday the Skill knew the format and the guardrails. Today we give it a <strong>sub-agent body</strong> — one file that bundles your Skill with calendar access, email access, and weather — all scoped so it can't accidentally reach into your personal inbox or post to random channels.</p>
-        <p>At the end of today, you invoke the agent by name from Claude Code and it fetches its own data. No more copy-paste.</p>
+        <p>We're still building the morning briefing. The Skill from part 1 knows the format and the guardrails. Now we give it a <strong>sub-agent body</strong> — one file that bundles your Skill with calendar access, email access, and weather — all scoped so it can't accidentally reach into your personal inbox or post to random channels.</p>
+        <p>By the end of this section, you invoke the agent by name from Claude Code and it fetches its own data. No more copy-paste.</p>
       </div>
     </section>
 

@@ -154,6 +154,54 @@
     #scope-input:focus { outline: none; border-color: #2e7d58; }
     #scope-input::placeholder { color: #aaa; }
 
+    /* ---- Inline form panels (for step templates) ---- */
+    .fill-panel {
+      background: var(--blue-light);
+      border-radius: 14px; padding: 18px 22px; margin-bottom: 16px;
+      border: 1px solid rgba(30, 100, 140, 0.15);
+    }
+    .fill-panel .fill-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #1c5b7a; margin-bottom: 4px;
+    }
+    .fill-panel .fill-hint {
+      font-size: 13px; color: var(--grey); margin-bottom: 14px;
+    }
+    .fill-row { display: flex; flex-direction: column; margin-bottom: 12px; }
+    .fill-row:last-child { margin-bottom: 0; }
+    .fill-row label {
+      font-size: 12px; font-weight: 600; color: var(--black);
+      margin-bottom: 5px; letter-spacing: 0.01em;
+    }
+    .fill-row input,
+    .fill-row textarea {
+      width: 100%;
+      font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.5;
+      padding: 10px 12px; border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 8px; background: var(--white); color: var(--black);
+      transition: border-color 0.15s ease;
+    }
+    .fill-row textarea { min-height: 64px; resize: vertical; font-family: inherit; }
+    .fill-row input:focus,
+    .fill-row textarea:focus { outline: none; border-color: #1c5b7a; }
+
+    /* ---- Alternative path (interview fallback) ---- */
+    details.alt-path {
+      background: var(--purple-light);
+      border-radius: 12px; padding: 14px 20px; margin: 18px 0;
+      border: 1px solid rgba(120, 80, 180, 0.15);
+    }
+    details.alt-path > summary {
+      list-style: none; cursor: pointer;
+      font-size: 14px; font-weight: 600; color: #5a3d8a;
+      user-select: none;
+    }
+    details.alt-path > summary::-webkit-details-marker { display: none; }
+    details.alt-path[open] > summary { margin-bottom: 12px; }
+    details.alt-path > p {
+      font-size: 14px; color: var(--black); margin-bottom: 12px;
+    }
+
     /* ---- Steps (collapsible) ---- */
     details.step {
       border-top: 1px solid var(--light-grey);
@@ -521,18 +569,17 @@
       <div class="agenda-label">What we'll do</div>
       <ol class="agenda-list">
         <li><a href="#step-1"><span class="n">1</span>Set up your workspace</a></li>
-        <li><a href="#step-2"><span class="n">2</span>Write your personal context</a></li>
-        <li><a href="#step-3"><span class="n">3</span>Write your project context</a></li>
-        <li><a href="#step-4"><span class="n">4</span>Write your agent spec</a></li>
-        <li><a href="#step-5"><span class="n">5</span>Hand it to Claude Code</a></li>
+        <li><a href="#step-2"><span class="n">2</span>Write your agent spec</a></li>
+        <li><a href="#step-3"><span class="n">3</span>Package it as a Skill</a></li>
+        <li><a href="#step-4"><span class="n">4</span>Run your Skill</a></li>
       </ol>
     </div>
 
     <!-- ==================== SCOPE INPUT ==================== -->
     <div class="scope-card">
       <div class="scope-label">Your agent's one job</div>
-      <p class="scope-hint">One sentence. What should this agent do for you? We'll use the morning briefing as our example — yours can be anything.</p>
-      <textarea id="scope-input" placeholder="e.g. Give me a one-screen morning briefing every weekday so I can start my day without opening five apps."></textarea>
+      <p class="scope-hint">One sentence. What should this agent do for you? We've prefilled the morning briefing as our running example — edit it to make it yours.</p>
+      <textarea id="scope-input">Give me a one-screen morning briefing every weekday so I can start my day without opening five apps.</textarea>
     </div>
 
     <!-- ==================== STEP 1 ==================== -->
@@ -543,128 +590,35 @@
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">One folder on your Desktop. This becomes home base for every agent you build from here on.</p>
+        <p class="step-desc">One folder for this agent. Don't create it yourself — let Claude do it. That's the whole point of having an agent.</p>
 
-        <div class="activity">
-          <div class="activity-label">Do this</div>
-          <p>1. Open the <strong>Claude Code</strong> desktop app and start a new window.</p>
-          <p>2. On your Desktop, create a folder called <code>claude</code>.</p>
-          <p>3. Inside it, create a <code>projects</code> folder. Inside <em>that</em>, create a folder for today's agent — call it <code>briefing</code>.</p>
+        <p class="step-desc" style="margin-bottom:10px;">Open the <strong>Claude Code</strong> desktop app, start a new session, and paste this in:</p>
+
+        <div class="prompt" data-template="scaffold">
+          <div class="prompt-header">
+            <span class="prompt-label">Paste into Claude Code</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <div class="prompt-body"></div>
         </div>
 
         <p class="step-desc" style="margin-top:20px;margin-bottom:10px;">You should end up with this shape:</p>
-        <div class="folder-tree">~/Desktop/<span class="fname">claude/</span>
-├── <span class="fname">CLAUDE.md</span>          <span class="fcomment"># context about YOU — loads everywhere</span>
-└── <span class="fname">projects/</span>
-    └── <span class="fname">briefing/</span>
-        └── <span class="fname">CLAUDE.md</span>  <span class="fcomment"># context about THIS project only</span></div>
+        <div class="folder-tree">~/Desktop/<span class="fname">briefing/</span>
+└── <span class="fname">CLAUDE.md</span>  <span class="fcomment"># everything this agent needs to know</span></div>
 
         <div class="debrief">
-          <div class="debrief-label">Why this shape — and how Claude reads it</div>
-          <p>Claude Code reads CLAUDE.md files from your working directory <em>and every parent folder above it</em>. So when you open Claude Code inside <code>projects/briefing/</code>, it automatically loads <em>both</em> files — no extra setup needed.</p>
-          <p>That's why the two-file structure works: your personal context travels with you everywhere, and each project's context only loads when you're actually in that folder.</p>
+          <div class="debrief-label">Why this shape — and why not nested</div>
+          <p>Claude Code reads any <code>CLAUDE.md</code> in your working directory (or any parent) at the start of a session. So the moment you open Claude Code inside <code>~/Desktop/briefing/</code>, it already knows what this agent is.</p>
+          <p>You <em>could</em> tuck this under <code>~/Desktop/claude/projects/briefing/</code> if you know you're going to build ten agents and want them all grouped. For a first one, flat is simpler. Claude Code doesn't care about the path — just that the <code>CLAUDE.md</code> is reachable.</p>
         </div>
       </div>
     </details>
 
-    <!-- ==================== LESSON: WHY CONTEXT ==================== -->
-    <section class="lesson-section">
-      <h2>Why context matters</h2>
-      <p class="lead">A chatbot starts from zero every time you open it. An agent starts from <em>you</em>. Context is how you skip the onboarding, every single session.</p>
-
-      <div class="why-card">
-        <div class="why-label">The big idea</div>
-        <h3>Think about onboarding a new hire vs. working with someone on your team for a year.</h3>
-        <p>Same person, same intelligence — but one of them needs you to re-explain everything every time you talk. The other just gets it. Context files are what turn the agent from the first person into the second.</p>
-        <p class="tip"><strong>The rule (from Teresa Torres):</strong> small, focused context files beat one giant file. Don't dump your life story into one place — split it by purpose.</p>
-      </div>
-
-      <p style="font-size:16px;color:var(--grey);margin-top:24px;margin-bottom:14px;">We'll write two separate context files, each doing one job:</p>
-
-      <div class="context-grid">
-        <div class="ctx-card">
-          <div class="ctx-label">Step 2 · Loads everywhere</div>
-          <h4>Personal context</h4>
-          <p>Who YOU are. Loaded on every project, every conversation.</p>
-          <ul>
-            <li>Your role</li>
-            <li>How you like information delivered</li>
-            <li>Tools you live in</li>
-            <li>Time zone</li>
-          </ul>
-        </div>
-        <div class="ctx-card project">
-          <div class="ctx-label">Step 3 · Loads per project</div>
-          <h4>Project context</h4>
-          <p>What THIS specific agent is. Only loads when you're in this folder.</p>
-          <ul>
-            <li>What the agent does</li>
-            <li>Inputs and outputs</li>
-            <li>What "working" looks like</li>
-            <li>Guardrails</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== STEP 2 ==================== -->
-    <details class="step" id="step-2">
-      <summary>
-        <span class="step-num">2</span>
-        <h2>Write your personal context</h2>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </summary>
-      <div class="step-body">
-        <p class="step-desc">Open <code>~/Desktop/claude/CLAUDE.md</code> and write your own. Five to eight bullets, no more. This is not a resume — it's a cheat sheet for how you like to work.</p>
-
-        <p class="step-desc" style="margin-bottom:10px;"><strong>What to include:</strong> who you are, how you like information delivered, the tools you live in, your time zone, and anything the agent should <em>not</em> assume about you.</p>
-
-        <div class="prompt-group-label">Example — edit this for yourself, then save it to CLAUDE.md</div>
-        <div class="prompt" data-template="personal">
-          <div class="prompt-header">
-            <span class="prompt-label">Save to ~/Desktop/claude/CLAUDE.md</span>
-            <button class="copy-btn">Copy</button>
-          </div>
-          <div class="prompt-body"></div>
-        </div>
-
-        <div class="debrief">
-          <div class="debrief-label">What NOT to put in here</div>
-          <p>No secrets, passwords, or API keys. No today's-schedule-style volatile stuff — that belongs in a task, not a context file. And no life story — keep it to what actually shapes how you want work done.</p>
-        </div>
-      </div>
-    </details>
-
-    <!-- ==================== STEP 3 ==================== -->
-    <details class="step" id="step-3">
-      <summary>
-        <span class="step-num">3</span>
-        <h2>Write your project context</h2>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </summary>
-      <div class="step-body">
-        <p class="step-desc">Now <code>~/Desktop/claude/projects/briefing/CLAUDE.md</code>. This one is scoped to a single agent. It tells the agent what this project is, who it's for, and what "working" looks like.</p>
-
-        <div class="prompt-group-label">Example — edit this for yourself, then save it</div>
-        <div class="prompt" data-template="project">
-          <div class="prompt-header">
-            <span class="prompt-label">Save to ~/Desktop/claude/projects/briefing/CLAUDE.md</span>
-            <button class="copy-btn">Copy</button>
-          </div>
-          <div class="prompt-body"></div>
-        </div>
-
-        <div class="debrief">
-          <div class="debrief-label">Why this pays off</div>
-          <p>When you ask the agent to "update the briefing" tomorrow, it already knows the format, the sources, and the guardrails. You didn't re-explain anything. That's the whole unlock.</p>
-        </div>
-      </div>
-    </details>
 
     <!-- ==================== LESSON: SUCCESS CRITERIA ==================== -->
     <section class="lesson-section">
       <h2>What does "good" look like?</h2>
-      <p class="lead">Before you build, know how you'll grade the output. Vague criteria get you vague output. This is your earliest brush with <strong>evals</strong> — the practice of measuring whether your agent is actually working.</p>
+      <p class="lead">Before you write the spec, know how you'll grade the output. Vague criteria get you vague output. This is your earliest brush with <strong>evals</strong> — the practice of measuring whether your agent is actually working.</p>
 
       <div class="why-card">
         <div class="why-label">The test</div>
@@ -703,62 +657,98 @@
       </div>
     </section>
 
-    <!-- ==================== STEP 4 ==================== -->
-    <details class="step" id="step-4" open>
+    <!-- ==================== STEP 2 (merged spec) ==================== -->
+    <details class="step" id="step-2" open>
       <summary>
-        <span class="step-num">4</span>
+        <span class="step-num">2</span>
         <h2>Write your agent spec</h2>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">Yesterday's spec described a UI. Today's spec is about behavior — inputs, outputs, and data. There's no screen to design, so everything rides on getting the functionality right.</p>
+        <p class="step-desc">This is the only file you have to write. It lives at <code>~/Desktop/briefing/CLAUDE.md</code>, and it answers three questions: <strong>who it's for</strong>, <strong>what a great run looks like</strong>, and <strong>what it must never do</strong>.</p>
 
-        <p style="font-size:15px;margin-bottom:8px;"><strong>Five things your spec must answer:</strong></p>
-        <ul style="font-size:15px;color:var(--black);margin:0 0 24px 20px;line-height:1.7;">
-          <li><strong>Goal</strong> — what does it do, in one sentence</li>
-          <li><strong>Inputs</strong> — every data source it's allowed to read from</li>
-          <li><strong>Outputs</strong> — format, length, tone, where it lands</li>
-          <li><strong>Guardrails</strong> — data it can see but shouldn't surface, and data it should never touch</li>
-          <li><strong>Done</strong> — how you'll know v1 works</li>
-        </ul>
+        <p class="step-desc" style="margin-bottom:16px;">Don't describe inputs and outputs — describe the <em>result you want</em>. If you can picture the ideal output clearly, the agent can work backwards to the data and format it needs.</p>
 
-        <p style="font-size:15px;color:var(--grey);margin-bottom:16px;">Use one of these two paths — pick whichever fits how you think:</p>
+        <div class="fill-panel">
+          <div class="fill-label">About you</div>
+          <p class="fill-hint">So the output is shaped for you specifically. A few bullets is plenty.</p>
+          <div class="fill-row">
+            <label for="personal-role">What you do (role + what you work on)</label>
+            <input id="personal-role" type="text" value="product designer at Acme, working on our mobile app" />
+          </div>
+          <div class="fill-row">
+            <label for="personal-location">Location &amp; timezone</label>
+            <input id="personal-location" type="text" value="New York, EST" />
+          </div>
+          <div class="fill-row">
+            <label for="personal-tools">Tools you live in</label>
+            <input id="personal-tools" type="text" value="Slack, Linear, Figma, Google Calendar" />
+          </div>
+        </div>
 
-        <div class="prompt-group-label">Option A — Let Claude interview you and write the spec</div>
-        <div class="prompt" data-template="spec-interview">
+        <div class="fill-panel">
+          <div class="fill-label">The ideal outcome</div>
+          <p class="fill-hint">Describe what a <em>perfect</em> run of this agent looks like. Be concrete — format, sources, what you'd do with it. Skip the word "useful."</p>
+          <div class="fill-row">
+            <label for="spec-outcome">What a great run produces</label>
+            <textarea id="spec-outcome" style="min-height:140px;">A one-screen summary I can read in 30 seconds before my day starts. Plain markdown, under 300 words, no greeting or signoff. It tells me what the weather's doing so I know how to dress, what's on my calendar today (including any prep I need), any messages from the last 12 hours that look urgent and haven't been replied to, and the one thing I should probably tackle first. Runs every weekday at 7:30am.</textarea>
+          </div>
+          <div class="fill-row">
+            <label for="spec-done">How I'll know it's working (one per line)</label>
+            <textarea id="spec-done">I read it once and know what my day looks like
+I know how to dress based on the weather
+I don't have to open Slack or Gmail to feel caught up</textarea>
+          </div>
+        </div>
+
+        <div class="fill-panel">
+          <div class="fill-label">Guardrails</div>
+          <p class="fill-hint">The single most important section. What data can it see but never surface? What should it never touch at all?</p>
+          <div class="fill-row">
+            <label for="spec-guardrails">One per line</label>
+            <textarea id="spec-guardrails">Never include contents from channels marked private or sensitive
+Don't pull from personal email — work only
+If a data source is unavailable, say so explicitly. Never fabricate</textarea>
+          </div>
+        </div>
+
+        <div class="prompt-group-label">Save this to ~/Desktop/briefing/CLAUDE.md</div>
+        <div class="prompt" data-template="project">
           <div class="prompt-header">
-            <span class="prompt-label">Paste into Claude</span>
+            <span class="prompt-label">Save to ~/Desktop/briefing/CLAUDE.md</span>
             <button class="copy-btn">Copy</button>
           </div>
           <div class="prompt-body"></div>
         </div>
 
-        <div class="prompt-group-label">Option B — Write the spec yourself with this prompt</div>
-        <div class="prompt" data-template="spec-direct">
-          <div class="prompt-header">
-            <span class="prompt-label">Paste into Claude</span>
-            <button class="copy-btn">Copy</button>
+        <details class="alt-path">
+          <summary>Prefer to be interviewed by Claude instead? →</summary>
+          <p>If filling in fields isn't how you think, paste this into a new Claude chat. It'll ask you one or two questions at a time and write the spec at the end. Save what it gives you to the same CLAUDE.md path.</p>
+          <div class="prompt" data-template="spec-interview">
+            <div class="prompt-header">
+              <span class="prompt-label">Paste into Claude</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <div class="prompt-body"></div>
           </div>
-          <div class="prompt-body"></div>
-        </div>
+        </details>
 
         <div class="debrief">
-          <div class="debrief-label">The guardrails question matters most</div>
-          <p>Most agents have access to more than they should use. Your calendar has private events. Your inbox has messages you'd never forward. A good spec names what data the agent <em>can see</em> but must <em>never include in output</em>.</p>
-          <p>This is the single most important section. Don't skip it.</p>
+          <div class="debrief-label">Why outcome-first beats inputs-and-outputs</div>
+          <p>If you lead with data sources and format specs, you end up designing a pipeline. If you lead with what the ideal run <em>looks like</em>, the agent (and you) can reason backwards to the inputs it actually needs. It also makes evals easy: a great outcome description <em>is</em> your eval.</p>
         </div>
       </div>
     </details>
 
-    <!-- ==================== STEP 5 ==================== -->
-    <details class="step" id="step-5" open>
+    <!-- ==================== STEP 3 (package as skill) ==================== -->
+    <details class="step" id="step-3" open>
       <summary>
-        <span class="step-num">5</span>
+        <span class="step-num">3</span>
         <h2>Package it as a Skill</h2>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">Your context files and spec are the raw material. A <strong>Skill</strong> is the final form — one file Claude Code can invoke by name from any session. Three things make it a Skill:</p>
+        <p class="step-desc">Your spec is the raw material. A <strong>Skill</strong> is the final form — one file Claude Code can invoke by name from any session. Three things make it a Skill:</p>
 
         <ul style="font-size:15px;color:var(--black);margin:0 0 24px 20px;line-height:1.7;">
           <li><strong>The location</strong> — <code>~/.claude/skills/briefing/SKILL.md</code></li>
@@ -778,13 +768,36 @@
         </div>
 
         <div class="debrief">
-          <div class="debrief-label">How to invoke it</div>
-          <p>Restart Claude Code so it picks up your new skill. Then in any session — doesn't have to be in this folder — just ask: <em>"run my morning briefing"</em> or <em>"give me today's briefing."</em> Claude matches your phrasing against the skill's <code>description</code> and loads the full instructions.</p>
+          <div class="debrief-label">What Claude is doing</div>
+          <p>It's reading your spec, writing a new <code>SKILL.md</code> with YAML frontmatter (a <code>name</code> and <code>description</code> so Claude knows when to invoke it), and rewriting your spec into second-person instructions. If you want to see what it produced, open <code>~/.claude/skills/briefing/SKILL.md</code>.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== STEP 4 (run it) ==================== -->
+    <details class="step" id="step-4" open>
+      <summary>
+        <span class="step-num">4</span>
+        <h2>Run your Skill</h2>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="step-body">
+        <p class="step-desc">Your agent exists. Time to use it.</p>
+
+        <ol style="font-size:15px;color:var(--black);margin:0 0 20px 20px;line-height:1.8;">
+          <li><strong>Restart Claude Code</strong> so it picks up the new Skill file.</li>
+          <li><strong>Open any session</strong> — doesn't have to be inside the briefing folder. Skills load globally.</li>
+          <li><strong>Ask for it by name.</strong> Try <em>"run my morning briefing,"</em> <em>"give me today's briefing,"</em> or whatever phrasing feels natural.</li>
+        </ol>
+
+        <div class="debrief">
+          <div class="debrief-label">How Claude knows to run it</div>
+          <p>Claude matches your phrasing against the Skill's <code>description</code>. That's why the description should include the words you'd actually say — "morning briefing," "daily summary," "what's happening today." If Claude doesn't pick it up, edit the description in <code>~/.claude/skills/briefing/SKILL.md</code> to be more specific about when it's relevant.</p>
         </div>
 
         <div class="milestone">
           <div class="milestone-label">You're done when</div>
-          <p>You can open a fresh Claude Code session, ask for your briefing by name, and get exactly what your spec described.</p>
+          <p>You open a fresh Claude Code session, ask for your briefing by name, and get back exactly what your ideal outcome described. If the output misses the mark, the fix is in the spec — tighten it and repackage.</p>
         </div>
       </div>
     </details>
@@ -840,40 +853,27 @@
 
   <script>
     const templates = {
-      personal: `# About me
-
-- I'm a [role] at [company/team]. I [what you work on in one line].
-- I live in [city], [time zone]. Default to my time zone for anything time-sensitive.
-- I prefer terse over thorough. Bullets > paragraphs. Skip the preamble.
-- I live in [Slack / Linear / Notion / Gmail / Google Calendar / ...].
-- When I say "the team" I mean [who].
-- Don't assume I want code unless I ask — sometimes I just want the thinking.
-- [One thing to NOT assume about me.]`,
+      scaffold: `Create ~/Desktop/briefing/ with an empty CLAUDE.md inside. Show me the tree when you're done.`,
 
       project: `# {{scope_title}}
 
 ## What this is
 {{scope}}
 
-## Inputs
-- [Source 1 — e.g. today's calendar from Google Calendar]
-- [Source 2 — e.g. unread Slack DMs + @mentions from last 12 hrs]
-- [Source 3 — e.g. weather for my city]
+## About me
+- I'm a {{role}}.
+- I live in {{location}}. Default to my timezone for anything time-sensitive.
+- I live in {{tools}}.
+- I prefer terse over thorough. Bullets > paragraphs. Skip the preamble.
 
-## Output format
-- [Format — e.g. plain markdown, under 300 words]
-- Sections in order: [e.g. Weather, Schedule, Messages, Top priorities]
-- [Tone — e.g. bullets, no greeting, no signoff]
+## The ideal outcome
+{{outcome}}
 
-## What "working" looks like
-- [e.g. I read it once and know what my day looks like]
-- [e.g. I don't have to open any app to feel caught up]
-- [e.g. It runs every weekday at 7:30am]
+## How I'll know it's working
+{{done_list}}
 
 ## Guardrails
-- Never include contents from channels marked private or sensitive.
-- Don't pull from personal email — work only.
-- If a data source is unavailable, say so explicitly. Never fabricate.`,
+{{guardrails_list}}`,
 
       "spec-interview": `You are helping me design an agent. Your job is to interview me — one or two questions at a time — and then write a spec I can hand to Claude Code to build.
 
@@ -897,43 +897,11 @@ Rules:
 
 Start by confirming what you understand my agent to do, then ask your first question.`,
 
-      "spec-direct": `I want to build an agent. Help me write a tight spec before we build anything.
-
-My agent's one job: {{scope}}
-
-Walk me through these questions one at a time. For each, propose 2–3 concrete options based on what I've told you, then ask me to pick or push back. Don't move on until I've answered.
-
-1. Who it's for — just me? A team? Who reads the output?
-2. When it runs — scheduled? on-demand? both?
-3. Inputs — every data source it's allowed to read from. Be specific about which accounts, filters, and time windows.
-4. Outputs — format, length, sections in order, tone, and where the output lands.
-5. Behavior — walk through what it does step by step, in plain English. No code.
-6. "Working" looks like — three concrete things I can check to know v1 is done.
-7. Guardrails — split into: data it CAN access but must NOT include in output; data it should NEVER access; failure behavior (what happens when a source is down or it'd need to fabricate).
-8. Out of scope for v1 — what we're explicitly not building yet.
-
-Push back if my answers are vague. When we've covered all eight, write the spec in clean markdown and hand it back.`,
-
-      build: `Package my morning briefing as a Claude Skill.
-
-Create the file ~/.claude/skills/briefing/SKILL.md with this structure:
-
-1. YAML frontmatter at the top:
-   - name: a short lowercase identifier (e.g. "briefing")
-   - description: one sentence telling Claude when to invoke this skill. Be specific enough that Claude knows exactly when it's relevant — include phrases I'd naturally say when I want this, like "morning briefing," "daily summary," "what's happening today."
-
-2. A markdown body that tells Claude how to run the briefing. Use my spec (below) as the source of truth. Preserve the sections: goal, inputs, outputs, when it runs, guardrails, what "working" looks like. Rewrite first-person phrasing ("I want…") into second-person instructions for Claude ("You generate…", "You pull…").
-
-Also read my ~/Desktop/claude/CLAUDE.md and ~/Desktop/claude/projects/briefing/CLAUDE.md — pull anything relevant into the skill body so the skill works even in sessions that don't have those files loaded.
-
-Don't invent behavior that isn't in my spec. Don't add example output.
-
-My spec:
-
-[paste your spec here]`
+      build: `Turn the spec at ~/Desktop/briefing/CLAUDE.md into a Claude Skill at ~/.claude/skills/briefing/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
     };
 
-    const PLACEHOLDER = '[paste your agent\u2019s one job above]';
+    const PLACEHOLDER_SCOPE = '[your agent\u2019s one job]';
+    const DEFAULT_TITLE = 'My Agent';
 
     function escapeHtml(s) {
       return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -943,27 +911,79 @@ My spec:
       return s.trim().replace(/\.$/, '').split(/\s+/).slice(0, 5).join(' ');
     }
 
-    function renderPrompt(promptEl, scope) {
+    function val(id) {
+      const el = document.getElementById(id);
+      return el ? el.value : '';
+    }
+
+    function bulletList(text, fallback) {
+      const lines = (text || '').split('\n').map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) return '- ' + fallback;
+      return lines.map(l => '- ' + l).join('\n');
+    }
+
+    function fillSpan(value, fallback) {
+      const hasValue = value && value.trim().length > 0;
+      const out = hasValue ? value.trim() : fallback;
+      const cls = hasValue ? 'filled' : 'placeholder';
+      return `<span class="${cls}">${escapeHtml(out)}</span>`;
+    }
+
+    function fillBulletBlock(value, fallback) {
+      const hasValue = value && value.trim().length > 0;
+      const text = bulletList(value, fallback);
+      const cls = hasValue ? 'filled' : 'placeholder';
+      return `<span class="${cls}">${escapeHtml(text)}</span>`;
+    }
+
+    function renderPrompt(promptEl, ctx) {
       const key = promptEl.getAttribute('data-template');
       const tpl = templates[key];
       const body = promptEl.querySelector('.prompt-body');
-      const hasScope = scope.trim().length > 0;
-      const value = hasScope ? scope.trim() : PLACEHOLDER;
-      const cssClass = hasScope ? 'filled' : 'placeholder';
-      const titleValue = hasScope ? titleCase(scope) : 'My Agent';
-      const titleClass = hasScope ? 'filled' : 'placeholder';
+
+      const scopeHas = ctx.scope.trim().length > 0;
+      const scopeSpan = fillSpan(ctx.scope, PLACEHOLDER_SCOPE);
+      const titleSpan = scopeHas
+        ? `<span class="filled">${escapeHtml(titleCase(ctx.scope))}</span>`
+        : `<span class="placeholder">${escapeHtml(DEFAULT_TITLE)}</span>`;
+
+      const personalVars = {
+        role: fillSpan(ctx.role, '[role + what you work on]'),
+        location: fillSpan(ctx.location, '[city, timezone]'),
+        tools: fillSpan(ctx.tools, '[your tools]'),
+      };
+
+      const projectVars = {
+        outcome: fillSpan(ctx.outcome, '[describe what a perfect run looks like]'),
+        done_list: fillBulletBlock(ctx.done, '[at least one concrete working criterion]'),
+        guardrails_list: fillBulletBlock(ctx.guardrails, '[at least one guardrail]'),
+      };
 
       let html = escapeHtml(tpl);
-      html = html.replace(/\{\{scope\}\}/g,
-        `<span class="${cssClass}">${escapeHtml(value)}</span>`);
-      html = html.replace(/\{\{scope_title\}\}/g,
-        `<span class="${titleClass}">${escapeHtml(titleValue)}</span>`);
+      html = html.replace(/\{\{scope\}\}/g, scopeSpan);
+      html = html.replace(/\{\{scope_title\}\}/g, titleSpan);
+
+      Object.entries(personalVars).forEach(([k, v]) => {
+        html = html.replace(new RegExp('\\{\\{' + k + '\\}\\}', 'g'), v);
+      });
+      Object.entries(projectVars).forEach(([k, v]) => {
+        html = html.replace(new RegExp('\\{\\{' + k + '\\}\\}', 'g'), v);
+      });
+
       body.innerHTML = html;
     }
 
     function renderAll() {
-      const scope = document.getElementById('scope-input').value;
-      document.querySelectorAll('.prompt[data-template]').forEach(p => renderPrompt(p, scope));
+      const ctx = {
+        scope: val('scope-input'),
+        role: val('personal-role'),
+        location: val('personal-location'),
+        tools: val('personal-tools'),
+        outcome: val('spec-outcome'),
+        done: val('spec-done'),
+        guardrails: val('spec-guardrails'),
+      };
+      document.querySelectorAll('.prompt[data-template]').forEach(p => renderPrompt(p, ctx));
     }
 
     async function copyText(text, btn) {
@@ -985,12 +1005,23 @@ My spec:
       });
     });
 
-    const scopeInput = document.getElementById('scope-input');
-    scopeInput.addEventListener('input', renderAll);
+    const FIELD_IDS = [
+      'scope-input',
+      'personal-role', 'personal-location', 'personal-tools',
+      'spec-outcome', 'spec-done', 'spec-guardrails'
+    ];
 
-    const saved = sessionStorage.getItem('agent-scope');
-    if (saved) scopeInput.value = saved;
-    scopeInput.addEventListener('input', () => sessionStorage.setItem('agent-scope', scopeInput.value));
+    FIELD_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const storageKey = 'agent-' + id;
+      const saved = sessionStorage.getItem(storageKey);
+      if (saved !== null) el.value = saved;
+      el.addEventListener('input', () => {
+        sessionStorage.setItem(storageKey, el.value);
+        renderAll();
+      });
+    });
 
     renderAll();
 
