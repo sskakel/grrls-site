@@ -771,10 +771,10 @@
           </div>
         </div>
 
-        <div class="prompt-group-label">Save this to ~/.claude/agents/{name}.md</div>
+        <div class="prompt-group-label">Preview · what will land on disk</div>
         <div class="prompt dark" data-template="subagent-yaml">
           <div class="prompt-header">
-            <span class="prompt-label">Sub-agent YAML · live</span>
+            <span class="prompt-label">Sub-agent YAML · live preview</span>
             <button class="copy-btn">Copy</button>
           </div>
           <div class="prompt-body"></div>
@@ -814,7 +814,25 @@
           </div>
         </div>
 
-        <p class="step-desc" style="margin-top:10px;">You can write this file by hand, or run <code>/agents</code> in Claude Code to generate it interactively. Either way, what lands on disk is the YAML above.</p>
+        <p class="step-desc" style="margin-top:10px;">When the preview above looks right, have Claude Code write the file for you — no need to open a text editor or hunt down the <code>.claude</code> folder yourself.</p>
+
+        <div class="gotcha" style="margin-bottom:16px;">
+          <div class="gotcha-label">Important · use a fresh Claude Code session</div>
+          <p>Open a <strong>new</strong> Claude Code session — not one you've already pointed at a project folder. If Claude Code is opened inside some repo, it'll try to interpret this request through that repo's lens and get confused (the same thing that can happen when you register an MCP server from inside a project). A fresh session, launched from your home folder, behaves as expected.</p>
+        </div>
+
+        <div class="prompt-group-label">Paste this into Claude Code</div>
+        <div class="prompt" data-template="save-subagent">
+          <div class="prompt-header">
+            <span class="prompt-label">Save-to-disk prompt · live</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <div class="prompt-body"></div>
+        </div>
+
+        <p class="step-desc" style="font-size:14px;">Claude Code will ask before writing anything — say yes. When it's done, your sub-agent file lives at <code>~/.claude/agents/{name}.md</code> (with whatever name you picked). Restart Claude Code so it picks up the new sub-agent, then head to Step 3.</p>
+
+        <p class="step-desc" style="font-size:14px;">Prefer Claude Code's built-in flow? You can also run <code>/agents</code> inside a Claude Code session — it'll walk you through creating a sub-agent file interactively instead of pasting YAML. Either way, what lands on disk matches the preview above.</p>
 
         <div class="debrief">
           <div class="debrief-label">What's actually happening here</div>
@@ -908,7 +926,22 @@
 
 claude mcp add google -- npx -y @presto-ai/google-workspace-mcp --credentials "{{credPath}}"
 
-Then run \`claude mcp list\` and show me the output so I can confirm the "google" server is registered.`
+Then run \`claude mcp list\` and show me the output so I can confirm the "google" server is registered.`,
+
+      "save-subagent": `Please save a new sub-agent file for me. Create the folder ~/.claude/agents/ if it doesn't exist, then write this exact content to ~/.claude/agents/{{name}}.md:
+
+---
+name: {{name}}
+description: {{description}}
+skills: [briefing]
+tools: [{{tools}}]
+mcpServers: [{{mcpServers}}]
+model: {{model}}
+---
+
+{{body}}
+
+After the file is saved, tell me where it landed so I can confirm.`
     };
 
     function escapeHtml(s) {
@@ -958,19 +991,19 @@ Then run \`claude mcp list\` and show me the output so I can confirm the "google
 
       let html = tpl;
 
-      if (key === 'subagent-yaml') {
-        html = html.replace('{{name}}', fillSpan(ctx.name, 'briefing'));
-        html = html.replace('{{description}}', fillSpan(ctx.description, 'one sentence — when to invoke'));
-        html = html.replace('{{tools}}', toolsList(ctx.tools));
-        html = html.replace('{{mcpServers}}', mcpServersList(ctx.mcp));
-        html = html.replace('{{model}}', fillSpan(ctx.model, 'haiku'));
-        html = html.replace('{{body}}', fillSpan(ctx.body, 'Short-form instructions for the sub-agent.'));
+      if (key === 'subagent-yaml' || key === 'save-subagent') {
+        html = html.replaceAll('{{name}}', fillSpan(ctx.name, 'briefing'));
+        html = html.replaceAll('{{description}}', fillSpan(ctx.description, 'one sentence — when to invoke'));
+        html = html.replaceAll('{{tools}}', toolsList(ctx.tools));
+        html = html.replaceAll('{{mcpServers}}', mcpServersList(ctx.mcp));
+        html = html.replaceAll('{{model}}', fillSpan(ctx.model, 'haiku'));
+        html = html.replaceAll('{{body}}', fillSpan(ctx.body, 'Short-form instructions for the sub-agent.'));
       } else if (key === 'invoke-direct') {
-        html = html.replace('{{name}}', fillSpan(ctx.name, 'briefing'));
+        html = html.replaceAll('{{name}}', fillSpan(ctx.name, 'briefing'));
       } else if (key === 'invoke-natural') {
         // static, nothing to substitute
       } else if (key === 'mcp-setup') {
-        html = html.replace('{{credPath}}', fillSpan(ctx.credPath, 'paste your credentials file path above'));
+        html = html.replaceAll('{{credPath}}', fillSpan(ctx.credPath, 'paste your credentials file path above'));
       }
 
       body.innerHTML = html;
