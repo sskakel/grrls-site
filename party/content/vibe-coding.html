@@ -316,9 +316,46 @@
     .prompt-dest .dest-icon svg { width: 11px; height: 11px; }
     .prompt-dest.for-claude .dest-icon { background: var(--claude-orange); color: var(--white); }
     .prompt-dest.for-claude .dest-label { color: var(--claude-orange); }
+    .prompt-dest.for-claude-code .dest-icon { background: #5a2d1a; color: var(--white); }
+    .prompt-dest.for-claude-code .dest-label { color: #5a2d1a; }
     .prompt-dest.for-lovable .dest-icon { background: var(--lovable-pink); color: var(--white); }
     .prompt-dest.for-lovable .dest-label { color: var(--lovable-pink); }
     .dest-label-muted { color: var(--grey); font-weight: 500; }
+
+    /* ---- Tool toggle (page-level: Lovable vs Claude Code) ---- */
+    .tool-toggle-wrap {
+      display: flex; align-items: center; gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      padding: 18px 22px;
+      background: var(--light-grey);
+      border-radius: 14px;
+    }
+    .tool-toggle-label {
+      font-size: 14px; font-weight: 600;
+      color: var(--grey);
+    }
+    .tool-pills {
+      display: inline-flex; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tool-pill {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px; font-weight: 600;
+      background: var(--white);
+      color: var(--grey);
+      border: 1px solid rgba(0,0,0,0.12);
+      padding: 9px 20px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tool-pill:hover { color: var(--black); border-color: rgba(0,0,0,0.3); }
+    .tool-pill.active {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
 
     .copy-btn {
       font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
@@ -662,6 +699,14 @@
     <h1>Vibe coding</h1>
     <p class="intro">Your spec is written. Now it's time to build — and then make it good.</p>
 
+    <div class="tool-toggle-wrap" role="tablist" aria-label="Which tool you're building with">
+      <span class="tool-toggle-label">I'm building in:</span>
+      <div class="tool-pills">
+        <button class="tool-pill active" data-tool-pill="lovable" type="button" role="tab">Lovable</button>
+        <button class="tool-pill" data-tool-pill="claude-code" type="button" role="tab">Claude Code</button>
+      </div>
+    </div>
+
     <div class="agenda">
       <div class="agenda-label">In this module</div>
       <ol class="agenda-list">
@@ -685,15 +730,27 @@
     <section class="phase" id="v1">
       <div class="phase-eyebrow">Step 1</div>
       <h2 class="phase-title">Build your V1</h2>
-      <p class="phase-desc">The goal is one thing: get something working. Take the spec you wrote in the last session and paste it directly into Lovable. Don't rewrite it, don't summarize it — just drop it in as-is.</p>
+      <p class="phase-desc" data-tool="lovable">The goal is one thing: get something working. Take the spec you wrote in the last session and paste it directly into Lovable. Don't rewrite it, don't summarize it — just drop it in as-is.</p>
+      <p class="phase-desc" data-tool="claude-code">The goal is one thing: get something working. You already have Claude Code installed — open it, start fresh, and paste your spec in as your first message. It'll build the app file by file.</p>
 
-      <div class="activity">
+      <div class="activity" data-tool="lovable">
         <div class="activity-label">Do this</div>
         <ol class="activity-steps">
           <li><span class="n">1</span><span>Open <a href="https://lovable.dev" target="_blank" style="color:var(--black); border-bottom: 1px solid var(--yellow);">Lovable</a> and start a new project</span></li>
           <li><span class="n">2</span><span>Paste your spec directly into the prompt box and hit generate</span></li>
           <li><span class="n">3</span><span>When it's done, click through the app. Don't touch anything yet — just look.</span></li>
           <li><span class="n">4</span><span>Write down 3–5 observations. What's working? What's missing? What feels wrong?</span></li>
+        </ol>
+      </div>
+
+      <div class="activity" data-tool="claude-code">
+        <div class="activity-label">Do this</div>
+        <ol class="activity-steps">
+          <li><span class="n">1</span><span>Make a fresh folder somewhere sensible (e.g. <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">~/Desktop/my-app</code>) and open it in Claude Code</span></li>
+          <li><span class="n">2</span><span>Switch to <strong>Opus 4.7</strong> — it's the strongest model for building. Type <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">/model</code> and pick <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">claude-opus-4-7</code></span></li>
+          <li><span class="n">3</span><span>Paste your full spec as your first message. At the end, add: <em>"Build this as a Next.js web app with React and TypeScript. Use localStorage for persistence — no database yet. Start the dev server when you're done."</em></span></li>
+          <li><span class="n">4</span><span>Claude Code will write files, install dependencies, and start the dev server for you. When it's ready, open <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">localhost:3000</code> in your browser.</span></li>
+          <li><span class="n">5</span><span>Click through the app. Don't touch the code yet — just use it. Write down 3–5 observations. What's working? What's missing? What feels wrong?</span></li>
         </ol>
       </div>
 
@@ -930,7 +987,7 @@
         </div>
       </div>
 
-      <div class="prompt" data-prompt="iterate">
+      <div class="prompt" data-prompt="iterate" data-tool="lovable">
         <div class="prompt-header">
           <span class="prompt-dest for-claude">
             <span class="dest-icon" aria-hidden="true">
@@ -943,10 +1000,29 @@
         <div class="prompt-body" data-prompt-body="iterate"></div>
       </div>
 
-      <div class="debrief">
+      <div class="prompt" data-prompt="iterate-cc" data-tool="claude-code">
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude-code">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 8 14 12 8 16"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="iterate-cc" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="iterate-cc"></div>
+      </div>
+
+      <div class="debrief" data-tool="lovable">
         <div class="debrief-label">After you paste into Lovable</div>
         <p>Review what changed. Does it look closer to what you meant? Are there new problems the fix introduced? Write down a fresh set of observations and repeat the loop.</p>
         <p>Most apps need 3–5 rounds of iteration before they feel right. That's normal.</p>
+      </div>
+
+      <div class="debrief" data-tool="claude-code">
+        <div class="debrief-label">After Claude Code finishes editing</div>
+        <p>Reload the browser. Walk the happy path again. Does it look closer to what you meant? Did the fix introduce new problems? Check what Claude Code says it changed — sometimes it'll tell you something it couldn't fully resolve.</p>
+        <p>Most apps need 3–5 rounds of iteration before they feel right. That's normal. Commit your work between rounds so you can roll back if a round goes sideways.</p>
       </div>
     </section>
 
@@ -984,7 +1060,7 @@
         </div>
       </div>
 
-      <div class="prompt" data-prompt="style-adjectives">
+      <div class="prompt" data-prompt="style-adjectives" data-tool="lovable">
         <div class="prompt-header">
           <span class="prompt-dest for-claude">
             <span class="dest-icon" aria-hidden="true">
@@ -997,7 +1073,7 @@
         <div class="prompt-body" data-prompt-body="style-adjectives"></div>
       </div>
 
-      <div class="prompt" data-prompt="style-url" hidden>
+      <div class="prompt" data-prompt="style-url" data-tool="lovable" hidden>
         <div class="prompt-header">
           <span class="prompt-dest for-claude">
             <span class="dest-icon" aria-hidden="true">
@@ -1008,6 +1084,32 @@
           <button class="copy-btn" data-prompt-btn="style-url" disabled>Copy</button>
         </div>
         <div class="prompt-body" data-prompt-body="style-url"></div>
+      </div>
+
+      <div class="prompt" data-prompt="style-adjectives-cc" data-tool="claude-code">
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude-code">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 8 14 12 8 16"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="style-adjectives-cc" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="style-adjectives-cc"></div>
+      </div>
+
+      <div class="prompt" data-prompt="style-url-cc" data-tool="claude-code" hidden>
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude-code">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 8 14 12 8 16"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="style-url-cc" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="style-url-cc"></div>
       </div>
 
       <div class="step-label">Step 2 — Tighten your inputs and outputs</div>
@@ -1029,7 +1131,7 @@
         </div>
       </div>
 
-      <div class="prompt" data-prompt="tighten">
+      <div class="prompt" data-prompt="tighten" data-tool="lovable">
         <div class="prompt-header">
           <span class="prompt-dest for-claude">
             <span class="dest-icon" aria-hidden="true">
@@ -1042,15 +1144,40 @@
         <div class="prompt-body" data-prompt-body="tighten"></div>
       </div>
 
+      <div class="prompt" data-prompt="tighten-cc" data-tool="claude-code">
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude-code">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 8 14 12 8 16"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="tighten-cc" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="tighten-cc"></div>
+      </div>
+
       <div class="step-label">Step 3 — Deploy</div>
 
-      <div class="deploy-card">
+      <div class="deploy-card" data-tool="lovable">
         <div class="deploy-eyebrow">Your first deploy</div>
         <h3>Deploy</h3>
         <p>This is your first deploy — you'll redeploy at the end after making more changes.</p>
         <ol>
           <li>In Lovable, click <strong>Share</strong> (or <strong>Publish</strong> depending on your version)</li>
           <li>Follow the prompts to deploy</li>
+          <li>You'll get a URL — this is your live page</li>
+          <li>Open it on your phone to make sure it works</li>
+        </ol>
+      </div>
+
+      <div class="deploy-card" data-tool="claude-code">
+        <div class="deploy-eyebrow">Your first deploy</div>
+        <h3>Deploy</h3>
+        <p>Your app is running locally. Time to put it on the internet. Claude Code can do most of this for you.</p>
+        <ol>
+          <li>Ask Claude Code: <strong>"Initialize a git repo, create a new GitHub repo for this, and push my code. Then walk me through deploying to Vercel."</strong></li>
+          <li>Sign in to <a href="https://vercel.com" target="_blank" style="color:var(--white); border-bottom:1px solid var(--mint);">vercel.com</a> with GitHub, import the repo, and hit Deploy</li>
           <li>You'll get a URL — this is your live page</li>
           <li>Open it on your phone to make sure it works</li>
         </ol>
@@ -1091,7 +1218,7 @@
         </div>
       </div>
 
-      <div class="prompt" data-prompt="ai-build">
+      <div class="prompt" data-prompt="ai-build" data-tool="lovable">
         <div class="prompt-header">
           <span class="prompt-dest for-claude">
             <span class="dest-icon" aria-hidden="true">
@@ -1105,6 +1232,19 @@
         <div class="prompt-body" data-prompt-body="ai-build"></div>
       </div>
 
+      <div class="prompt" data-prompt="ai-build-cc" data-tool="claude-code">
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude-code">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 8 14 12 8 16"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="ai-build-cc" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="ai-build-cc"></div>
+      </div>
+
       <div class="debrief">
         <div class="debrief-label">Before you ship it</div>
         <p>Test the AI feature yourself a few times with different inputs. Ask: does it actually help, or does it just add noise? The bar is not "it works" — it's "it makes the app meaningfully better."</p>
@@ -1113,11 +1253,18 @@
 
       <div class="step-label">Step 3 — Redeploy</div>
 
-      <div class="deploy-card">
+      <div class="deploy-card" data-tool="lovable">
         <div class="deploy-eyebrow">Ship your updates</div>
         <h3>Redeploy</h3>
         <p>You've made changes since you last published. Your live URL is still showing the old version. Hit <strong>Publish</strong> again in Lovable to push your updates live.</p>
         <p>Every time you make changes you want people to see, you need to redeploy. It takes a few seconds.</p>
+      </div>
+
+      <div class="deploy-card" data-tool="claude-code">
+        <div class="deploy-eyebrow">Ship your updates</div>
+        <h3>Redeploy</h3>
+        <p>You've changed code locally. Your live URL still shows the last deployed version. Ask Claude Code: <strong>"Commit everything with a clear message and push."</strong> Vercel auto-deploys on push — give it about 30 seconds.</p>
+        <p>Every time you want people to see new changes, commit and push. That's the whole loop.</p>
       </div>
     </section>
 
@@ -1290,6 +1437,108 @@ Write a Lovable prompt that:
 - Doesn't redesign anything else in the app
 
 Be explicit about where in the UI this lives and exactly what the AI returns.`
+      },
+
+      // =====================================================
+      // Claude Code variants — paste directly into Claude Code
+      // =====================================================
+      'iterate-cc': {
+        required: ['spec', 'whatsWrong', 'whatGood'],
+        parts: tpl`I've built a V1 of my app with you and I want to iterate. Organize my observations, then make the fixes directly in the code.
+
+Here's my original product spec:
+${'spec'}
+
+Here's what's going wrong in the V1:
+${'whatsWrong'}
+
+Here's what good looks like now — an evolution of the spec, now that I've seen V1:
+${'whatGood'}
+
+Before you touch code, sort my observations into three buckets:
+1. Functional — broken, missing, or doing the wrong thing against the spec
+2. Layout / structure — confusing, in the wrong place, missing hierarchy
+3. Defer — visual polish (we'll do that in the next step)
+
+Then fix functional first, layout second. For each change, say which file you're editing and why. Don't touch anything that's already working — call out what you're keeping identical. If you spot components from the initial scaffold that weren't in the spec, remove them.
+
+When you're done, reload the dev server, walk the happy path yourself, and tell me what still isn't right.`
+      },
+
+      'style-adjectives-cc': {
+        required: ['spec', 'styleAdjectives'],
+        parts: tpl`I want to give my app a visual identity. Apply it directly in the code.
+
+Here's my product spec for context on who the app is for:
+${'spec'}
+
+The feeling I want: ${'styleAdjectives'}
+
+Before editing anything, show me:
+1. A color palette (primary, secondary, accent, background, text) with hex codes
+2. A font pairing recommendation
+3. 3 design principles for this app specifically — what should every screen feel like?
+
+When I confirm, apply them across the existing app — update the global theme (CSS variables, Tailwind config, or wherever it lives) and the relevant components. Don't redesign the layout. Just apply the visual language to what's already there.`
+      },
+
+      'style-url-cc': {
+        required: ['spec', 'styleUrl'],
+        parts: tpl`I want to borrow a visual identity from an existing site and apply it to my app.
+
+Here's my product spec for context:
+${'spec'}
+
+Match the visual style of: ${'styleUrl'}
+
+Use your web-fetch tool to visit that URL and infer the brand — colors, typography, tone, density, level of polish. Then show me:
+1. A color palette (primary, secondary, accent, background, text) with hex codes that match
+2. The font pairing they use (or a close web-safe alternative)
+3. 3 design principles that describe the feeling of that site, applied to my app
+
+When I confirm, apply the visual language across my existing app — global theme plus any relevant components. Don't redesign my layout. Just apply the look from ${'styleUrl'}.`
+      },
+
+      'tighten-cc': {
+        required: ['spec', 'currentInputs', 'currentOutputs', 'feelsOff'],
+        parts: tpl`My app is mostly working but I want the core interaction to feel cleaner. Tighten it up directly in the code.
+
+Here's my product spec for context:
+${'spec'}
+
+What the user currently inputs:
+${'currentInputs'}
+
+What they currently get back:
+${'currentOutputs'}
+
+What feels off or clunky:
+${'feelsOff'}
+
+Make these changes:
+- Simpler input experience (fewer fields, better labels, smart defaults)
+- Clearer output (better layout, easier to scan, obvious next action)
+- Don't add new features — just improve what's already there
+- Keep every working part identical — name them explicitly as you go
+
+After your edits, walk the flow yourself and tell me what's tighter vs. still off.`
+      },
+
+      'ai-build-cc': {
+        required: ['aiFeature'],
+        parts: tpl`Let's build the AI feature we identified, into my existing app.
+
+The feature:
+${'aiFeature'}
+
+Build it:
+- Add it to the right place in the UI
+- Call a real AI API. Use Anthropic's Claude (claude-sonnet-4-6 is a good default) via the official SDK. Put the API key in .env.local and add a README note saying where to get one (https://console.anthropic.com)
+- Show a loading state while the model is thinking and a clear output when it's done
+- Keep the user in control — they can edit or discard the AI suggestion
+- Don't change anything unrelated to this feature
+
+Be explicit about where in the UI this lives and what the AI actually returns. After the build, test the happy path yourself with a sample input and tell me what you saw.`
       }
     };
 
@@ -1386,20 +1635,62 @@ Be explicit about where in the UI this lives and exactly what the AI returns.`
     });
 
     // =====================================================
-    // Visual style mode toggle
+    // Tool mode toggle (page-level: Lovable vs Claude Code)
+    // =====================================================
+    const TOOL_MODE_KEY = 'vibe-tool-mode';
+    let currentTool = 'lovable';
+
+    function setToolMode(mode) {
+      currentTool = mode;
+      document.querySelectorAll('[data-tool-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.toolPill === mode);
+      });
+      document.querySelectorAll('[data-tool]').forEach(el => {
+        el.hidden = el.dataset.tool !== mode;
+      });
+      // Re-apply style mode so the right style prompt (adjectives vs url) is visible within the active tool
+      applyStyleVisibility();
+      try { localStorage.setItem(TOOL_MODE_KEY, mode); } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-tool-pill]').forEach(btn => {
+      btn.addEventListener('click', () => setToolMode(btn.dataset.toolPill));
+    });
+
+    // =====================================================
+    // Visual style mode toggle (within design section)
     // =====================================================
     const STYLE_MODE_KEY = 'vibe-style-mode';
+    let currentStyleMode = 'adjectives';
+
+    function applyStyleVisibility() {
+      const mode = currentStyleMode;
+      // Style prompts: show the one matching both current tool AND current style mode
+      const styleVariants = {
+        lovable:       { adjectives: 'style-adjectives',    url: 'style-url' },
+        'claude-code': { adjectives: 'style-adjectives-cc', url: 'style-url-cc' }
+      };
+      const activeName = styleVariants[currentTool][mode];
+      document.querySelectorAll(
+        '[data-prompt="style-adjectives"], [data-prompt="style-url"], [data-prompt="style-adjectives-cc"], [data-prompt="style-url-cc"]'
+      ).forEach(p => {
+        if (p.dataset.tool !== currentTool) {
+          p.hidden = true;
+        } else {
+          p.hidden = p.dataset.prompt !== activeName;
+        }
+      });
+    }
+
     function setStyleMode(mode) {
+      currentStyleMode = mode;
       document.querySelectorAll('[data-style-mode]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.styleMode === mode);
       });
       document.querySelectorAll('[data-style-panel]').forEach(panel => {
         panel.hidden = panel.dataset.stylePanel !== mode;
       });
-      document.querySelectorAll('[data-prompt="style-adjectives"], [data-prompt="style-url"]').forEach(p => {
-        const wantsMode = p.dataset.prompt === 'style-adjectives' ? 'adjectives' : 'url';
-        p.hidden = wantsMode !== mode;
-      });
+      applyStyleVisibility();
       try { localStorage.setItem(STYLE_MODE_KEY, mode); } catch (e) {}
     }
 
@@ -1407,9 +1698,19 @@ Be explicit about where in the UI this lives and exactly what the AI returns.`
       btn.addEventListener('click', () => setStyleMode(btn.dataset.styleMode));
     });
 
+    // Restore saved modes
     try {
-      const savedMode = localStorage.getItem(STYLE_MODE_KEY);
-      if (savedMode === 'adjectives' || savedMode === 'url') setStyleMode(savedMode);
+      const savedTool = localStorage.getItem(TOOL_MODE_KEY);
+      if (savedTool === 'lovable' || savedTool === 'claude-code') {
+        setToolMode(savedTool);
+      } else {
+        setToolMode('lovable');
+      }
+    } catch (e) { setToolMode('lovable'); }
+
+    try {
+      const savedStyle = localStorage.getItem(STYLE_MODE_KEY);
+      if (savedStyle === 'adjectives' || savedStyle === 'url') setStyleMode(savedStyle);
     } catch (e) {}
 
     // =====================================================
