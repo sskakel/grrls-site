@@ -528,23 +528,23 @@
           <div class="shift-desc">Connectors let it reach into your calendar and inbox — instead of waiting on you to paste.</div>
         </div>
         <div class="shift-card">
-          <div class="shift-from">Lives in your chat</div>
+          <div class="shift-from">Works with mocked data</div>
           <div class="shift-arrow">↓</div>
-          <div class="shift-to">Has its own context</div>
-          <div class="shift-desc">A sub-agent runs in its own window, doing focused work without flooding your main conversation.</div>
+          <div class="shift-to">Works with real you</div>
+          <div class="shift-desc">Your Skill's eval criteria stop being aspirational and start being testable against actual calendar events and real unread email.</div>
         </div>
         <div class="shift-card">
-          <div class="shift-from">One loadout for everything</div>
+          <div class="shift-from">Scoped to whatever you grant</div>
           <div class="shift-arrow">↓</div>
-          <div class="shift-to">Scoped tools per job</div>
-          <div class="shift-desc">You decide what a sub-agent can and can't touch — guardrails enforced by design, not by hope.</div>
+          <div class="shift-to">Guardrails enforced by OAuth</div>
+          <div class="shift-desc">Each connector only sees what you approved during sign-in. Read-only Gmail stays read-only. You widen later, not retroactively.</div>
         </div>
       </div>
 
       <div class="example-briefing">
         <div class="ex-label">Our running example, continued</div>
-        <p>We're still building the morning briefing. In Part 1 the Skill learned the format and the guardrails. Now we give it a <strong>sub-agent body</strong> — one file that bundles your Skill with calendar and email access, all scoped so it can't reach into anything you didn't hand it.</p>
-        <p>By the end you'll invoke it by name and get a briefing built from your real calendar and inbox. <a href="/party/content/build-an-agent-3.html" style="color:var(--mint);border-bottom:1px solid rgba(168,230,206,0.6);">Part 3</a> takes it further — puts it on a schedule so it runs itself.</p>
+        <p>We're still building the morning briefing. In Part 1 the Skill learned the format and the guardrails. Now we hand the Skill real data — your actual Google Calendar and Gmail, reached through Anthropic's connectors.</p>
+        <p>By the end, you'll ask Claude Code for your briefing and get one built from your real inbox and schedule. <a href="/party/content/build-an-agent-3.html" style="color:var(--mint);border-bottom:1px solid rgba(168,230,206,0.6);">Part 3</a> takes it further — puts it on a schedule so it runs in Anthropic's cloud whether your laptop is open or closed.</p>
       </div>
     </section>
 
@@ -553,9 +553,8 @@
       <div class="agenda-label">What we'll do</div>
       <ol class="agenda-list">
         <li><a href="#vocab"><span class="n dot">·</span>Vocabulary: tool / MCP / connector</a></li>
-        <li><a href="#step-1"><span class="n">1</span>Turn on your connectors</a></li>
-        <li><a href="#step-2"><span class="n">2</span>Create your sub-agent file</a></li>
-        <li><a href="#step-3"><span class="n">3</span>Run it on command</a></li>
+        <li><a href="#step-1"><span class="n">1</span>Connect Gmail and Calendar</a></li>
+        <li><a href="#step-2"><span class="n">2</span>Run your briefing on command</a></li>
       </ol>
     </div>
 
@@ -571,7 +570,7 @@
         <div class="defn">
           <p><strong>Connector</strong> — the <em>waiter</em> for one restaurant. Gmail has its own waiter. Calendar has its own. Slack has its own. You wave one over and it handles that kitchen for you — you never go back there yourself.</p>
           <p><strong>Tool</strong> — a single thing you can <em>order</em> from the waiter. "Read my inbox." "Put this on my calendar." "Send this reply." One tool, one specific ask.</p>
-          <p><strong>MCP (Model Context Protocol)</strong> — the shared <em>training</em> every waiter goes through. It's why Claude can walk into any restaurant and order without learning a new language each time. You don't write MCP; you point Claude Code at a waiter, and they already speak it.</p>
+          <p><strong>MCP (Model Context Protocol)</strong> — the shared <em>training</em> every waiter goes through. It's why Claude can walk into any restaurant and order without learning a new language each time. You don't write MCP; Anthropic's connectors (and community-built MCP servers) already speak it, so you just turn them on.</p>
         </div>
 
         <p style="margin-top:14px;">For the rest of this session we'll just say <strong>connector</strong> — the waiter for whichever restaurant we're ordering from.</p>
@@ -582,121 +581,35 @@
     <details class="step" id="step-1" open>
       <summary>
         <span class="step-num">1</span>
-        <h2>Connect Gmail and Calendar via MCP</h2>
+        <h2>Connect Gmail and Calendar via Claude's connectors</h2>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">Claude Code doesn't have a "Connectors" button you can click. In Claude Code, you <strong>hire a waiter</strong> by registering an MCP server — a small program that speaks the MCP protocol and exposes a service's tools. For our briefing we need one for Google (both Gmail and Calendar live in the same waiter if we use the Google Workspace server).</p>
+        <p class="step-desc">Anthropic runs a <strong>connectors</strong> panel in your Claude settings where you can hook up services like Gmail and Google Calendar with one click each. Once connected, any Claude surface — Claude on the web, Claude Code, and the scheduled agent you'll set up in <a href="/party/content/build-an-agent-3.html" style="color:inherit;border-bottom:2px solid var(--yellow);">Part 3</a> — can use them.</p>
 
-        <p class="step-desc">Three things have to happen: get Google OAuth credentials, tell Claude Code about them so it can register the server, and do a one-time authorization. You won't be typing any terminal commands — we'll generate the prompt for you, and Claude Code does the work.</p>
-
-        <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">1 · Get Google OAuth credentials (one-time)</h3>
+        <p class="step-desc">This is the lightest-weight way to give your agent reach. No Google Cloud Console, no credentials file, no terminal commands. Two services, two clicks each.</p>
 
         <ol style="font-size:15px;color:var(--black);margin:0 0 20px 20px;line-height:1.8;">
-          <li>
-            Open the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--blue);">Google Cloud Console</a>. Create a new project.
-            <div style="font-size:13.5px;color:var(--grey);margin-top:4px;">Name it something you'll recognize later — <code>claude-agents</code> is a good default. You'll come back to this project any time you wire up another MCP server.</div>
-          </li>
-          <li>
-            Under <em>APIs &amp; Services → Library</em>, enable the <strong>Gmail API</strong> and the <strong>Google Calendar API</strong>.
-          </li>
-          <li>
-            Under <em>APIs &amp; Services → OAuth consent screen</em>, set up the consent flow. This is what gates the OAuth prompt you'll see in step 3 below.
-            <ul style="margin:8px 0 0 18px;font-size:13.5px;color:var(--black);line-height:1.55;">
-              <li><strong>User type:</strong> External. (Pick this even if you're the only user — Internal requires Google Workspace.)</li>
-              <li><strong>App name:</strong> "Claude Code" or "My Claude agent." This is what you'll see in the authorize dialog later, so pick something you'll trust at a glance.</li>
-              <li><strong>User support email</strong> and <strong>Developer contact email:</strong> your own email — required fields, but no one reads them for a personal project.</li>
-              <li><strong>Test users:</strong> add your own Google account. An "external" app is gated to listed test users until published, so without this you can't authorize yourself.</li>
-            </ul>
-          </li>
-          <li>
-            Under <em>APIs &amp; Services → Credentials</em>, click <em>Create Credentials → OAuth client ID</em>. Choose <strong>Desktop app</strong>.
-            <div style="font-size:13.5px;color:var(--grey);margin-top:4px;">Name the client <code>claude-mcp-desktop</code> or similar — the name is mostly internal, but it helps later when you have more than one client ID in this project.</div>
-          </li>
-          <li>
-            Click <em>Download JSON</em>. Google gives the file a long auto-generated name like <code>client_secret_12345-abc.apps.googleusercontent.com.json</code>. You don't need to rename it — the long name is fine.
-          </li>
+          <li>Open <a href="https://claude.ai/settings/connectors" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--blue);">claude.ai/settings/connectors</a> in your browser. Sign in with the same account you use for Claude Code.</li>
+          <li>Find <strong>Google Calendar</strong>. Click <em>Connect</em>. Sign into the Google account you want to use and approve the scopes.</li>
+          <li>Back on the connectors page, find <strong>Gmail</strong>. Click <em>Connect</em>. Same flow.</li>
         </ol>
 
-        <div class="callback">
-          <div class="callback-label">Quick reference · what to name things</div>
-          <p style="margin-bottom:4px;"><strong>Project:</strong> <code>claude-agents</code></p>
-          <p style="margin-bottom:4px;"><strong>OAuth consent app name:</strong> <code>Claude Code</code> or <code>My Claude agent</code> (you'll see this in the authorize dialog)</p>
-          <p style="margin-bottom:4px;"><strong>OAuth client ID name:</strong> <code>claude-mcp-desktop</code></p>
-          <p>None of these names affect how the integration works — they're labels you'll see later. Pick recognizable ones now so Future You doesn't have to squint.</p>
+        <div class="guardrail">
+          <div class="guardrail-label">Guardrail · pick the smallest scope</div>
+          <p>If the OAuth flow offers separate permissions for read vs send (especially on Gmail), only approve what you need today. A briefing reads. You can widen scope later; you can't untick a box in the past.</p>
         </div>
 
         <div class="gotcha">
           <div class="gotcha-label">Gotcha · managed Google accounts</div>
-          <p>If your Google account is managed by a workspace admin, creating OAuth credentials or adding yourself as a test user may require their approval. If the Cloud Console blocks you, ping IT rather than retrying.</p>
+          <p>If your Google account is managed by a workspace admin (usually a work account), connecting may require their approval. If the flow won't complete, it's usually an admin policy, not something you did wrong — ping IT rather than retrying.</p>
         </div>
 
-        <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">2 · Tell Claude Code about your credentials</h3>
-
-        <p class="step-desc">That JSON file is sitting in your Downloads folder right now. Move it somewhere you'll remember, grab its path, and we'll generate the prompt that hands it off to Claude Code.</p>
-
-        <ol style="font-size:15px;color:var(--black);margin:0 0 20px 20px;line-height:1.8;">
-          <li>
-            Move the file out of Downloads into a folder you'll remember. Your <strong>Desktop</strong> is easiest — just drag the file there from Downloads.
-            <div style="font-size:13.5px;color:var(--grey);margin-top:4px;">Rename it to something shorter like <code>google-credentials.json</code> if you want. Optional; the long name works fine.</div>
-          </li>
-          <li>
-            Get the file's full path. In Finder, find the file, <strong>right-click while holding <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">⌥ Option</kbd></strong>, and click <em>"Copy [filename] as Pathname."</em> The path is now on your clipboard.
-            <div style="font-size:13.5px;color:var(--grey);margin-top:4px;">It'll look something like <code>/Users/yourname/Desktop/client_secret_…json</code>.</div>
-          </li>
-          <li>Paste the path into the box below. The prompt underneath it will update live with your path filled in.</li>
-        </ol>
-
-        <div class="fill-panel">
-          <div class="fill-label">Your credentials file path</div>
-          <p class="fill-hint">Paste the full path you copied in step 2 above.</p>
-          <div class="fill-row">
-            <label for="cred-path">Credentials path</label>
-            <input id="cred-path" type="text" placeholder="/Users/yourname/Desktop/client_secret_12345.apps.googleusercontent.com.json" />
-          </div>
-        </div>
-
-        <div class="prompt-group-label">Paste this into Claude Code</div>
-        <div class="prompt" data-template="mcp-setup">
-          <div class="prompt-header">
-            <span class="prompt-label">Registration prompt · live</span>
-            <button class="copy-btn">Copy</button>
-          </div>
-          <div class="prompt-body"></div>
-        </div>
-
-        <p class="step-desc" style="font-size:14px;">Open Claude Code, start a new session, and paste the prompt above. Claude will ask before running anything — say yes. When it's done, a Google Workspace MCP server named <code>google</code> will be registered. That's the name your sub-agent will reference in Step 2 of this page.</p>
-
-        <details class="debrief">
-          <summary>
-            <span class="debrief-label">Why one server, not two</span>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
-          <p>Google Workspace MCP is one bundled "waiter" that covers both Gmail and Calendar. That's the path we're taking — here's why it's the right call for a first agent:</p>
-          <ul style="font-size:14.5px;color:var(--black);margin:10px 0 12px 18px;line-height:1.7;">
-            <li><strong>One setup, one OAuth.</strong> One registration prompt, one browser authorization, one credentials file. Less to wrangle when something goes sideways.</li>
-            <li><strong>Simpler sub-agent file.</strong> Your <code>mcpServers:</code> line is just <code>[google]</code>. Fewer moving parts in Step 2.</li>
-            <li><strong>One thing to swap later.</strong> If you want to try a different Google MCP server down the line, you replace one server, not two.</li>
-          </ul>
-          <p><strong>What changes if you split into two servers.</strong> You <em>could</em> register <code>gcal</code> (<code>nspady/google-calendar-mcp</code>) and <code>gmail</code> (<code>@gongrzhe/server-gmail-autoauth-mcp</code>) separately. That means two registration prompts, two OAuth authorizations, and a sub-agent line like <code>mcpServers: [gcal, gmail]</code>. The payoff: you can give a sub-agent access to your calendar <em>without</em> giving it your inbox — the Part 1 guardrail story with actual teeth. Worth it once you're juggling multiple agents with different reach; overkill for your first one. The <a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--coral);">MCP server directory</a> has current best options either way.</p>
-        </details>
-
-        <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">3 · Authorize, once</h3>
-
-        <p class="step-desc"><strong>Quit Claude Code and reopen it</strong> — that's how it picks up the new MCP server. Start a <strong>new conversation</strong> (not one you had going earlier), and launch it from your home folder rather than a project repo, so Claude has a clean context. The first time you ask it to use Google, a browser window will open for OAuth. Sign into the Google account you want to use and approve the scopes the server requests.</p>
-
-        <div class="guardrail">
-          <div class="guardrail-label">Guardrail · pick the smallest scope</div>
-          <p>If you see separate boxes for "read email" and "send email on your behalf," only grant what the briefing needs. Read-only covers a morning briefing. You can widen scope later; you can't untick a box in the past.</p>
-        </div>
-
-        <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">4 · Test each service</h3>
-
-        <p class="step-desc">Open a Claude Code session and try both prompts. You should get real data back. Tick the boxes as you go.</p>
+        <p class="step-desc" style="margin-top:20px;">Test each service by asking Claude — at claude.ai or in Claude Code — a prompt only that connector can answer. Tick the boxes below as you confirm each works.</p>
 
         <div class="fill-panel">
           <div class="fill-label">Check these off as you go</div>
-          <p class="fill-hint">These are for your own progress tracking — Step 2's YAML uses whatever server name you registered (default <code>google</code>).</p>
+          <p class="fill-hint">Just for your own progress tracking.</p>
 
           <div class="connector-checks">
             <label class="connector-check">
@@ -716,11 +629,9 @@
           </div>
         </div>
 
-        <p class="step-desc" style="margin-top:20px;font-size:14px;">Can't get OAuth working in the session window? You can still do Steps 2–4 with mocked data. Ask Claude Code to write sample <code>calendar.json</code> and <code>inbox.json</code> files into your briefing folder, then point the sub-agent at those files instead of the MCP server — the rest of the flow is identical.</p>
-
         <div class="milestone">
           <div class="milestone-label">You're done when</div>
-          <p>Claude Code confirms the <code>google</code> MCP server is registered, and at least one test prompt returns real data from your Google account.</p>
+          <p>Both connectors show as connected in your Claude settings, and both test prompts return real data from your Google account.</p>
         </div>
       </div>
     </details>
@@ -729,137 +640,23 @@
     <details class="step" id="step-2" open>
       <summary>
         <span class="step-num">2</span>
-        <h2>Create your sub-agent file</h2>
+        <h2>Run your briefing on command</h2>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">A sub-agent is one markdown file in <code>~/.claude/agents/</code>. YAML frontmatter at the top, instructions below — just like a Skill, but with extra fields that bundle tools, connectors, and scope into one package.</p>
+        <p class="step-desc">Your <strong>Skill from Part 1</strong> describes what a briefing should look like. Your <strong>connectors from Step 1</strong> give it real data to work from. Let's put the two together.</p>
 
-        <p class="step-desc" style="margin-bottom:16px;">Fill the fields below. The YAML block underneath updates live. When it looks right, copy it and save to <code>~/.claude/agents/{your-agent-name}.md</code>.</p>
-
-        <div class="fill-panel">
-          <div class="fill-label">Your sub-agent</div>
-          <p class="fill-hint">Defaults match the morning briefing example. Change anything that should be different for you.</p>
-
-          <div class="fill-row">
-            <label for="sa-name">Agent name (lowercase, no spaces)</label>
-            <input id="sa-name" type="text" value="briefing" />
-          </div>
-          <div class="fill-row">
-            <label for="sa-description">Description — one sentence telling Claude when to delegate to this agent</label>
-            <textarea id="sa-description" style="min-height:72px;">Generate my morning briefing — calendar, unread mail, and a dress-for-the-weather nudge. Use when I ask for today's briefing, daily summary, or what's happening today.</textarea>
-          </div>
-          <div class="fill-row">
-            <label for="sa-tools">Tools (comma-separated allowlist)</label>
-            <input id="sa-tools" type="text" value="Read, WebFetch" />
-          </div>
-          <div class="fill-row">
-            <label for="sa-mcp">MCP servers (the name(s) you gave them in Step 1)</label>
-            <input id="sa-mcp" type="text" value="google" />
-          </div>
-          <div class="fill-row">
-            <label for="sa-model">Model</label>
-            <select id="sa-model">
-              <option value="haiku" selected>haiku — fast and cheap, great for a briefing</option>
-              <option value="sonnet">sonnet — more reasoning, slower</option>
-              <option value="opus">opus — most capable, most expensive</option>
-            </select>
-          </div>
-          <div class="fill-row">
-            <label for="sa-body">Short-form instructions (the Skill has the full spec)</label>
-            <textarea id="sa-body" style="min-height:100px;">You are the morning briefing agent. Fetch today's calendar, unread messages from the last 12 hours, and what I need to dress for — then format a briefing exactly as the skill specifies. Stay inside the guardrails the skill names.</textarea>
-          </div>
-        </div>
-
-        <div class="prompt-group-label">Preview · what will land on disk</div>
-        <div class="prompt dark" data-template="subagent-yaml">
-          <div class="prompt-header">
-            <span class="prompt-label">Sub-agent YAML · live preview (for reference — no need to copy)</span>
-          </div>
-          <div class="prompt-body"></div>
-        </div>
-
-        <p class="step-desc" style="margin-top:6px;">Six fields do the work. Each one teaches something.</p>
-
-        <div class="fields-list">
-          <div class="field-card">
-            <div class="field-name">name</div>
-            <div class="field-what">A short lowercase identifier. You invoke the agent by this name: <em>"use the briefing agent."</em></div>
-          </div>
-          <div class="field-card">
-            <div class="field-name">description</div>
-            <div class="field-what">One sentence telling Claude <strong>when to delegate</strong> to this agent. Include natural phrases you'd actually say ("today's briefing," "morning summary").</div>
-            <div class="field-bridge">Same pattern as Skill descriptions from Part 1 — Claude reads this to decide whether to invoke.</div>
-          </div>
-          <div class="field-card">
-            <div class="field-name">skills</div>
-            <div class="field-what">References Skills this sub-agent should load at startup. The Skill's full body is injected into the sub-agent's system prompt.</div>
-            <div class="field-bridge"><strong>This is the bridge from Part 1.</strong> Your <code>briefing</code> Skill plugs in here. The sub-agent is not replacing the Skill — it's wrapping it.</div>
-          </div>
-          <div class="field-card">
-            <div class="field-name">tools</div>
-            <div class="field-what">An allowlist of capabilities. Leave it off and it inherits everything; specify it and you lock the sub-agent down.</div>
-            <div class="field-bridge">This is where the <strong>guardrails</strong> story from Part 1 becomes real. "Data it should never access" stops being a wish — it's enforced because you didn't give the sub-agent the tool that could reach it.</div>
-          </div>
-          <div class="field-card">
-            <div class="field-name">mcpServers</div>
-            <div class="field-what">Which waiters the sub-agent is allowed to call — by the name you registered them under in Step 1. You might have <code>google</code>, <code>slack</code>, and <code>github</code> registered globally and only give this sub-agent access to <code>google</code>.</div>
-            <div class="field-bridge">This is where the <strong>reach</strong> story from Part 1 becomes real. Inputs stop being "pasted in" and become "fetched live." And because it's an allowlist, a briefing sub-agent can't accidentally reach into Slack — even if Slack is registered.</div>
-          </div>
-          <div class="field-card">
-            <div class="field-name">model</div>
-            <div class="field-what">Which model the sub-agent uses. Haiku is fast and cheap — great for a briefing. Sonnet or Opus when the task needs more reasoning.</div>
-            <div class="field-bridge">A sub-agent lets you pick a <strong>cheaper, faster model</strong> for a narrow job without affecting your main session.</div>
-          </div>
-        </div>
-
-        <p class="step-desc" style="margin-top:10px;">When the preview above looks right, have Claude Code write the file for you — no need to open a text editor or hunt down the <code>.claude</code> folder yourself.</p>
-
-        <div class="gotcha" style="margin-bottom:16px;">
-          <div class="gotcha-label">Important · use a fresh Claude Code session</div>
-          <p>Open a <strong>new</strong> Claude Code session — not one you've already pointed at a project folder. If Claude Code is opened inside some repo, it'll try to interpret this request through that repo's lens and get confused (the same thing that can happen when you register an MCP server from inside a project). A fresh session, launched from your home folder, behaves as expected.</p>
-        </div>
-
-        <div class="prompt-group-label">Paste this into Claude Code</div>
-        <div class="prompt" data-template="save-subagent">
-          <div class="prompt-header">
-            <span class="prompt-label">Save-to-disk prompt · live</span>
-            <button class="copy-btn">Copy</button>
-          </div>
-          <div class="prompt-body"></div>
-        </div>
-
-        <p class="step-desc" style="font-size:14px;">Claude Code will ask before writing anything — say yes. When it's done, your sub-agent file lives at <code>~/.claude/agents/{name}.md</code> (with whatever name you picked). Now <strong>quit Claude Code and reopen it</strong> — a fresh session is the only way it picks up your new sub-agent file. Then head to Step 3.</p>
-
-        <p class="step-desc" style="font-size:14px;">Prefer Claude Code's built-in flow? You can also run <code>/agents</code> inside a Claude Code session — it'll walk you through creating a sub-agent file interactively instead of pasting YAML. Either way, what lands on disk matches the preview above.</p>
-
-        <div class="debrief">
-          <div class="debrief-label">What's actually happening here</div>
-          <p>Your Skill from Part 1 is <em>the recipe</em>. This sub-agent file is <em>the kitchen</em> — a scoped space with the exact tools it needs, the right model for the job, and no access to anything it doesn't need.</p>
-          <p>When you invoke this sub-agent, Claude opens a fresh context window, loads your Skill's instructions, gives it just those tools and connectors, and lets it work. You get the briefing back — not the 20 tool calls it took to produce it.</p>
-        </div>
-      </div>
-    </details>
-
-    <!-- ==================== STEP 3 ==================== -->
-    <details class="step" id="step-3" open>
-      <summary>
-        <span class="step-num">3</span>
-        <h2>Run it on command</h2>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </summary>
-      <div class="step-body">
-        <p class="step-desc">If you haven't already, quit Claude Code and reopen it so it picks up the new sub-agent. Then <strong>start a new conversation</strong> (not one you already had open), launched from your home folder rather than a project repo, and ask for your agent by name:</p>
+        <p class="step-desc">Start a new Claude Code conversation (home folder, not a project repo), and try either of these prompts:</p>
 
         <div class="prompt" data-template="invoke-direct">
           <div class="prompt-header">
-            <span class="prompt-label">Invoke by name</span>
+            <span class="prompt-label">Invoke by Skill name</span>
             <button class="copy-btn">Copy</button>
           </div>
           <div class="prompt-body"></div>
         </div>
 
-        <p class="step-desc" style="margin-top:6px;">Or just describe what you want — if your <code>description</code> is good, Claude matches automatically:</p>
+        <p class="step-desc" style="margin-top:6px;">Or just describe what you want — if your Skill's description is good, Claude matches automatically:</p>
 
         <div class="prompt" data-template="invoke-natural">
           <div class="prompt-header">
@@ -871,34 +668,34 @@
 
         <p class="step-desc" style="margin-top:20px;"><strong>What you should see:</strong></p>
         <ul style="font-size:15px;color:var(--black);margin:0 0 20px 20px;line-height:1.7;">
-          <li>Claude Code announces it's delegating to the sub-agent</li>
-          <li>A separate context window opens (you'll see it in the UI)</li>
-          <li>The sub-agent fetches data from your connectors, runs the Skill's instructions, and returns the formatted briefing</li>
-          <li>Your main session gets the final output — not the raw tool calls</li>
+          <li>Claude reaches into your connected Calendar to pull today's events</li>
+          <li>Claude scans your Gmail for unread messages from the last 12 hours</li>
+          <li>It formats the result according to your Skill from Part 1 — the format, length, tone, and guardrails you specified</li>
+          <li>You get a one-screen briefing back, not a wall of raw tool calls</li>
         </ul>
 
         <div class="callback">
           <div class="callback-label">Callback to evals</div>
-          <p>Remember the success criteria you wrote in Part 1? <em>"I know how to dress based on the weather. I know what workout I have coming up. One article I'm excited to read — tech, finance, or politics, under 10 minutes."</em></p>
-          <p>Until now, those were <strong>aspirational</strong>. The Skill couldn't actually fetch your calendar; it worked with whatever you pasted in. Now the sub-agent fetches real data. Your criteria finally become <strong>testable</strong>.</p>
+          <p>Remember the success criteria you wrote in Part 1? <em>"I know what workout I have coming up. I know what messages need a reply today."</em></p>
+          <p>Until now, those were <strong>aspirational</strong>. Your Skill couldn't actually fetch your calendar; it worked with whatever you pasted in. Now the connectors feed it real data. Your criteria finally become <strong>testable</strong>.</p>
           <p>Run the briefing three days in a row. For each run, grade it against your criteria. If one keeps failing — your evals just told you what to fix next.</p>
         </div>
 
         <div class="milestone">
           <div class="milestone-label">You're done when</div>
-          <p>You invoke the briefing by name, the sub-agent runs in its own context, fetches live data, and returns a briefing that passes your eval criteria.</p>
+          <p>You ask for your briefing and get back a real one, drawn from your actual calendar and inbox, that passes your eval criteria from Part 1.</p>
         </div>
       </div>
     </details>
 
     <!-- ==================== NEXT: PART 3 ==================== -->
     <section id="next" class="next-section">
-      <h2>Your agent works on command. Next: make it show up on its own.</h2>
-      <p class="lead">Right now the briefing arrives when you ask for it. In <a href="/party/content/build-an-agent-3.html" style="color:var(--black);border-bottom:2px solid var(--yellow);">Part 3</a>, you'll put the same sub-agent on a schedule so tomorrow's briefing lands at 7:30am without you opening Claude Code.</p>
+      <h2>Your briefing works on command. Next: make it show up on its own.</h2>
+      <p class="lead">Right now the briefing arrives when you ask for it. In <a href="/party/content/build-an-agent-3.html" style="color:var(--black);border-bottom:2px solid var(--yellow);">Part 3</a>, you'll put it on a schedule — running in Anthropic's cloud — so tomorrow's briefing lands at 7:30am whether your laptop is open or closed.</p>
 
       <div class="milestone" style="background:var(--yellow-light);border-left-color:var(--yellow);margin-top:18px;">
         <div class="milestone-label">Where you are in the ladder</div>
-        <p>Skill (Part 1) → <strong>Sub-agent with live data (here)</strong> → Autonomous (Part 3).</p>
+        <p>Skill (Part 1) → <strong>Skill + live data (here)</strong> → Autonomous scheduled runs (Part 3).</p>
       </div>
     </section>
 
@@ -906,124 +703,20 @@
 
   <script>
     const templates = {
-      "subagent-yaml": `<span class="yaml-dash">---</span>
-<span class="yaml-key">name:</span> {{name}}
-<span class="yaml-key">description:</span> {{description}}
-<span class="yaml-key">skills:</span> [briefing]
-<span class="yaml-key">tools:</span> [{{tools}}]
-<span class="yaml-key">mcpServers:</span> [{{mcpServers}}]
-<span class="yaml-key">model:</span> {{model}}
-<span class="yaml-dash">---</span>
-
-{{body}}`,
-
-      "invoke-direct": `Use the {{name}} agent to give me today's briefing.`,
-
-      "invoke-natural": `What's my morning briefing?`,
-
-      "mcp-setup": `Please run this command for me to register a Google Workspace MCP server with Claude Code:
-
-claude mcp add google -- npx -y @presto-ai/google-workspace-mcp --credentials "{{credPath}}"
-
-Then run \`claude mcp list\` and show me the output so I can confirm the "google" server is registered.`,
-
-      "save-subagent": `Please save a new sub-agent file for me. Create the folder ~/.claude/agents/ if it doesn't exist, then write this exact content to ~/.claude/agents/{{name}}.md:
-
----
-name: {{name}}
-description: {{description}}
-skills: [briefing]
-tools: [{{tools}}]
-mcpServers: [{{mcpServers}}]
-model: {{model}}
----
-
-{{body}}
-
-After the file is saved, tell me where it landed so I can confirm.`
+      "invoke-direct": `Use my briefing Skill to generate today's morning briefing using my connected Calendar and Gmail.`,
+      "invoke-natural": `What's my morning briefing?`
     };
 
-    function escapeHtml(s) {
-      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function val(id) {
-      const el = document.getElementById(id);
-      return el ? el.value : '';
-    }
-
-    function checked(id) {
-      const el = document.getElementById(id);
-      return !!(el && el.checked);
-    }
-
-    function fillSpan(value, fallback) {
-      const hasValue = value && String(value).trim().length > 0;
-      const out = hasValue ? String(value).trim() : fallback;
-      const cls = hasValue ? 'filled' : 'placeholder';
-      return `<span class="${cls}">${escapeHtml(out)}</span>`;
-    }
-
-    function mcpServersList(raw) {
-      const parts = String(raw || '')
-        .split(',').map(s => s.trim()).filter(Boolean);
-      if (parts.length === 0) {
-        return `<span class="placeholder">the name(s) you registered in Step 1</span>`;
-      }
-      return `<span class="filled">${escapeHtml(parts.join(', '))}</span>`;
-    }
-
-    function toolsList(raw) {
-      const parts = String(raw || '')
-        .split(',').map(s => s.trim()).filter(Boolean);
-      if (parts.length === 0) {
-        return `<span class="placeholder">at least one tool</span>`;
-      }
-      return `<span class="filled">${escapeHtml(parts.join(', '))}</span>`;
-    }
-
-    function renderPrompt(promptEl, ctx) {
+    function renderPrompt(promptEl) {
       const key = promptEl.getAttribute('data-template');
       const tpl = templates[key];
       const body = promptEl.querySelector('.prompt-body');
       if (!tpl || !body) return;
-
-      let html = tpl;
-
-      if (key === 'subagent-yaml' || key === 'save-subagent') {
-        html = html.replaceAll('{{name}}', fillSpan(ctx.name, 'briefing'));
-        html = html.replaceAll('{{description}}', fillSpan(ctx.description, 'one sentence — when to invoke'));
-        html = html.replaceAll('{{tools}}', toolsList(ctx.tools));
-        html = html.replaceAll('{{mcpServers}}', mcpServersList(ctx.mcp));
-        html = html.replaceAll('{{model}}', fillSpan(ctx.model, 'haiku'));
-        html = html.replaceAll('{{body}}', fillSpan(ctx.body, 'Short-form instructions for the sub-agent.'));
-      } else if (key === 'invoke-direct') {
-        html = html.replaceAll('{{name}}', fillSpan(ctx.name, 'briefing'));
-      } else if (key === 'invoke-natural') {
-        // static, nothing to substitute
-      } else if (key === 'mcp-setup') {
-        html = html.replaceAll('{{credPath}}', fillSpan(ctx.credPath, 'paste your credentials file path above'));
-      }
-
-      body.innerHTML = html;
+      body.textContent = tpl;
     }
 
     function renderAll() {
-      const ctx = {
-        gcal: checked('conn-gcal'),
-        gmail: checked('conn-gmail'),
-        credPath: val('cred-path'),
-        name: val('sa-name'),
-        description: val('sa-description'),
-        tools: val('sa-tools'),
-        mcp: val('sa-mcp'),
-        model: val('sa-model'),
-        body: val('sa-body'),
-      };
-
-      document.querySelectorAll('.prompt[data-template]').forEach(p => {
-        renderPrompt(p, ctx);
-      });
+      document.querySelectorAll('.prompt[data-template]').forEach(renderPrompt);
     }
 
     async function copyText(text, btn) {
@@ -1053,30 +746,8 @@ After the file is saved, tell me where it landed so I can confirm.`
       });
     });
 
-    // sessionStorage-persisted fields (text inputs, textareas, selects, checkboxes)
-    const TEXT_FIELD_IDS = [
-      'cred-path',
-      'sa-name', 'sa-description', 'sa-tools', 'sa-mcp', 'sa-model', 'sa-body'
-    ];
+    // Step 1 checkboxes persist between sessions just so attendees can track progress
     const CHECK_FIELD_IDS = ['conn-gcal', 'conn-gmail'];
-    const RADIO_NAMES = [];
-
-    TEXT_FIELD_IDS.forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const key = 'agent-' + id;
-      const saved = sessionStorage.getItem(key);
-      if (saved !== null) el.value = saved;
-      el.addEventListener('input', () => {
-        sessionStorage.setItem(key, el.value);
-        renderAll();
-      });
-      el.addEventListener('change', () => {
-        sessionStorage.setItem(key, el.value);
-        renderAll();
-      });
-    });
-
     CHECK_FIELD_IDS.forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1085,40 +756,8 @@ After the file is saved, tell me where it landed so I can confirm.`
       if (saved !== null) el.checked = saved === 'true';
       el.addEventListener('change', () => {
         sessionStorage.setItem(key, el.checked ? 'true' : 'false');
-        renderAll();
       });
     });
-
-    RADIO_NAMES.forEach(name => {
-      const els = document.querySelectorAll('input[name="' + name + '"]');
-      const key = 'agent-' + name;
-      const saved = sessionStorage.getItem(key);
-      if (saved !== null) {
-        const match = document.querySelector('input[name="' + name + '"][value="' + saved + '"]');
-        if (match) match.checked = true;
-      }
-      els.forEach(el => {
-        el.addEventListener('change', () => {
-          sessionStorage.setItem(key, el.value);
-          renderAll();
-        });
-      });
-    });
-
-    // Cross-page: if Part 1 saved a scope, use it as a hint (but don't override the default
-    // description unless the user hasn't customized it yet)
-    (function carryOverFromPart1() {
-      const scope = sessionStorage.getItem('agent-scope-input');
-      const descEl = document.getElementById('sa-description');
-      if (!scope || !descEl) return;
-      const descStored = sessionStorage.getItem('agent-sa-description');
-      // Only pre-fill if the user hasn't touched Part 2's description yet
-      if (descStored === null) {
-        const hint = `Run my agent for: ${scope.trim()} — use when I ask for today's briefing, daily summary, or what's happening today.`;
-        descEl.value = hint;
-        sessionStorage.setItem('agent-sa-description', hint);
-      }
-    })();
 
     renderAll();
 

@@ -400,12 +400,12 @@
 
     <div class="eyebrow">Day 2 · Session · Part 3</div>
     <h1>Let's build an agent together — Part 3</h1>
-    <p class="intro">In <a href="/party/content/build-an-agent-2.html" style="color:inherit;border-bottom:2px solid var(--yellow);">Part 2</a> your agent answered when you asked. In Part 3 it shows up on its own — same sub-agent, new trigger. The end result: tomorrow morning's briefing lands before you open your laptop.</p>
+    <p class="intro">In <a href="/party/content/build-an-agent-2.html" style="color:inherit;border-bottom:2px solid var(--yellow);">Part 2</a> your agent answered when you asked. In Part 3 it shows up on its own — same briefing, new trigger. The end result: tomorrow morning's briefing lands before you open your laptop.</p>
 
     <!-- ==================== WHAT CHANGES ==================== -->
     <section>
       <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:14px;">What changes in Part 3?</h2>
-      <p style="color:var(--grey);font-size:16px;margin-bottom:20px;">Your sub-agent from Part 2 is already complete. What's missing is a <em>trigger</em> — something that kicks it off without you. That's all Part 3 adds.</p>
+      <p style="color:var(--grey);font-size:16px;margin-bottom:20px;">Your briefing from Part 2 already runs when you ask for it. What's missing is a <em>trigger</em> — something that kicks it off without you. That's all Part 3 adds.</p>
 
       <div class="shift-grid">
         <div class="shift-card">
@@ -446,21 +446,21 @@
 
     <!-- ==================== PERSISTENCE LESSON ==================== -->
     <section class="lesson-section" id="persistence" style="margin-top:0;border-top:none;padding-top:0;">
-      <h2>What "persistence" actually means</h2>
-      <p class="lead">Before we schedule anything, a quick pause on what already persists and what doesn't — because they're not the same thing.</p>
+      <h2>Local vs cloud — where your scheduled briefing runs</h2>
+      <p class="lead">Before we schedule, one thing worth knowing: on-demand and scheduled briefings run in <em>different places</em>.</p>
 
       <div class="persist-grid">
         <div class="persist-card">
-          <h4>Your files persist</h4>
-          <p>Your Skill and sub-agent files live on disk in <code>~/.claude/</code>. Restart Claude Code, restart your computer — they're still there.</p>
+          <h4>On-demand = your machine</h4>
+          <p>When you asked for the briefing in Part 2, Claude Code ran it on your laptop using your local Skill and the connectors linked to your Anthropic account.</p>
         </div>
         <div class="persist-card">
-          <h4>Your agent doesn't run between invocations</h4>
-          <p>It's not a background daemon. If you want a briefing at 7:30am, something has to trigger it — you, or a scheduler.</p>
+          <h4>Scheduled = Anthropic's cloud</h4>
+          <p>A scheduled routine fires in Anthropic's cloud, independent of whether your laptop is open. Same connectors (they live on your account, not your machine), but the prompt itself has to be self-contained — the cloud can't read your local Skill file.</p>
         </div>
         <div class="persist-card">
-          <h4>Same agent, two modes</h4>
-          <p>On-demand (you ask) and scheduled (it shows up) use the exact same sub-agent file. You don't rebuild anything. The schedule just adds a trigger.</p>
+          <h4>Practical consequence</h4>
+          <p>The schedule prompt in Step 1 inlines the briefing instructions directly, rather than saying "run my briefing Skill." That way it works from the cloud, with or without your laptop awake.</p>
         </div>
       </div>
     </section>
@@ -473,16 +473,11 @@
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">Claude Code has built-in scheduled agents (sometimes called <em>routines</em>). You give it a schedule and a prompt, and it runs your sub-agent at that time without you. Fill in when, where the output goes, and which model — then paste the rendered prompt below into Claude Code.</p>
+        <p class="step-desc">Claude Code has a built-in <code>/schedule</code> skill that creates <strong>cloud routines</strong> — triggers that fire on Anthropic's infrastructure, not yours. Fill in when, where it should send the briefing, and which model. The prompt below renders live with your choices — paste it into Claude Code to create the routine.</p>
 
         <div class="fill-panel">
           <div class="fill-label">Your schedule</div>
-          <p class="fill-hint">Natural language works — Claude Code will translate it into a cron expression.</p>
-
-          <div class="fill-row">
-            <label for="sa-name">Agent name to schedule (from Part 2)</label>
-            <input id="sa-name" type="text" value="briefing" />
-          </div>
+          <p class="fill-hint">Natural language works — Claude Code will turn this into a cron expression for you.</p>
 
           <div class="fill-row">
             <label for="sch-when">When should it run?</label>
@@ -490,16 +485,8 @@
           </div>
 
           <div class="fill-row">
-            <label>Where does the output go?</label>
-            <div class="radio-row">
-              <label><input type="radio" name="sch-output" value="file" checked /> Write to a file</label>
-              <label><input type="radio" name="sch-output" value="deliver" /> Deliver to me</label>
-            </div>
-          </div>
-
-          <div class="fill-row" id="sch-path-row">
-            <label for="sch-path">File path</label>
-            <input id="sch-path" type="text" value="~/Desktop/briefing/today.md" />
+            <label for="sch-email">Send the briefing to</label>
+            <input id="sch-email" type="text" placeholder="your email address" />
           </div>
 
           <div class="fill-row">
@@ -521,11 +508,16 @@
           <div class="prompt-body"></div>
         </div>
 
-        <p class="step-desc" style="margin-top:10px;">Claude Code will confirm the schedule it created and give you a way to list, pause, or delete it later. The next run fires at your scheduled time, invokes your sub-agent, and writes (or delivers) the output.</p>
+        <p class="step-desc" style="margin-top:10px;">Claude Code will confirm the routine and give you a way to list, pause, or delete it later (ask it to <em>"list my scheduled routines"</em>). The next run fires at your scheduled time — even if your laptop is closed.</p>
+
+        <div class="gotcha">
+          <div class="gotcha-label">Why the prompt inlines the briefing logic</div>
+          <p>Scheduled routines run in Anthropic's cloud and can't read your local Skill file. So the prompt you paste has to be self-contained — we embed the briefing instructions (what to fetch, what to include, what format) directly. Your Part 1 Skill still documents the intent; this prompt carries it across the local/cloud boundary.</p>
+        </div>
 
         <div class="milestone">
           <div class="milestone-label">You're done when</div>
-          <p>The briefing shows up at your chosen time on a weekday without you opening Claude Code — and it still passes the eval criteria you wrote in Part 1.</p>
+          <p>Claude Code confirms the routine is created, and the briefing lands in your inbox at your chosen time on a weekday — even if your laptop is closed.</p>
         </div>
       </div>
     </details>
@@ -563,15 +555,15 @@
       <div class="next-grid">
         <div class="next-card">
           <h4>More connectors</h4>
-          <p>Slack for unread DMs, Drive for docs your calendar references, Linear for what's waiting on you. Each one is another <code>claude mcp add</code> and a line in your sub-agent's <code>mcpServers</code>.</p>
+          <p>Slack for unread DMs, Drive for docs your calendar references, Linear for what's waiting on you. Each one is a one-click connect at <a href="https://claude.ai/settings/connectors" target="_blank" rel="noopener" style="color:inherit;border-bottom:1px solid rgba(199,168,234,0.5);">claude.ai/settings/connectors</a>, then reference it in your schedule prompt.</p>
         </div>
         <div class="next-card">
           <h4>Let it take actions</h4>
-          <p>Right now your agent reads. Next is writing — drafting replies, creating events, sending the briefing to Slack. Same sub-agent file, just more tools. Watch three clean runs before you trust it.</p>
+          <p>Right now your briefing reads. Next is writing — drafting replies, creating events, posting to Slack. Adjust your schedule prompt to include those actions, and watch three clean runs before you trust it unsupervised.</p>
         </div>
         <div class="next-card">
-          <h4>Chain sub-agents</h4>
-          <p>One agent fetches, a second summarizes, a third delivers. Each stays simple; the chain does the complex thing. Your morning briefing is one link away from becoming a team stand-up digest.</p>
+          <h4>Chain agents</h4>
+          <p>Your morning briefing is one link away from being a team stand-up digest. Add a second scheduled routine that reads the briefing and posts the highlights to a Slack channel — or summarizes the week on Fridays.</p>
         </div>
       </div>
     </section>
@@ -580,7 +572,19 @@
 
   <script>
     const templates = {
-      "schedule": `Schedule the {{name}} sub-agent to run {{when}}. {{delivery}} Use the {{model}} model.`
+      "schedule": `Use the /schedule skill to create a scheduled routine with these settings:
+
+Schedule: {{when}}
+Model: {{model}}
+
+Each run should do the following, using my connected Google Calendar and Gmail connectors:
+
+1. Pull today's events from my Google Calendar.
+2. Scan my Gmail for unread messages from the last 12 hours that look urgent or need a reply.
+3. Compose a one-screen morning briefing in plain markdown, under 300 words, no greeting or signoff. Include: today's key calendar events, urgent emails (sender + one-line summary), and one sentence on what to focus on first.
+4. Email the briefing to {{email}} using the Gmail connector.
+
+If the /schedule skill asks about anything ambiguous (timezone, etc.), ask me before creating the routine.`
     };
 
     function escapeHtml(s) {
@@ -592,26 +596,11 @@
       return el ? el.value : '';
     }
 
-    function radioVal(name) {
-      const el = document.querySelector('input[name="' + name + '"]:checked');
-      return el ? el.value : '';
-    }
-
     function fillSpan(value, fallback) {
       const hasValue = value && String(value).trim().length > 0;
       const out = hasValue ? String(value).trim() : fallback;
       const cls = hasValue ? 'filled' : 'placeholder';
       return `<span class="${cls}">${escapeHtml(out)}</span>`;
-    }
-
-    function deliverySentence(ctx) {
-      if (ctx.output === 'deliver') {
-        return `Deliver it to me (via whichever connector I have enabled — Gmail if it's on).`;
-      }
-      const path = ctx.path && ctx.path.trim().length > 0
-        ? ctx.path.trim()
-        : '~/Desktop/briefing/today.md';
-      return `Write the output to ${path}.`;
     }
 
     function renderPrompt(promptEl, ctx) {
@@ -622,32 +611,23 @@
 
       let html = tpl;
       if (key === 'schedule') {
-        html = html.replace('{{name}}', fillSpan(ctx.name, 'briefing'));
-        html = html.replace('{{when}}', fillSpan(ctx.when, 'every weekday at 7:30am'));
-        html = html.replace('{{delivery}}', fillSpan(deliverySentence(ctx), 'Write the output to a file.'));
-        html = html.replace('{{model}}', fillSpan(ctx.model, 'haiku'));
+        html = html.replaceAll('{{when}}', fillSpan(ctx.when, 'every weekday at 7:30am'));
+        html = html.replaceAll('{{email}}', fillSpan(ctx.email, 'your email address'));
+        html = html.replaceAll('{{model}}', fillSpan(ctx.model, 'haiku'));
       }
       body.innerHTML = html;
     }
 
     function renderAll() {
       const ctx = {
-        name: val('sa-name'),
         when: val('sch-when'),
-        output: radioVal('sch-output') || 'file',
-        path: val('sch-path'),
+        email: val('sch-email'),
         model: val('sch-model'),
       };
 
       document.querySelectorAll('.prompt[data-template]').forEach(p => {
         renderPrompt(p, ctx);
       });
-
-      // Toggle visibility of the file-path row based on radio choice
-      const pathRow = document.getElementById('sch-path-row');
-      if (pathRow) {
-        pathRow.style.display = (ctx.output === 'file') ? '' : 'none';
-      }
     }
 
     async function copyText(text, btn) {
@@ -677,12 +657,8 @@
       });
     });
 
-    // sessionStorage-persisted fields. Key convention matches Parts 1 and 2
-    // so the agent name filled in Part 2 carries over to Part 3 automatically.
-    const TEXT_FIELD_IDS = [
-      'sa-name', 'sch-when', 'sch-path', 'sch-model'
-    ];
-    const RADIO_NAMES = ['sch-output'];
+    // sessionStorage-persisted fields (shared key convention with Part 2)
+    const TEXT_FIELD_IDS = ['sch-when', 'sch-email', 'sch-model'];
 
     TEXT_FIELD_IDS.forEach(id => {
       const el = document.getElementById(id);
@@ -697,22 +673,6 @@
       el.addEventListener('change', () => {
         sessionStorage.setItem(key, el.value);
         renderAll();
-      });
-    });
-
-    RADIO_NAMES.forEach(name => {
-      const els = document.querySelectorAll('input[name="' + name + '"]');
-      const key = 'agent-' + name;
-      const saved = sessionStorage.getItem(key);
-      if (saved !== null) {
-        const match = document.querySelector('input[name="' + name + '"][value="' + saved + '"]');
-        if (match) match.checked = true;
-      }
-      els.forEach(el => {
-        el.addEventListener('change', () => {
-          sessionStorage.setItem(key, el.value);
-          renderAll();
-        });
       });
     });
 
