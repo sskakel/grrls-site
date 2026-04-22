@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon-180.png">
   <title>Let's build an agent together — Part 2 — Grrls in the Loop</title>
-  <meta name="description" content="From Skill to Sub-agent. Connectors, MCP, and running on a schedule.">
+  <meta name="description" content="Connect your Skill to Gmail and Calendar, run the briefing on command, and put it on a schedule.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -253,45 +253,24 @@
       margin-top: 2px; font-family: 'JetBrains Mono', monospace;
     }
 
-    /* ---- Radio row (Step 4) ---- */
-    .radio-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .radio-row label {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 14px; background: var(--white);
-      border: 1px solid rgba(0,0,0,0.1); border-radius: 999px;
-      font-size: 13.5px; cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .radio-row label input[type="radio"] { accent-color: #1c5b7a; }
-    .radio-row label:has(input:checked) {
-      background: var(--mint-light); border-color: #2e7d58;
-    }
-
-    /* ---- Live-rendered prompt / YAML blocks (ported from Part 1) ---- */
+    /* ---- Live-rendered prompt blocks ---- */
     .prompt {
       background: var(--white); border-radius: 12px;
       border: 1px solid rgba(0,0,0,0.08); overflow: hidden;
       margin-bottom: 16px;
     }
-    .prompt.dark { background: var(--black); border-color: rgba(255,255,255,0.08); }
     .prompt-header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
       background: rgba(0,0,0,0.02);
     }
-    .prompt.dark .prompt-header {
-      background: rgba(255,255,255,0.04);
-      border-bottom-color: rgba(255,255,255,0.08);
-    }
     .prompt-label { font-size: 12px; font-weight: 600; color: var(--grey); }
-    .prompt.dark .prompt-label { color: rgba(255,255,255,0.65); }
     .copy-btn {
       font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
       background: var(--black); color: var(--white); border: none;
       padding: 6px 12px; border-radius: 100px; cursor: pointer;
       transition: all 0.15s ease;
     }
-    .prompt.dark .copy-btn { background: var(--white); color: var(--black); }
     .copy-btn:hover { opacity: 0.85; }
     .copy-btn.copied { background: var(--mint); color: var(--black); }
     .prompt-body {
@@ -299,7 +278,6 @@
       line-height: 1.65; padding: 16px; white-space: pre-wrap;
       color: var(--black); overflow-x: auto;
     }
-    .prompt.dark .prompt-body { color: var(--white); }
     .prompt-body .placeholder {
       background: var(--yellow-light);
       padding: 1px 6px; border-radius: 4px;
@@ -310,50 +288,11 @@
       padding: 1px 6px; border-radius: 4px;
       font-weight: 500; color: #2e7d58;
     }
-    .prompt.dark .prompt-body .placeholder {
-      background: rgba(232, 200, 64, 0.22); color: #f1d983;
-    }
-    .prompt.dark .prompt-body .filled {
-      background: rgba(168, 230, 206, 0.2); color: var(--mint);
-    }
-    .prompt.dark .prompt-body .yaml-key { color: var(--blue); }
-    .prompt.dark .prompt-body .yaml-dash { color: rgba(255,255,255,0.45); }
 
     .prompt-group-label {
       font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
       text-transform: uppercase; color: var(--grey); margin: 24px 0 10px;
     }
-
-    /* ---- Frontmatter field walkthrough ---- */
-    .fields-list {
-      display: flex; flex-direction: column; gap: 10px; margin: 14px 0 20px;
-    }
-    .field-card {
-      background: var(--light-grey);
-      border-left: 4px solid var(--blue);
-      border-radius: 12px;
-      padding: 16px 20px;
-    }
-    .field-card:nth-child(2) { border-left-color: var(--mint); }
-    .field-card:nth-child(3) { border-left-color: var(--coral); }
-    .field-card:nth-child(4) { border-left-color: var(--yellow); }
-    .field-card:nth-child(5) { border-left-color: var(--purple); }
-    .field-name {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px; font-weight: 700;
-      color: var(--black); margin-bottom: 4px;
-    }
-    .field-what {
-      font-size: 13.5px; color: var(--grey);
-      line-height: 1.5; margin-bottom: 6px;
-    }
-    .field-bridge {
-      font-size: 13px; color: var(--black);
-      background: rgba(255,255,255,0.7); padding: 8px 12px;
-      border-radius: 6px; line-height: 1.5;
-      margin-top: 4px;
-    }
-    .field-bridge strong { color: #2e7d58; font-weight: 700; }
 
     /* ---- Callout blocks ---- */
     .callback {
@@ -395,35 +334,6 @@
     .gotcha p { font-size: 14px; color: var(--black); margin-bottom: 6px; }
     .gotcha p:last-child { margin-bottom: 0; }
 
-    .debrief {
-      background: var(--coral-light);
-      border-radius: 14px; padding: 20px 24px; margin-top: 20px;
-    }
-    .debrief-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #b23a3a; margin-bottom: 10px;
-    }
-    .debrief p { font-size: 15px; color: var(--black); margin-bottom: 10px; }
-    .debrief p:last-child { margin-bottom: 0; }
-
-    /* Collapsible variant */
-    details.debrief { padding: 18px 24px; }
-    details.debrief > summary {
-      list-style: none; cursor: pointer;
-      display: flex; align-items: center; gap: 10px;
-      user-select: none;
-    }
-    details.debrief > summary::-webkit-details-marker { display: none; }
-    details.debrief > summary .debrief-label {
-      margin-bottom: 0; flex: 1;
-    }
-    details.debrief > summary .chevron {
-      width: 18px; height: 18px; flex-shrink: 0;
-      color: #b23a3a; transition: transform 0.2s ease;
-    }
-    details.debrief[open] > summary { margin-bottom: 14px; }
-    details.debrief[open] > summary .chevron { transform: rotate(180deg); }
-
     .milestone {
       background: var(--yellow-light);
       border-left: 4px solid var(--yellow);
@@ -435,7 +345,7 @@
     }
     .milestone p { font-size: 15px; color: var(--black); margin: 0; }
 
-    /* ---- Persistence lesson (between Step 3 and Step 4) ---- */
+    /* ---- Persistence lesson ---- */
     .lesson-section {
       border-top: 1px solid var(--light-grey);
       padding-top: 40px;
@@ -536,7 +446,7 @@
 
     <div class="eyebrow">Day 2 · Session · Part 2</div>
     <h1>Let's build an agent together — Part 2</h1>
-    <p class="intro"><a href="/party/content/build-an-agent.html" style="color:inherit;border-bottom:2px solid var(--yellow);">Part 1</a> built the recipe. Part 2 gives it a body — tools, scoped connectors, and a way to run on its own. That's what turns a <strong>Skill</strong> into a <strong>Sub-agent</strong>, and then into something that shows up without you asking.</p>
+    <p class="intro"><a href="/party/content/build-an-agent.html" style="color:inherit;border-bottom:2px solid var(--yellow);">Part 1</a> built the recipe. Part 2 connects it to real data (Gmail and Calendar), runs it on command, and puts it on a schedule that fires even when your laptop is closed.</p>
 
     <!-- ==================== WHAT CHANGES TODAY ==================== -->
     <section>
@@ -611,7 +521,7 @@
       <div class="step-body">
         <p class="step-desc">Anthropic runs a <strong>connectors</strong> panel in your Claude settings where you can hook up services like Gmail and Google Calendar with one click each. Once connected, any Claude surface — Claude on the web, Claude Code, and the scheduled routine you'll set up in <a href="#step-3" style="color:inherit;border-bottom:2px solid var(--yellow);">Step 3</a> — can use them.</p>
 
-        <p class="step-desc">This is the lightest-weight way to give your agent reach. No Google Cloud Console, no credentials file, no terminal commands. Two services, two clicks each.</p>
+        <p class="step-desc">Two services, two clicks each. No terminal commands.</p>
 
         <ol style="font-size:15px;color:var(--black);margin:0 0 20px 20px;line-height:1.8;">
           <li>Open <a href="https://claude.ai/settings/connectors" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--blue);">claude.ai/settings/connectors</a> in your browser. Sign in with the same account you use for Claude Code.</li>
@@ -802,11 +712,6 @@
         <div class="callback" style="margin-top:14px;">
           <div class="callback-label">Managing your routine later</div>
           <p><code>/schedule</code> handles create, list, update, and delete. In any Claude Code session, ask: <em>"list my scheduled routines,"</em> <em>"pause my morning briefing routine,"</em> or <em>"delete the routine named X."</em> Same skill, different verbs.</p>
-        </div>
-
-        <div class="gotcha">
-          <div class="gotcha-label">Why the prompt inlines the briefing logic</div>
-          <p>Routines run in Anthropic's cloud and can't read your local Skill file. So the prompt has to be self-contained — we embed the briefing instructions (what to fetch, what to include, what format) directly. Your Part 1 Skill still documents the intent; this prompt carries it across the local/cloud boundary.</p>
         </div>
 
         <div class="milestone">
