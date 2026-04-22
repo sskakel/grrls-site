@@ -746,12 +746,24 @@
       <div class="activity" data-tool="claude-code">
         <div class="activity-label">Do this</div>
         <ol class="activity-steps">
-          <li><span class="n">1</span><span>Make a fresh folder somewhere sensible (e.g. <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">~/Desktop/my-app</code>) and open it in Claude Code</span></li>
-          <li><span class="n">2</span><span>Switch to <strong>Opus 4.7</strong> — it's the strongest model for building. Type <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">/model</code> and pick <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">claude-opus-4-7</code></span></li>
-          <li><span class="n">3</span><span>Paste your full spec as your first message. At the end, add: <em>"Build this as a Next.js web app with React and TypeScript. Use localStorage for persistence — no database yet. Start the dev server when you're done."</em></span></li>
-          <li><span class="n">4</span><span>Claude Code will write files, install dependencies, and start the dev server for you. When it's ready, open <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">localhost:3000</code> in your browser.</span></li>
-          <li><span class="n">5</span><span>Click through the app. Don't touch the code yet — just use it. Write down 3–5 observations. What's working? What's missing? What feels wrong?</span></li>
+          <li><span class="n">1</span><span>Open Claude Code (anywhere is fine — it'll make its own folder)</span></li>
+          <li><span class="n">2</span><span>Switch to <strong>Opus 4.7</strong> — the strongest model for building. Type <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">/model</code> and pick <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">claude-opus-4-7</code></span></li>
+          <li><span class="n">3</span><span>Copy the prompt below and paste it in. It pulls your spec from the top of the page and tells Claude Code to make a folder, scaffold the app, build it, and start the dev server.</span></li>
+          <li><span class="n">4</span><span>When Claude Code says the dev server is running, open <code style="font-family:'JetBrains Mono',monospace; background:var(--white); padding:1px 6px; border-radius:4px; font-size:13px;">localhost:3000</code> in your browser. Click through — don't touch the code yet. Write down 3–5 observations.</span></li>
         </ol>
+      </div>
+
+      <div class="prompt" data-prompt="build-cc" data-tool="claude-code">
+        <div class="prompt-header">
+          <span class="prompt-dest for-claude-code">
+            <span class="dest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 8 14 12 8 16"/></svg>
+            </span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </span>
+          <button class="copy-btn" data-prompt-btn="build-cc" disabled>Copy</button>
+        </div>
+        <div class="prompt-body" data-prompt-body="build-cc"></div>
       </div>
 
       <div class="debrief">
@@ -1442,6 +1454,24 @@ Be explicit about where in the UI this lives and exactly what the AI returns.`
       // =====================================================
       // Claude Code variants — paste directly into Claude Code
       // =====================================================
+      'build-cc': {
+        required: ['spec'],
+        parts: tpl`Build me a working V1 of this web app.
+
+Here's my product spec:
+${'spec'}
+
+How to approach this:
+1. Create a new folder on my Desktop — name it something short based on what the app does (e.g. ~/Desktop/brief-tool). Tell me the absolute path so I can find it later.
+2. Scaffold a Next.js app with React and TypeScript inside that folder. Keep the config minimal — no auth, no database, no deployment setup yet.
+3. Use localStorage for anything the app needs to remember between sessions.
+4. Build every page, section, and flow described in the spec. Not a sketch — a working app where the buttons actually do things and the data actually persists.
+5. Don't add features or pages that weren't in the spec (no generic sidebars, settings pages, or sign-up flows).
+6. When you're done, install dependencies if you haven't already, run \`npm run dev\`, and tell me the localhost URL to open.
+
+After the dev server is running, wait for my feedback — I'll click through the app and come back with observations.`
+      },
+
       'iterate-cc': {
         required: ['spec', 'whatsWrong', 'whatGood'],
         parts: tpl`I've built a V1 of my app with you and I want to iterate. Organize my observations, then make the fixes directly in the code.
