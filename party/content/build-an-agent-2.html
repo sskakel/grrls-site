@@ -644,7 +644,21 @@
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">Your <strong>Skill from Part 1</strong> describes what a briefing should look like. Your <strong>connectors from Step 1</strong> give it real data to work from. Let's put the two together.</p>
+        <p class="step-desc">Your <strong>Skill from Part 1</strong> describes what a briefing should look like. Your <strong>connectors from Step 1</strong> give it real data to work from. Let's put the two together — Claude Code invokes the Skill, the Skill uses the connectors, you get a briefing.</p>
+
+        <div class="callback" style="background:var(--mint-light);">
+          <div class="callback-label">Prerequisite · Part 1 must be done</div>
+          <p style="margin-bottom:0;">Part 2 picks up where <a href="/party/content/build-an-agent.html" style="color:inherit;font-weight:600;border-bottom:1px solid rgba(46,125,88,0.4);">Part 1</a> left off — it expects a Skill file to already exist at <code>~/.claude/skills/{skill-name}/SKILL.md</code>. If you haven't done Part 1, finish it first and come back.</p>
+        </div>
+
+        <div class="fill-panel">
+          <div class="fill-label">Your Skill name</div>
+          <p class="fill-hint">The one you created in Part 1. Default is <code>briefing</code> — change it if you picked a different name.</p>
+          <div class="fill-row">
+            <label for="sa-skill">Skill name</label>
+            <input id="sa-skill" type="text" value="briefing" />
+          </div>
+        </div>
 
         <p class="step-desc">Start a new Claude Code conversation (home folder, not a project repo), and try either of these prompts:</p>
 
@@ -703,20 +717,43 @@
 
   <script>
     const templates = {
-      "invoke-direct": `Use my briefing Skill to generate today's morning briefing using my connected Calendar and Gmail.`,
+      "invoke-direct": `Use my {{skill}} Skill to generate today's morning briefing. Use my connected Google Calendar and Gmail connectors to pull the data.`,
       "invoke-natural": `What's my morning briefing?`
     };
 
-    function renderPrompt(promptEl) {
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function val(id) {
+      const el = document.getElementById(id);
+      return el ? el.value : '';
+    }
+
+    function fillSpan(value, fallback) {
+      const hasValue = value && String(value).trim().length > 0;
+      const out = hasValue ? String(value).trim() : fallback;
+      const cls = hasValue ? 'filled' : 'placeholder';
+      return `<span class="${cls}">${escapeHtml(out)}</span>`;
+    }
+
+    function renderPrompt(promptEl, ctx) {
       const key = promptEl.getAttribute('data-template');
       const tpl = templates[key];
       const body = promptEl.querySelector('.prompt-body');
       if (!tpl || !body) return;
-      body.textContent = tpl;
+      let html = tpl;
+      if (key === 'invoke-direct') {
+        html = html.replaceAll('{{skill}}', fillSpan(ctx.skill, 'briefing'));
+        body.innerHTML = html;
+      } else {
+        body.textContent = html;
+      }
     }
 
     function renderAll() {
-      document.querySelectorAll('.prompt[data-template]').forEach(renderPrompt);
+      const ctx = { skill: val('sa-skill') };
+      document.querySelectorAll('.prompt[data-template]').forEach(p => renderPrompt(p, ctx));
     }
 
     async function copyText(text, btn) {
@@ -743,6 +780,20 @@
       btn.addEventListener('click', () => {
         const body = btn.closest('.prompt').querySelector('.prompt-body');
         copyText(body.textContent, btn);
+      });
+    });
+
+    // Text fields persisted across sessions (key convention shared with Parts 1 and 3)
+    const TEXT_FIELD_IDS = ['sa-skill'];
+    TEXT_FIELD_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const key = 'agent-' + id;
+      const saved = sessionStorage.getItem(key);
+      if (saved !== null) el.value = saved;
+      el.addEventListener('input', () => {
+        sessionStorage.setItem(key, el.value);
+        renderAll();
       });
     });
 
