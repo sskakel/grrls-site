@@ -152,6 +152,13 @@
       margin-left: auto;
     }
 
+    .utility-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
     .utility-link {
       display: inline-flex;
       align-items: center;
@@ -162,7 +169,6 @@
       padding: 10px 16px;
       background: var(--light-grey);
       border-radius: 100px;
-      margin-bottom: 40px;
       transition: background 0.15s ease;
     }
     .utility-link:hover {
@@ -189,7 +195,10 @@
     <h1>Grrls in the Loop</h1>
     <p class="subtitle">Workshop resources & materials</p>
 
-    <a href="/party/content/glossary.html" class="utility-link"><strong>Glossary</strong> · plain-English definitions for the terms you'll hear →</a>
+    <div class="utility-links">
+      <a href="https://join.slack.com/t/grrlsintheloop/shared_invite/zt-3vygvjool-njEMRDejOemDEGqp3SQkSA" target="_blank" rel="noopener" class="utility-link"><strong>Join the Slack channel</strong> · find us in #april-grrls →</a>
+      <a href="/party/content/glossary.html" class="utility-link"><strong>Glossary</strong> · plain-English definitions for the terms you'll hear →</a>
+    </div>
 
     <h2>Day 1</h2>
     <ol>
