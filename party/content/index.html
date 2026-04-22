@@ -152,6 +152,33 @@
       margin-left: auto;
     }
 
+    .wifi {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 20px;
+      padding: 12px 18px;
+      background: var(--blue-light);
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      color: var(--black);
+    }
+    .wifi .wifi-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-right: 4px;
+    }
+    .wifi code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: rgba(255,255,255,0.7);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
     .utility-links {
       display: flex;
       flex-direction: column;
@@ -194,6 +221,12 @@
   <div class="container">
     <h1>Grrls in the Loop</h1>
     <p class="subtitle">Workshop resources & materials</p>
+
+    <div class="wifi">
+      <span class="wifi-label">Wifi</span>
+      <span>Network <code>Fabrik Member</code></span>
+      <span>Password <code>aplacetobelong</code></span>
+    </div>
 
     <div class="utility-links">
       <a href="https://join.slack.com/t/grrlsintheloop/shared_invite/zt-3vygvjool-njEMRDejOemDEGqp3SQkSA" target="_blank" rel="noopener" class="utility-link"><strong>Join the Slack channel</strong> · find us in #april-grrls →</a>
