@@ -258,19 +258,38 @@
       font-size: 18px; font-weight: 700;
       letter-spacing: -0.01em; margin-bottom: 6px;
     }
-    .scope-hint { font-size: 14px; color: var(--grey); margin-bottom: 12px; line-height: 1.5; }
-    #scope-input {
-      width: 100%; min-height: 80px; resize: vertical;
+    .scope-hint { font-size: 14px; color: var(--grey); margin-bottom: 16px; line-height: 1.5; }
+    .scope-field { margin-top: 14px; }
+    .scope-field:first-of-type { margin-top: 4px; }
+    .scope-field-label {
+      display: block;
+      font-size: 13px; font-weight: 700;
+      margin-bottom: 4px; color: var(--black);
+    }
+    .scope-field-hint {
+      font-size: 12px; color: var(--grey);
+      margin-bottom: 8px; line-height: 1.45;
+    }
+    .scope-field-hint .auto-filled {
+      display: inline-block;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: #2e7d58; background: var(--white);
+      padding: 2px 7px; border-radius: 4px;
+      margin-left: 6px; vertical-align: 1px;
+    }
+    .scope-card textarea {
+      width: 100%; resize: vertical;
       font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.55;
-      padding: 14px 16px; border: 1px solid rgba(0,0,0,0.12);
+      padding: 12px 14px; border: 1px solid rgba(0,0,0,0.12);
       border-radius: 10px; background: var(--white); color: var(--black);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    #scope-input:focus {
+    .scope-card textarea:focus {
       outline: none; border-color: #2e7d58;
       box-shadow: 0 0 0 3px rgba(168, 230, 206, 0.4);
     }
-    #scope-input::placeholder { color: #aaa; }
+    .scope-card textarea::placeholder { color: #aaa; }
     .save-indicator {
       font-size: 12px; color: var(--grey);
       margin-top: 8px; height: 16px;
@@ -513,6 +532,49 @@
       margin-top: 8px; line-height: 1.5;
     }
 
+    /* ---- Before/after transform visual ---- */
+    .transform {
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      gap: 14px; align-items: stretch;
+      margin-bottom: 18px;
+    }
+    .transform-col {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .transform-col.before {
+      background: var(--light-grey);
+      border-style: dashed;
+    }
+    .transform-col .tc-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey);
+      margin-bottom: 8px;
+    }
+    .transform-col.before .tc-label { color: var(--grey); }
+    .transform-col.after .tc-label { color: #2e7d58; }
+    .transform-col .tc-body {
+      font-size: 13px; line-height: 1.55; color: var(--black);
+    }
+    .transform-col.before .tc-body {
+      font-style: italic; color: var(--grey);
+    }
+    .transform-col ul { list-style: none; padding: 0; margin: 0; }
+    .transform-col li {
+      font-size: 12.5px; padding: 3px 0;
+      color: var(--black); line-height: 1.4;
+    }
+    .transform-arrow {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: var(--grey); font-weight: 600;
+    }
+    @media (max-width: 600px) {
+      .transform { grid-template-columns: 1fr; }
+      .transform-arrow { transform: rotate(90deg); padding: 4px 0; }
+    }
+
     /* ---- Done checklist ---- */
     .done-check {
       background: var(--yellow-light);
@@ -561,7 +623,7 @@
 
     <div class="eyebrow">Day 1 · Session</div>
     <h1>How to write a product spec</h1>
-    <p class="intro">AI builds exactly what you describe. Vague in, generic out. This session is about learning to describe what you want precisely enough that the thing you get back is actually the thing you wanted — before you write a line of code.</p>
+    <p class="intro">You don't need to be technical to know what to build. You do need to think through the outcome you're trying to power — and then work with Claude to describe it precisely enough that what gets built is the most magical version of it, not an averaged-out sketch.</p>
 
     <!-- ==================== KEY LESSONS CAROUSEL ==================== -->
     <div class="carousel principles" data-carousel role="region" aria-label="Spec writing principles">
@@ -691,10 +753,36 @@
 
     <!-- ==================== SCOPE INPUT ==================== -->
     <div class="scope-card">
-      <div class="scope-label">Fill this in first</div>
-      <h3>Your product scope</h3>
-      <p class="scope-hint">Paste the one-sentence product scope you landed on in the Product Scoping module. Every prompt below will use it.</p>
-      <textarea id="scope-input" placeholder="e.g. A Monday morning briefing app. I paste in links from my week and it drafts a manager update in my voice."></textarea>
+      <div class="scope-label">What you bring from scoping</div>
+      <h3>Your starting point</h3>
+      <p class="scope-hint">These came out of the Product Scoping module. If anything feels off, edit it here — every prompt below builds on them.</p>
+
+      <div class="scope-field">
+        <label class="scope-field-label" for="f-problem">The problem<span class="auto-filled" id="problem-autofilled" hidden>auto-filled from scoping</span></label>
+        <div class="scope-field-hint">Who has this problem, and what it costs them.</div>
+        <textarea id="f-problem" rows="2" placeholder="e.g. I waste 30-45 minutes every Monday morning pulling together status updates from Slack, Linear, and Google Docs to send to my manager."></textarea>
+      </div>
+
+      <div class="scope-field">
+        <label class="scope-field-label" for="f-concept">Your app concept<span class="auto-filled" id="concept-autofilled" hidden>auto-filled from scoping</span></label>
+        <div class="scope-field-hint">One or two sentences. What the user does, and what the app does for them.</div>
+        <textarea id="f-concept" rows="2" placeholder="e.g. A Monday morning briefing app. I paste in links from my week and it drafts a manager update in my voice I can edit before sending."></textarea>
+      </div>
+
+      <div class="scope-field">
+        <label class="scope-field-label" for="f-v1">V1 essentials &amp; what waits</label>
+        <div class="scope-field-hint">The three things your v1 <em>must</em> do, and the three you're deliberately cutting. You landed on this at the end of scoping.</div>
+        <textarea id="f-v1" rows="4" placeholder="V1 must:
+- Accept a batch of links as input
+- Draft a manager-voiced summary
+- Let me edit before I copy it out
+
+Cutting for now:
+- Saved history
+- Auto-pulling from Slack
+- Scheduled Monday delivery"></textarea>
+      </div>
+
       <div class="save-indicator" id="scope-save">Saved ✓</div>
     </div>
 
@@ -736,7 +824,7 @@
     <section class="phase" id="phase-2">
       <div class="phase-eyebrow">Phase 2</div>
       <h2 class="phase-title">Try the unspecified version</h2>
-      <p class="phase-desc">Before we write a spec, let's watch what Lovable does with a one-line description. This is the baseline — what you get when you skip the spec.</p>
+      <p class="phase-desc">Here's the shortcut you always have: paste your scope into Lovable and iterate from whatever it builds. It works — but usually gets you further when you spec first. Let's watch what the shortcut produces, so the "after" in Phase 4 has something to sit next to.</p>
 
       <div class="step-card">
         <div class="step-header">
@@ -764,7 +852,7 @@
     <section class="phase" id="phase-3">
       <div class="phase-eyebrow">Phase 3</div>
       <h2 class="phase-title">Components of a web app</h2>
-      <p class="phase-desc">To spec a feature, you need to name where it lives. Not because you're going to write code — because ambiguous direction gets ambiguous results. Every web app is built from the same four layers. Knowing the vocabulary lets you point at the right one.</p>
+      <p class="phase-desc">You won't build these layers yourself — but knowing what they're called lets you <em>read</em> what Claude proposes and point back when something's off. Every web app is built from the same four parts. The interview in the next phase will walk through them with you by name, so the vocabulary sticks through use, not memorization.</p>
 
       <figure class="arch-figure">
         <img src="../../images/webapp_architecture.png" alt="Basic web app architecture: a user interacts with a frontend that sends requests to a backend containing application logic, a file system, and a database.">
@@ -869,9 +957,9 @@
       <div class="step-card" id="step-3">
         <div class="step-header">
           <div class="step-num">3</div>
-          <div class="step-title">Pressure-test your idea into a V1</div>
+          <div class="step-title">Walk through your app with Claude</div>
         </div>
-        <div class="step-thinking">Before I write a spec, I want to be sure I've thought through who it's for, the single most important thing it does, and what I'm deliberately leaving out.</div>
+        <div class="step-thinking">I've already scoped who this is for and the core action. What I need now is to think through the parts of a real app — what the user sees, what the app does, what it remembers — and what the magical version feels like.</div>
         <div class="prompt-group-label">Step 3 prompt</div>
         <div class="prompt" data-template="step1">
           <div class="prompt-header">
@@ -885,15 +973,37 @@
           </div>
           <div class="prompt-body"></div>
         </div>
-        <div class="step-do">Answer Claude's questions honestly — dictating works well. Don't settle for vague answers; when Claude pushes back, let it. The goal is to end with a clear picture of who uses this, the one thing it must do, and what you're <em>not</em> building yet.</div>
+        <div class="step-do">Answer honestly — dictating works well. When Claude pushes back on vague answers, let it. You'll know you're done when you've walked through each part of a web app and can picture what the magical version does at every step.</div>
       </div>
 
       <div class="step-card" id="step-4">
         <div class="step-header">
           <div class="step-num">4</div>
-          <div class="step-title">Turn the conversation into a spec</div>
+          <div class="step-title">Turn scope + conversation into a spec</div>
         </div>
-        <div class="step-thinking">The conversation has everything in it. Now I need it organized in a format Lovable can act on.</div>
+        <div class="step-thinking">My scope was one sentence. The conversation filled in the rest. Now I need Claude to organize all of it into a spec Lovable can build — reshaping my starting point, not replacing it.</div>
+
+        <div class="transform">
+          <div class="transform-col before">
+            <div class="tc-label">Before · your scope</div>
+            <div class="tc-body" id="transform-before">Paste your concept above and it'll show up here.</div>
+          </div>
+          <div class="transform-arrow" aria-hidden="true">→</div>
+          <div class="transform-col after">
+            <div class="tc-label">After · your spec</div>
+            <ul>
+              <li>· Who it's for</li>
+              <li>· The core flow</li>
+              <li>· Pages and sections</li>
+              <li>· Starting state</li>
+              <li>· What the app remembers</li>
+              <li>· Out of scope for V1</li>
+              <li>· Risks</li>
+              <li>· Open questions</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="prompt-group-label">Step 4 prompt · same Claude conversation</div>
         <div class="prompt" data-template="step2">
           <div class="prompt-header">
@@ -927,37 +1037,45 @@
   <script>
     // ---- Prompt templates ----
     const templates = {
-      vague: `Build me a {{scope}}`,
-      step1: `I'm designing a V1 of a web app and need help defining exactly what it does.
+      vague: `Build me a {{concept}}`,
+      step1: `I've already scoped what I want to build and I want your help thinking it through as a real app — one part at a time.
 
-My product scope: {{scope}}
+The problem I'm solving: {{problem}}
 
-Keep the V1 minimal and functional — no styling beyond basic layout, no AI inside yet, no auth. We'll add branding, intelligence, and sharing as later versions.
+My app concept: {{concept}}
+
+What my V1 must do and what I'm cutting:
+{{v1}}
+
+Ground rules before you start:
+- Don't re-open who this is for or the core action — scoping settled that. Work from what I gave you.
+- Keep V1 minimal and functional — no styling beyond basic layout, no AI inside yet, no auth. We'll layer those on later.
+- Think in outcomes, not mechanics. Describe what "done" looks like for the user — not the tech that gets us there.
+- Help me build the magical version, not the obvious one. Where there's a chance for something to feel delightful, surface it.
 
 How I want you to work with me:
 
-1. Start by sharing your initial read — who this is for, the core job it does, and the 2–3 features you'd start with. Don't commit to it. This is a starting point for us to react to.
+1. Start with a short read — what you'd expect the magical version of this app to feel like in one paragraph. Don't commit to it. It's a starting point for us to react to.
 
-2. Then move into interview mode. Go one topic at a time, in this order:
-   - Who uses this and what they do today without it
-   - The single most important action someone takes in the app
-   - The supporting actions around that
-   - Pages or sections the app needs
-   - What the user puts in (types, uploads, selects)
-   - What the app shows or produces back
-   - What's tempting to add but should wait for a later version
+2. Then move into interview mode. Walk me through the parts of a web app one at a time, naming each part as we go so I pick up the vocabulary. Cover, in this order:
 
-3. For each topic, balance proposing and asking:
-   - Offer 2–3 concrete options based on my scope
+   - **Interface** — what pages the app has, and for each page, what the user sees and can do. Ask about the core page first, then the supporting ones.
+   - **Logic & behavior** — when the user does something, what happens? What inputs do they give, and what does the app produce back? Where could the experience feel magical instead of merely functional?
+   - **Starting state** — what does the user see the very first time they open the app, before they've done anything? What does that teach them about what the app is for?
+   - **Data & memory** — what needs to still be there when they come back tomorrow? Keep this at the level of "the app remembers X, Y, Z" — not database schemas.
+   - **Risks** — where would getting it wrong matter more than getting it right? (Losing input, showing wrong data, burying the main action, silent failures.)
+
+3. For each part, balance proposing and asking:
+   - Offer 2–3 concrete options grounded in my problem and concept
    - Then ask me a specific question
    - Wait for my answer before moving on
 
-4. Push back when my answers are vague — but do it as a teacher, not a critic. If I say "easy to use," help me see why that's not specific enough. If I name three features, ask which one the app would be useless without.
+4. Push back when my answers are vague — like a teacher, not a critic. If I say "easy to use," help me see why that's not specific enough. If I list three features, ask which one the app would be useless without.
 
-When we've covered all the topics, summarize what we landed on and ask if I'm ready to write the spec.
+When we've covered every part, summarize what we landed on and ask if I'm ready to write the spec.
 
 Start with your initial read.`,
-      step2: `Based on everything we just discussed, write the product spec. Don't invent new content — organize what I told you into a format I can paste straight into Lovable.
+      step2: `Based on my scope and everything we just discussed, write the product spec. Don't invent new content — reshape what I came in with and what we talked through into a format I can paste straight into Lovable.
 
 Three rules:
 1. Describe outcomes, not builds. Name what the user sees, does, and gets back. Don't dictate components, libraries, layouts, data shapes, or tech choices. Let Lovable pick.
@@ -966,8 +1084,11 @@ Three rules:
 
 Output the spec only — no preamble, no closing commentary. Use this structure exactly:
 
-**Product scope**
-{{scope}}
+**The problem**
+{{problem}}
+
+**The concept (one sentence)**
+{{concept}}
 
 **Who it's for**
 One sentence. Name the person and what they do today without this.
@@ -985,7 +1106,7 @@ What the user sees the first time they open the app, before they've added anythi
 What persists between sessions. For each thing, list the fields it has in plain language (e.g. "Each brief has: date, author, status, notes"). Don't write a schema — just the shape.
 
 **Out of scope for V1**
-2–3 things we explicitly said would wait.
+Pull from what I told you I'm cutting. Add anything else we explicitly deferred in the conversation.
 
 **Risks — where this could go wrong**
 The places where getting it wrong would matter more than getting it right — e.g. losing user input on refresh, showing one user's data to another, confusing the main action with a secondary one. Be specific. These are the guardrails Lovable needs to respect even when we haven't dictated the build.
@@ -994,28 +1115,53 @@ The places where getting it wrong would matter more than getting it right — e.
 Anything we didn't fully decide in our conversation. Flag it here rather than inventing an answer — I'll resolve it before pasting into Lovable.`
     };
 
-    const PLACEHOLDER = '[paste your product scope above]';
+    const PLACEHOLDERS = {
+      problem: '[fill in the problem above]',
+      concept: '[fill in the app concept above]',
+      v1: '[list your v1 must-haves and cuts above]'
+    };
 
     function escapeHtml(s) {
       return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function renderPrompt(promptEl, scope) {
+    function renderPrompt(promptEl, values) {
       const key = promptEl.getAttribute('data-template');
       const tpl = templates[key];
       const body = promptEl.querySelector('.prompt-body');
-      const hasScope = scope.trim().length > 0;
-      const value = hasScope ? scope.trim() : PLACEHOLDER;
-      const cssClass = hasScope ? 'filled' : 'placeholder';
 
-      const html = escapeHtml(tpl).replace(/\{\{scope\}\}/g,
-        `<span class="${cssClass}">${escapeHtml(value)}</span>`);
+      const html = escapeHtml(tpl).replace(/\{\{(problem|concept|v1)\}\}/g, (_, field) => {
+        const v = (values[field] || '').trim();
+        const filled = v.length > 0;
+        const text = filled ? v : PLACEHOLDERS[field];
+        const cls = filled ? 'filled' : 'placeholder';
+        return `<span class="${cls}">${escapeHtml(text)}</span>`;
+      });
       body.innerHTML = html;
     }
 
     function renderAll() {
-      const scope = document.getElementById('scope-input').value;
-      document.querySelectorAll('.prompt[data-template]').forEach(p => renderPrompt(p, scope));
+      const values = {
+        problem: document.getElementById('f-problem').value,
+        concept: document.getElementById('f-concept').value,
+        v1: document.getElementById('f-v1').value
+      };
+      document.querySelectorAll('.prompt[data-template]').forEach(p => renderPrompt(p, values));
+
+      // Update the "Before · your scope" transform panel
+      const before = document.getElementById('transform-before');
+      if (before) {
+        const concept = values.concept.trim();
+        if (concept) {
+          before.textContent = concept;
+          before.style.fontStyle = 'normal';
+          before.style.color = 'var(--black)';
+        } else {
+          before.textContent = 'Paste your concept above and it\'ll show up here.';
+          before.style.fontStyle = 'italic';
+          before.style.color = 'var(--grey)';
+        }
+      }
     }
 
     // ---- Copy (event delegation) ----
@@ -1038,8 +1184,12 @@ Anything we didn't fully decide in our conversation. Flag it here rather than in
       setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
     });
 
-    // ---- Wire up scope input ----
-    const scopeInput = document.getElementById('scope-input');
+    // ---- Wire up scope inputs (three fields) ----
+    const fields = [
+      { id: 'f-problem', key: 'grrls-party-scoping-problem', autofilled: 'problem-autofilled' },
+      { id: 'f-concept', key: 'grrls-party-scoping-concept', autofilled: 'concept-autofilled' },
+      { id: 'f-v1',      key: 'grrls-spec-v1-cuts',          autofilled: null }
+    ];
     const saveIndicator = document.getElementById('scope-save');
 
     function showSaved() {
@@ -1048,15 +1198,26 @@ Anything we didn't fully decide in our conversation. Flag it here rather than in
       saveIndicator._hideTimer = setTimeout(() => saveIndicator.classList.remove('visible'), 1200);
     }
 
-    // Restore from localStorage
-    try {
-      scopeInput.value = localStorage.getItem('grrls-spec-scope') || '';
-    } catch (e) {}
-
-    scopeInput.addEventListener('input', () => {
-      try { localStorage.setItem('grrls-spec-scope', scopeInput.value); } catch (e) {}
-      showSaved();
-      renderAll();
+    // Restore from localStorage — problem and concept share keys with the scoping page,
+    // so filling them there auto-fills them here.
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      let restored = '';
+      try { restored = localStorage.getItem(f.key) || ''; } catch (e) {}
+      el.value = restored;
+      if (f.autofilled) {
+        const badge = document.getElementById(f.autofilled);
+        if (badge) badge.hidden = restored.trim().length === 0;
+      }
+      el.addEventListener('input', () => {
+        try { localStorage.setItem(f.key, el.value); } catch (e) {}
+        if (f.autofilled) {
+          const badge = document.getElementById(f.autofilled);
+          if (badge) badge.hidden = true; // user has taken ownership
+        }
+        showSaved();
+        renderAll();
+      });
     });
 
     renderAll();
