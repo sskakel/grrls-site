@@ -755,15 +755,22 @@
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">Claude Code has a built-in <code>/schedule</code> skill that creates <strong>cloud routines</strong> — triggers that fire on Anthropic's infrastructure, not yours. Fill in when, where to send the briefing, and which model. The prompt below renders live with your choices — paste it into Claude Code to create the routine.</p>
+        <p class="step-desc">A <strong>routine</strong> is a scheduled prompt that Claude runs in Anthropic's cloud. It gets: a schedule (cron), a model, access to whichever connectors you grant it, and a prompt that tells it what to do on each run. Once created, it fires at its scheduled time whether your laptop is open or closed.</p>
+
+        <p class="step-desc">Claude Code's built-in <code>/schedule</code> skill is how you create a routine. Fill in the three fields below, then paste the rendered prompt into Claude Code.</p>
+
+        <div class="guardrail" style="margin-bottom:18px;">
+          <div class="guardrail-label">Before you paste · Gmail needs "send" scope</div>
+          <p>If you connected Gmail as read-only back in Step 1, the routine can't email you the briefing — it'll create successfully, then fail silently. Go back to <a href="https://claude.ai/settings/connectors" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--coral);">claude.ai/settings/connectors</a>, disconnect Gmail, and reconnect — this time approving the "send email on your behalf" scope. Calendar can stay read-only.</p>
+        </div>
 
         <div class="fill-panel">
-          <div class="fill-label">Your schedule</div>
-          <p class="fill-hint">Natural language works — Claude Code will turn this into a cron expression for you.</p>
+          <div class="fill-label">Your routine</div>
+          <p class="fill-hint">Natural language for the schedule is fine — <code>/schedule</code> will turn it into a cron expression. Include your timezone in the schedule text so there's no ambiguity.</p>
 
           <div class="fill-row">
-            <label for="sch-when">When should it run?</label>
-            <input id="sch-when" type="text" value="every weekday at 7:30am" />
+            <label for="sch-when">When should it run? (include timezone)</label>
+            <input id="sch-when" type="text" value="every weekday at 7:30am Eastern Time" />
           </div>
 
           <div class="fill-row">
@@ -790,16 +797,21 @@
           <div class="prompt-body"></div>
         </div>
 
-        <p class="step-desc" style="margin-top:10px;">Claude Code will confirm the routine and give you a way to list, pause, or delete it later (ask it to <em>"list my scheduled routines"</em>). The next run fires at your scheduled time — even if your laptop is closed.</p>
+        <p class="step-desc" style="margin-top:10px;">Claude Code will confirm the routine and give it a name. The next run fires at your scheduled time — even if your laptop is closed.</p>
+
+        <div class="callback" style="margin-top:14px;">
+          <div class="callback-label">Managing your routine later</div>
+          <p><code>/schedule</code> handles create, list, update, and delete. In any Claude Code session, ask: <em>"list my scheduled routines,"</em> <em>"pause my morning briefing routine,"</em> or <em>"delete the routine named X."</em> Same skill, different verbs.</p>
+        </div>
 
         <div class="gotcha">
           <div class="gotcha-label">Why the prompt inlines the briefing logic</div>
-          <p>Scheduled routines run in Anthropic's cloud and can't read your local Skill file. So the prompt you paste has to be self-contained — we embed the briefing instructions (what to fetch, what to include, what format) directly. Your Part 1 Skill still documents the intent; this prompt carries it across the local/cloud boundary.</p>
+          <p>Routines run in Anthropic's cloud and can't read your local Skill file. So the prompt has to be self-contained — we embed the briefing instructions (what to fetch, what to include, what format) directly. Your Part 1 Skill still documents the intent; this prompt carries it across the local/cloud boundary.</p>
         </div>
 
         <div class="milestone">
           <div class="milestone-label">You're done when</div>
-          <p>Claude Code confirms the routine is created, and the briefing lands in your inbox at your chosen time on a weekday — even if your laptop is closed.</p>
+          <p>Claude Code confirms the routine is created (and names it), and the briefing lands in your inbox at your chosen time on a weekday — whether your laptop is open or closed.</p>
         </div>
       </div>
     </details>
@@ -856,19 +868,26 @@
     const templates = {
       "invoke-direct": `Use my {{skill}} Skill to generate today's morning briefing. Use my connected Google Calendar and Gmail connectors to pull the data.`,
       "invoke-natural": `What's my morning briefing?`,
-      "schedule": `Use the /schedule skill to create a scheduled routine with these settings:
+      "schedule": `Use the /schedule skill to create a routine with these settings:
 
 Schedule: {{when}}
 Model: {{model}}
+Connectors to grant this routine: Google Calendar (read) and Gmail (read + send) — both are already connected on my Anthropic account. Make sure the routine is created with access to both.
 
-Each run should do the following, using my connected Google Calendar and Gmail connectors:
+Prompt for each run:
+---
+Produce my morning briefing, then email it.
 
 1. Pull today's events from my Google Calendar.
 2. Scan my Gmail for unread messages from the last 12 hours that look urgent or need a reply.
 3. Compose a one-screen morning briefing in plain markdown, under 300 words, no greeting or signoff. Include: today's key calendar events, urgent emails (sender + one-line summary), and one sentence on what to focus on first.
-4. Email the briefing to {{email}} using the Gmail connector.
+4. Email the briefing to {{email}} using the Gmail connector. Subject line: "Morning briefing — [today's date]."
+---
 
-If the /schedule skill asks about anything ambiguous (timezone, etc.), ask me before creating the routine.`
+After creating the routine, tell me:
+- The routine's name or ID so I can manage it later.
+- Whether the connectors were granted successfully.
+- The exact cron expression the schedule resolved to, so I can double-check the timezone.`
     };
 
     function escapeHtml(s) {
