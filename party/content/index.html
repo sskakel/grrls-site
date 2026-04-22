@@ -152,6 +152,32 @@
       margin-left: auto;
     }
 
+    .url-banner {
+      background: var(--yellow);
+      color: var(--black);
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .url-banner-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      opacity: 0.65;
+    }
+    .url-banner-url {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: clamp(22px, 5.5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      word-break: break-all;
+    }
     .wifi {
       display: flex;
       flex-wrap: wrap;
@@ -219,6 +245,11 @@
 </head>
 <body>
   <div class="container">
+    <div class="url-banner">
+      <span class="url-banner-label">Follow along</span>
+      <span class="url-banner-url">grrlsintheloop.ai/party/content</span>
+    </div>
+
     <h1>Grrls in the Loop</h1>
     <p class="subtitle">Workshop resources & materials</p>
 
