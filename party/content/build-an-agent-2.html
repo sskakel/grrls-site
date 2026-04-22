@@ -683,7 +683,7 @@
 
         <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">3 · Authorize, once</h3>
 
-        <p class="step-desc">Restart Claude Code. The first time it calls the Google server, a browser window will open for OAuth. Sign into the Google account you want to use and approve the scopes the server requests.</p>
+        <p class="step-desc"><strong>Quit Claude Code and reopen it</strong> — that's how it picks up the new MCP server. Start a <strong>new conversation</strong> (not one you had going earlier), and launch it from your home folder rather than a project repo, so Claude has a clean context. The first time you ask it to use Google, a browser window will open for OAuth. Sign into the Google account you want to use and approve the scopes the server requests.</p>
 
         <div class="guardrail">
           <div class="guardrail-label">Guardrail · pick the smallest scope</div>
@@ -829,7 +829,7 @@
           <div class="prompt-body"></div>
         </div>
 
-        <p class="step-desc" style="font-size:14px;">Claude Code will ask before writing anything — say yes. When it's done, your sub-agent file lives at <code>~/.claude/agents/{name}.md</code> (with whatever name you picked). Restart Claude Code so it picks up the new sub-agent, then head to Step 3.</p>
+        <p class="step-desc" style="font-size:14px;">Claude Code will ask before writing anything — say yes. When it's done, your sub-agent file lives at <code>~/.claude/agents/{name}.md</code> (with whatever name you picked). Now <strong>quit Claude Code and reopen it</strong> — a fresh session is the only way it picks up your new sub-agent file. Then head to Step 3.</p>
 
         <p class="step-desc" style="font-size:14px;">Prefer Claude Code's built-in flow? You can also run <code>/agents</code> inside a Claude Code session — it'll walk you through creating a sub-agent file interactively instead of pasting YAML. Either way, what lands on disk matches the preview above.</p>
 
@@ -849,7 +849,7 @@
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">Restart Claude Code so it picks up your new sub-agent. Then in any session, ask for it by name:</p>
+        <p class="step-desc">If you haven't already, quit Claude Code and reopen it so it picks up the new sub-agent. Then <strong>start a new conversation</strong> (not one you already had open), launched from your home folder rather than a project repo, and ask for your agent by name:</p>
 
         <div class="prompt" data-template="invoke-direct">
           <div class="prompt-header">
