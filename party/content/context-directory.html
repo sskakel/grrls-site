@@ -235,6 +235,39 @@
       font-size: 15px;
       line-height: 1.55;
     }
+
+    .voice-tip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--purple-light);
+      border: 1px solid rgba(120, 80, 180, 0.18);
+      padding: 14px 18px;
+      border-radius: 100px;
+      margin: 16px 0 4px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--black);
+    }
+    .voice-tip svg {
+      flex-shrink: 0;
+      color: #6a3fa8;
+    }
+    .voice-tip strong {
+      font-weight: 700;
+    }
+    .voice-tip a {
+      color: #6a3fa8;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid rgba(106, 63, 168, 0.35);
+    }
+    .voice-tip a:hover {
+      border-bottom-color: #6a3fa8;
+    }
+    @media (max-width: 520px) {
+      .voice-tip { border-radius: 14px; }
+    }
     .callout strong {
       display: block;
       font-size: 12px;
@@ -384,6 +417,13 @@
       <div class="tip">
         <strong>What just happened</strong>
         You gave Claude Code a goal in plain English and it translated that into file-system actions on your actual computer. That's the whole pattern for the rest of today — you describe what you want, it does the work.
+      </div>
+
+      <div class="voice-tip">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        <div>
+          <strong>Prefer to talk?</strong> Try voice — download <a href="https://wisprflow.ai/" target="_blank" rel="noopener">Wispr Flow</a>, or use native dictation and hit the mic under the chat.
+        </div>
       </div>
     </section>
 
