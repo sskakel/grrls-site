@@ -1,0 +1,17 @@
+{
+  "name": "Victoria Daukas Missimer",
+  "link": "https://www.linkedin.com/in/victoria-missimer-821b8990/",
+  "github": "victoriadaukas-design",
+  "day1": {
+    "title": "M&A Target Screener",
+    "description": "Analyzes potential acquisition targets for a company, surfacing strategic fit and key financial signals."
+  },
+  "day2": {
+    "title": "Thank You Note Drafter",
+    "description": "Drafts personalized thank-you notes after interviews and networking meetings so I have something to react to instead of starting from scratch.",
+    "spec": true,
+    "skill": false,
+    "requires": ["gmail", "calendar"]
+  },
+  "ideas": false
+}
