@@ -1,0 +1,18 @@
+{
+  "name": "Emily Huang",
+  "link": "https://www.linkedin.com/in/emhu16",
+  "github": "pigeonnohole",
+  "day1": {
+    "title": "Co-Star for Doing Things",
+    "url": "https://costar-for-doing-things.lovable.app/",
+    "description": "A calm, Co-Star-inspired day planner that turns a brain dump into an intentional, AI-crafted plan matched to your energy and priorities for the day."
+  },
+  "day2": {
+    "title": "Jira Ticket from PRD",
+    "description": "Turns a PRD (or folder of docs) into Epics and Stories pushed straight to Jira, with labels auto-applied.",
+    "spec": true,
+    "skill": false,
+    "requires": ["jira"]
+  },
+  "ideas": true
+}
