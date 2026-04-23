@@ -1,0 +1,18 @@
+{
+  "name": "Ashley Jones",
+  "link": "https://www.linkedin.com/in/ashley-jones-77458227/",
+  "github": "asjonesott",
+  "day1": {
+    "title": "Tender",
+    "url": "https://tenderhealth.lovable.app/",
+    "description": "A quiet companion for the high-stakes moments of the chronically ill — appointments, family decisions, asking for help"
+  },
+  "day2": {
+    "title": "Sunday Meeting",
+    "description": "Makes calendar suggestions and assigns roles and responsibilities to manage the week, then adds them to the calendar",
+    "spec": true,
+    "skill": false,
+    "requires": ["gmail", "calendar"]
+  },
+  "ideas": false
+}
