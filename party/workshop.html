@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon-180.png">
+  <title>The Grrls Skill Library — Grrls in the Loop</title>
+  <meta name="description" content="A gallery of skills built by attendees of the Grrls in the Loop workshop.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grrlsintheloop.ai/party/workshop.html">
+  <meta property="og:title" content="The Grrls Skill Library">
+  <meta property="og:description" content="A gallery of skills built by attendees of the Grrls in the Loop workshop.">
+  <meta property="og:image" content="https://grrlsintheloop.ai/images/Grrls_03_blue.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --mint-light: #d8f5e7;
+      --coral: #F08080;
+      --coral-light: #fce4e4;
+      --yellow: #E8C840;
+      --yellow-light: #faf0c8;
+      --purple: #c7a8ea;
+      --purple-light: #ecdffa;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--purple-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 56px 48px 64px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--grey); font-size: 14px;
+      text-decoration: none; margin-bottom: 32px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--black); }
+
+    .eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px); font-weight: 800;
+      letter-spacing: -0.025em; margin-bottom: 18px; line-height: 1.05;
+    }
+
+    .intro {
+      font-size: 18px; color: var(--grey);
+      margin-bottom: 32px; line-height: 1.6;
+      max-width: 680px;
+    }
+
+    .actions {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px;
+      border-radius: 100px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary { background: var(--black); color: var(--white); }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary {
+      background: var(--white); color: var(--black);
+      border: 1.5px solid var(--black);
+    }
+    .btn-secondary:hover { background: var(--black); color: var(--white); }
+
+    /* Meta line */
+    .count-line {
+      font-size: 14px; color: var(--grey);
+      margin-bottom: 20px;
+    }
+    .count-line strong { color: var(--black); font-weight: 700; }
+
+    /* Grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      border-radius: 18px;
+      padding: 24px 24px 20px;
+      display: flex; flex-direction: column;
+      min-height: 240px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .card.tint-0 { background: var(--mint-light); }
+    .card.tint-1 { background: var(--coral-light); }
+    .card.tint-2 { background: var(--yellow-light); }
+    .card.tint-3 { background: var(--blue-light); }
+    .card.tint-4 { background: var(--purple-light); }
+
+    .card-head {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700;
+      color: var(--grey);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .name {
+      font-size: 17px; font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .name-sub {
+      font-size: 12px; color: var(--grey);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .name-sub a {
+      color: var(--grey);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0,0,0,0.15);
+    }
+    .name-sub a:hover { color: var(--black); }
+
+    /* Day blocks inside card */
+    .day-block {
+      background: rgba(255,255,255,0.55);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .day-block:first-of-type { margin-top: 0; }
+    .day-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--grey);
+      margin-bottom: 4px;
+    }
+    .day-title {
+      font-size: 15px; font-weight: 700;
+      letter-spacing: -0.005em;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .day-desc {
+      font-size: 13px; line-height: 1.5;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .day-actions {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .chip {
+      font-size: 11px; font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 100px;
+      text-decoration: none;
+      color: var(--black);
+      background: var(--white);
+      transition: background 0.15s ease, transform 0.15s ease;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .chip:hover { transform: translateY(-1px); }
+    .chip-primary {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+    .chip-primary:hover { opacity: 0.9; }
+    .requires {
+      font-size: 11px; color: var(--grey);
+      margin-top: 8px;
+    }
+    .requires strong { color: var(--black); font-weight: 600; }
+
+    .card-body {
+      flex-grow: 1;
+      display: flex; flex-direction: column;
+    }
+
+    /* States */
+    .state-card {
+      background: var(--light-grey);
+      border-radius: 18px;
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .state-card h3 {
+      font-size: 20px; font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .state-card p {
+      font-size: 15px; color: var(--grey);
+      max-width: 460px; margin: 0 auto 20px;
+    }
+    .state-card a {
+      color: var(--black);
+      border-bottom: 2px solid var(--yellow);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .skeleton {
+      background: var(--light-grey);
+      border-radius: 18px;
+      min-height: 240px;
+      position: relative;
+      overflow: hidden;
+    }
+    .skeleton::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Closer */
+    .closer {
+      margin-top: 56px;
+      padding: 28px 30px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 20px;
+    }
+    .closer .eyebrow { color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+    .closer h3 {
+      font-size: 22px; font-weight: 700; letter-spacing: -0.015em;
+      line-height: 1.25; margin-bottom: 12px;
+    }
+    .closer p {
+      font-size: 15px; color: rgba(255,255,255,0.85);
+      margin-bottom: 0;
+    }
+    .closer a {
+      color: var(--yellow);
+      border-bottom: 1px solid rgba(232,200,64,0.4);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 40px 24px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/party/content/" class="back-link">← Back to resources</a>
+
+    <div class="eyebrow">Day 2 · The Gallery</div>
+    <h1>The Grrls workshop gallery</h1>
+    <p class="intro">Each card is a fellow grrl's work from the two days — the app they shipped on Day 1, the skill they spec'd on Day 2, and the ideas they're chasing next. Click around. Remix what sparks.</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/party/content/collaborating-with-ai.html">
+        Add your card →
+      </a>
+      <a class="btn btn-secondary" href="https://github.com/hilgrid/grrls-site/tree/main/party/team" target="_blank" rel="noopener">
+        View on GitHub
+      </a>
+    </div>
+
+    <div id="count-line" class="count-line hidden"></div>
+
+    <!-- Loading -->
+    <div id="loading" class="skeleton-grid">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </div>
+
+    <!-- Empty state -->
+    <div id="empty" class="state-card hidden">
+      <h3>Be the first to add your card</h3>
+      <p>The gallery is empty so far. Follow the steps in <a href="/party/content/collaborating-with-ai.html">Collaborating with others with AI</a> and your card will appear here.</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="error" class="state-card hidden">
+      <h3>Couldn't load the gallery</h3>
+      <p>GitHub's API might be rate-limited or offline. You can still browse the <a href="https://github.com/hilgrid/grrls-site/tree/main/party/team" target="_blank" rel="noopener">team folder directly on GitHub</a>.</p>
+    </div>
+
+    <!-- Gallery -->
+    <div id="gallery" class="gallery hidden"></div>
+
+    <div class="closer">
+      <div class="eyebrow">The bigger idea</div>
+      <h3>You just shipped to a shared repo.</h3>
+      <p>Every skill here is now a teammate for every other grrl. Read one, remix it, build on it. That's the loop. <a href="/party/content/where-next.html">Where to go from here →</a></p>
+    </div>
+  </div>
+
+  <script>
+    const REPO_OWNER = 'hilgrid';
+    const REPO_NAME = 'grrls-site';
+    const BRANCH = 'main';
+    const TEAM_PATH = 'party/team';
+
+    const API_CONTENTS = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${TEAM_PATH}?ref=${BRANCH}`;
+    const RAW_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${TEAM_PATH}`;
+    const TREE_BASE = `https://github.com/${REPO_OWNER}/${REPO_NAME}/tree/${BRANCH}/${TEAM_PATH}`;
+
+    function show(id) {
+      ['loading', 'empty', 'error', 'gallery', 'count-line'].forEach(i => {
+        const el = document.getElementById(i);
+        if (el) el.classList.toggle('hidden', i !== id && !(i === 'count-line' && id === 'gallery'));
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function initials(name) {
+      return String(name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
+    }
+
+    function linkLabel(url) {
+      if (!url) return '';
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes('linkedin')) return 'LinkedIn';
+        if (u.hostname.includes('github')) return 'GitHub';
+        if (u.hostname.includes('twitter') || u.hostname.includes('x.com')) return 'Twitter';
+        return u.hostname.replace(/^www\./, '');
+      } catch { return 'Link'; }
+    }
+
+    async function loadGallery() {
+      try {
+        const res = await fetch(API_CONTENTS, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) {
+          if (res.status === 404) return renderEmpty();
+          throw new Error(`GitHub API returned ${res.status}`);
+        }
+        const items = await res.json();
+        const folders = Array.isArray(items) ? items.filter(i => i.type === 'dir') : [];
+
+        if (folders.length === 0) return renderEmpty();
+
+        const profiles = await Promise.all(folders.map(async (folder) => {
+          const folderName = folder.name;
+          let profile = null;
+          try {
+            const p = await fetch(`${RAW_BASE}/${folderName}/profile.json`);
+            if (p.ok) profile = await p.json();
+          } catch {}
+          return {
+            folder: folderName,
+            name: (profile && profile.name) || folderName.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+            link: profile && profile.link,
+            github: profile && profile.github,
+            day1: profile && profile.day1,
+            day2: profile && profile.day2,
+            hasIdeas: !!(profile && profile.ideas),
+          };
+        }));
+
+        renderGallery(profiles);
+      } catch (e) {
+        console.error(e);
+        show('error');
+      }
+    }
+
+    function renderEmpty() {
+      show('empty');
+    }
+
+    function renderGallery(profiles) {
+      const gallery = document.getElementById('gallery');
+      gallery.innerHTML = profiles.map((p, i) => {
+        const tint = `tint-${i % 5}`;
+        const avatarSrc = p.github
+          ? `https://github.com/${encodeURIComponent(p.github)}.png?size=88`
+          : '';
+        const avatarHtml = avatarSrc
+          ? `<img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${escapeHtml(initials(p.name))}'}))">`
+          : escapeHtml(initials(p.name));
+
+        const subLinks = [];
+        if (p.link) subLinks.push(`<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener">${escapeHtml(linkLabel(p.link))}</a>`);
+        if (p.github) subLinks.push(`<a href="https://github.com/${encodeURIComponent(p.github)}" target="_blank" rel="noopener">@${escapeHtml(p.github)}</a>`);
+
+        const folderUrl = `${TREE_BASE}/${encodeURIComponent(p.folder)}`;
+        const fileUrl = (name) => `${TREE_BASE}/${encodeURIComponent(p.folder)}/${name}`;
+
+        const day1Html = p.day1 ? `
+          <div class="day-block">
+            <div class="day-label">Day 1 · The app</div>
+            ${p.day1.title ? `<div class="day-title">${escapeHtml(p.day1.title)}</div>` : ''}
+            ${p.day1.description ? `<div class="day-desc">${escapeHtml(p.day1.description)}</div>` : ''}
+            <div class="day-actions">
+              ${p.day1.url ? `<a class="chip chip-primary" href="${escapeHtml(p.day1.url)}" target="_blank" rel="noopener">Try the app ↗</a>` : ''}
+            </div>
+          </div>
+        ` : '';
+
+        const day2Actions = [];
+        if (p.day2 && p.day2.spec) day2Actions.push(`<a class="chip" href="${escapeHtml(fileUrl('day2-spec.md'))}" target="_blank" rel="noopener">Read the spec</a>`);
+        if (p.day2 && p.day2.skill) day2Actions.push(`<a class="chip" href="${escapeHtml(fileUrl('skill'))}" target="_blank" rel="noopener">Skill files</a>`);
+        if (p.hasIdeas) day2Actions.push(`<a class="chip" href="${escapeHtml(fileUrl('ideas.md'))}" target="_blank" rel="noopener">More ideas</a>`);
+
+        const requires = p.day2 && Array.isArray(p.day2.requires) && p.day2.requires.length
+          ? `<div class="requires"><strong>Requires:</strong> ${p.day2.requires.map(escapeHtml).join(', ')}</div>`
+          : '';
+
+        const day2Html = p.day2 ? `
+          <div class="day-block">
+            <div class="day-label">Day 2 · The skill</div>
+            ${p.day2.title ? `<div class="day-title">${escapeHtml(p.day2.title)}</div>` : ''}
+            ${p.day2.description ? `<div class="day-desc">${escapeHtml(p.day2.description)}</div>` : ''}
+            ${day2Actions.length ? `<div class="day-actions">${day2Actions.join('')}</div>` : ''}
+            ${requires}
+          </div>
+        ` : '';
+
+        const emptyBody = !day1Html && !day2Html
+          ? `<div class="day-block"><div class="day-desc">See their folder on <a href="${escapeHtml(folderUrl)}" target="_blank" rel="noopener">GitHub</a>.</div></div>`
+          : '';
+
+        return `
+          <div class="card ${tint}">
+            <div class="card-head">
+              <div class="avatar">${avatarHtml}</div>
+              <div>
+                <div class="name">${escapeHtml(p.name)}</div>
+                ${subLinks.length ? `<div class="name-sub">${subLinks.join(' · ')}</div>` : ''}
+              </div>
+            </div>
+            <div class="card-body">
+              ${day1Html}
+              ${day2Html}
+              ${emptyBody}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const count = document.getElementById('count-line');
+      count.innerHTML = `<strong>${profiles.length}</strong> ${profiles.length === 1 ? 'grrl' : 'grrls'} in the gallery`;
+      show('gallery');
+    }
+
+    loadGallery();
+  </script>
+</body>
+</html>
