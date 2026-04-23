@@ -665,7 +665,7 @@
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">This is the only file you have to write. It lives at <code>~/Desktop/briefing/CLAUDE.md</code>, and it answers three questions: <strong>who it's for</strong>, <strong>what a great run looks like</strong>, and <strong>what it must never do</strong>.</p>
+        <p class="step-desc">This fills in the empty <code>CLAUDE.md</code> Claude Code created for you in Step 1 — the file at <code>~/Desktop/briefing/CLAUDE.md</code>. It's a plain markdown file that tells the agent <strong>who it's for</strong>, <strong>what a great run looks like</strong>, and <strong>what it must never do</strong>. You won't open it yourself — fill in the fields below, then paste the generated prompt into Claude Code and it'll save the file for you.</p>
 
         <p class="step-desc" style="margin-bottom:16px;">Don't describe inputs and outputs — describe the <em>result you want</em>. If you can picture the ideal output clearly, the agent can work backwards to the data and format it needs.</p>
 
@@ -712,10 +712,10 @@ If a data source is unavailable, say so explicitly. Never fabricate</textarea>
           </div>
         </div>
 
-        <div class="prompt-group-label">Save this to ~/Desktop/briefing/CLAUDE.md</div>
+        <div class="prompt-group-label">Paste into Claude Code (same session as Step 1)</div>
         <div class="prompt" data-template="project">
           <div class="prompt-header">
-            <span class="prompt-label">Save to ~/Desktop/briefing/CLAUDE.md</span>
+            <span class="prompt-label">Paste into Claude Code</span>
             <button class="copy-btn">Copy</button>
           </div>
           <div class="prompt-body"></div>
@@ -855,7 +855,11 @@ If a data source is unavailable, say so explicitly. Never fabricate</textarea>
     const templates = {
       scaffold: `Create ~/Desktop/briefing/ with an empty CLAUDE.md inside. Show me the tree when you're done.`,
 
-      project: `# {{scope_title}}
+      project: `Save the following as ~/Desktop/briefing/CLAUDE.md, replacing anything that's already there. Then show me the file so I can confirm it saved.
+
+---
+
+# {{scope_title}}
 
 ## What this is
 {{scope}}
