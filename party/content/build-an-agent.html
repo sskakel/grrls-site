@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon-180.png">
-  <title>Let's build an agent together — Grrls in the Loop</title>
-  <meta name="description" content="Your first agent, step by step. A module from the Grrls in the Loop workshop.">
+  <title>Build a skill with Claude Code — Grrls in the Loop</title>
+  <meta name="description" content="Creating a morning briefing skill, step by step. A module from the Grrls in the Loop workshop.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,39 +73,43 @@
     p { font-size: 16px; margin-bottom: 16px; line-height: 1.6; }
     p:last-child { margin-bottom: 0; }
 
-    /* ---- What is an agent ---- */
-    .shift-grid {
-      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
-      margin: 28px 0;
+    /* ---- Concept frame ---- */
+    .concept-frame {
+      margin-bottom: 40px;
     }
-    @media (max-width: 600px) { .shift-grid { grid-template-columns: 1fr; } }
-    .shift-card {
-      background: var(--light-grey);
-      border-radius: 14px; padding: 18px 20px;
+    .concept-frame h2 {
+      font-size: 22px; font-weight: 700; letter-spacing: -0.01em;
+      margin-bottom: 10px;
     }
-    .shift-from {
-      font-size: 12px; font-weight: 600; color: var(--grey);
-      text-decoration: line-through; margin-bottom: 4px;
+    .concept-frame > p {
+      color: var(--grey); font-size: 16px; margin-bottom: 14px;
     }
-    .shift-arrow { font-size: 16px; color: var(--grey); margin-bottom: 4px; }
-    .shift-to {
-      font-size: 15px; font-weight: 700; color: var(--black); margin-bottom: 6px;
-    }
-    .shift-desc { font-size: 13px; color: var(--grey); line-height: 1.5; }
 
-    .example-briefing {
-      background: var(--black); color: var(--white);
-      border-radius: 16px; padding: 24px 28px; margin: 28px 0;
+    .compare-table {
+      width: 100%; border-collapse: collapse;
+      background: var(--light-grey); border-radius: 14px; overflow: hidden;
+      margin: 18px 0 8px; font-size: 14px;
     }
-    .example-briefing .ex-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--mint); margin-bottom: 10px;
+    .compare-table th, .compare-table td {
+      padding: 11px 16px; text-align: left;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      vertical-align: top;
     }
-    .example-briefing p {
-      font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.6; margin-bottom: 8px;
+    .compare-table th {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--grey);
+      background: rgba(0,0,0,0.03);
     }
-    .example-briefing p:last-child { margin-bottom: 0; }
-    .example-briefing strong { color: var(--white); }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td:first-child {
+      font-weight: 600; width: 30%; font-size: 13px; color: var(--black);
+    }
+    .compare-table tr.today td { background: var(--mint-light); }
+    .compare-table tr.today td:first-child { color: #2e7d58; }
+    @media (max-width: 600px) {
+      .compare-table th, .compare-table td { padding: 9px 10px; font-size: 12.5px; }
+      .compare-table td:first-child { width: 32%; }
+    }
 
     /* ---- Agenda ---- */
     .agenda {
@@ -185,23 +189,6 @@
     .fill-row input:focus,
     .fill-row textarea:focus { outline: none; border-color: #1c5b7a; }
 
-    /* ---- Alternative path (interview fallback) ---- */
-    details.alt-path {
-      background: var(--purple-light);
-      border-radius: 12px; padding: 14px 20px; margin: 18px 0;
-      border: 1px solid rgba(120, 80, 180, 0.15);
-    }
-    details.alt-path > summary {
-      list-style: none; cursor: pointer;
-      font-size: 14px; font-weight: 600; color: #5a3d8a;
-      user-select: none;
-    }
-    details.alt-path > summary::-webkit-details-marker { display: none; }
-    details.alt-path[open] > summary { margin-bottom: 12px; }
-    details.alt-path > p {
-      font-size: 14px; color: var(--black); margin-bottom: 12px;
-    }
-
     /* ---- Steps (collapsible) ---- */
     details.step {
       border-top: 1px solid var(--light-grey);
@@ -237,36 +224,6 @@
       font-size: 16px; color: var(--grey); margin-bottom: 28px; line-height: 1.6;
     }
 
-    /* ---- Activity ---- */
-    .activity {
-      background: var(--light-grey);
-      border-radius: 16px; padding: 22px 26px; margin-bottom: 20px;
-    }
-    .activity-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--grey); margin-bottom: 12px;
-    }
-    .activity p { font-size: 15px; margin-bottom: 10px; }
-    .activity a { color: var(--black); font-weight: 600; }
-    .activity code {
-      font-family: 'JetBrains Mono', monospace; font-size: 13px;
-      background: var(--white); padding: 2px 6px; border-radius: 4px;
-      border: 1px solid rgba(0,0,0,0.08);
-    }
-
-    /* ---- Folder tree ---- */
-    .folder-tree {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px; line-height: 1.8;
-      background: var(--black); color: var(--white);
-      padding: 18px 22px; border-radius: 10px;
-      margin: 8px 0 12px;
-      white-space: pre;
-      overflow-x: auto;
-    }
-    .folder-tree .fname { color: var(--mint); }
-    .folder-tree .fcomment { color: rgba(255,255,255,0.55); }
-
     /* ---- Debrief ---- */
     .debrief {
       background: var(--coral-light);
@@ -279,58 +236,45 @@
     .debrief p { font-size: 15px; color: var(--black); margin-bottom: 10px; }
     .debrief p:last-child { margin-bottom: 0; }
 
-    /* ---- Context lesson (between steps) ---- */
-    .lesson-section {
-      border-top: 1px solid var(--light-grey);
-      padding-top: 40px;
-      margin-top: 40px;
+    /* ---- Callouts ---- */
+    .callout {
+      border-radius: 10px; padding: 16px 20px; margin-top: 20px;
+      border-left: 4px solid var(--yellow);
+      background: var(--yellow-light);
     }
-    .lesson-section h2 {
-      font-size: 26px; font-weight: 700;
-      letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.2;
+    .callout.coral {
+      border-left-color: var(--coral);
+      background: var(--coral-light);
     }
-    .lesson-section > p.lead {
-      font-size: 16px; color: var(--grey); margin-bottom: 28px;
+    .callout-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #8a6f1c; margin-bottom: 6px;
     }
-    .why-card {
-      background: var(--black); color: var(--white);
-      border-radius: 16px; padding: 24px 28px; margin-bottom: 16px;
-    }
-    .why-card .why-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--mint); margin-bottom: 8px;
-    }
-    .why-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--white); }
-    .why-card p { font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.6; margin-bottom: 10px; }
-    .why-card p:last-child { margin-bottom: 0; }
-    .why-card p.tip {
-      background: rgba(168, 230, 206, 0.12);
-      border-left: 3px solid var(--mint);
-      padding: 10px 14px; border-radius: 6px;
-      color: rgba(255,255,255,0.9); margin-top: 14px;
-    }
-    .why-card p.tip strong { color: var(--mint); font-weight: 700; }
+    .callout.coral .callout-label { color: #b23a3a; }
+    .callout p { font-size: 14.5px; color: var(--black); margin: 0; line-height: 1.55; }
 
-    .context-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px;
+    /* ---- Three-up card grid (used for skill-creator list + iterate cards) ---- */
+    .card-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      margin: 6px 0 20px;
     }
-    @media (max-width: 560px) { .context-grid { grid-template-columns: 1fr; } }
-    .ctx-card {
-      background: var(--light-grey); border-radius: 14px; padding: 18px 20px;
+    .card-grid.two { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 700px) {
+      .card-grid, .card-grid.two { grid-template-columns: 1fr; }
+    }
+    .mini-card {
+      background: var(--light-grey); border-radius: 14px; padding: 16px 18px;
       border-left: 4px solid var(--blue);
     }
-    .ctx-card.project { border-left-color: var(--purple); }
-    .ctx-card .ctx-label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--grey); margin-bottom: 6px;
+    .mini-card.mint { border-left-color: var(--mint); }
+    .mini-card.yellow { border-left-color: var(--yellow); }
+    .mini-card.coral { border-left-color: var(--coral); }
+    .mini-card h4 {
+      font-size: 14.5px; font-weight: 700; margin-bottom: 6px; line-height: 1.3;
     }
-    .ctx-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
-    .ctx-card p { font-size: 13px; color: var(--grey); line-height: 1.5; margin-bottom: 8px; }
-    .ctx-card p:last-child { margin-bottom: 0; }
-    .ctx-card ul {
-      font-size: 13px; color: var(--black); margin: 6px 0 0 16px; padding: 0;
+    .mini-card p {
+      font-size: 13px; color: var(--grey); line-height: 1.5; margin: 0;
     }
-    .ctx-card ul li { margin-bottom: 4px; }
 
     /* ---- Prompt ---- */
     .prompt-group-label {
@@ -378,106 +322,43 @@
     }
     .milestone p { font-size: 15px; color: var(--black); margin: 0; }
 
-    /* ---- Divider between major sections ---- */
-    .section-divider {
-      border: none; border-top: 1px solid var(--light-grey);
-      margin: 48px 0 0;
+    /* ---- Evolution section ---- */
+    .lesson-section {
+      border-top: 1px solid var(--light-grey);
+      padding-top: 40px;
+      margin-top: 40px;
     }
-
-    /* ---- Evolution: skill → agent ---- */
-    .evolution-arrow {
-      text-align: center; color: var(--grey);
-      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; margin: 18px 0 14px;
+    .lesson-section h2 {
+      font-size: 26px; font-weight: 700;
+      letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.2;
     }
-    .evolution-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    .lesson-section > p.lead {
+      font-size: 16px; color: var(--grey); margin-bottom: 28px;
     }
-    @media (max-width: 700px) { .evolution-grid { grid-template-columns: 1fr; } }
-    .evo-card {
-      background: var(--light-grey); border-radius: 14px; padding: 18px 20px;
-      border-left: 4px solid var(--blue);
+    .why-card {
+      background: var(--black); color: var(--white);
+      border-radius: 16px; padding: 24px 28px; margin-bottom: 16px;
     }
-    .evo-card:nth-child(2) { border-left-color: var(--mint); }
-    .evo-card:nth-child(3) { border-left-color: var(--yellow); }
-    .evo-card .evo-label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--grey); margin-bottom: 6px;
+    .why-card .why-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--mint); margin-bottom: 8px;
     }
-    .evo-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
-    .evo-card p { font-size: 13px; color: var(--grey); line-height: 1.5; margin-bottom: 8px; }
-    .evo-card p:last-child { margin-bottom: 0; }
-    .evo-card p.ex {
-      font-size: 12.5px; color: var(--black);
-      background: rgba(0,0,0,0.035); padding: 8px 10px;
-      border-radius: 6px; margin-top: 10px; line-height: 1.5;
+    .why-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--white); }
+    .why-card p { font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.6; margin-bottom: 10px; }
+    .why-card p:last-child { margin-bottom: 0; }
+    .why-card p.tip {
+      background: rgba(168, 230, 206, 0.12);
+      border-left: 3px solid var(--mint);
+      padding: 10px 14px; border-radius: 6px;
+      color: rgba(255,255,255,0.9); margin-top: 14px;
     }
-    .evo-card p.ex em { color: var(--grey); font-style: normal; font-weight: 600; }
-
-    .compare-table {
-      width: 100%; border-collapse: collapse;
-      background: var(--light-grey); border-radius: 14px; overflow: hidden;
-      margin: 20px 0 8px; font-size: 14px;
-    }
-    .compare-table th, .compare-table td {
-      padding: 11px 16px; text-align: left;
-      border-bottom: 1px solid rgba(0,0,0,0.06);
-    }
-    .compare-table th {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--grey);
-      background: rgba(0,0,0,0.03);
-    }
-    .compare-table tr:last-child td { border-bottom: none; }
-    .compare-table td:first-child { font-weight: 600; width: 26%; font-size: 13px; color: var(--grey); }
-    .compare-table td.skill { background: var(--yellow-light); color: #6b561a; }
-    .compare-table td.agent { background: var(--mint-light); color: #2e7d58; font-weight: 500; }
-    @media (max-width: 560px) {
-      .compare-table th, .compare-table td { padding: 9px 12px; font-size: 12.5px; }
-    }
-
+    .why-card p.tip strong { color: var(--mint); font-weight: 700; }
     .why-card code.inline {
       background: rgba(255,255,255,0.12); padding: 2px 6px;
       border-radius: 4px; color: var(--white);
       font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
     }
 
-    /* ---- Success criteria / evals ---- */
-    .crit-list {
-      display: flex; flex-direction: column; gap: 10px;
-      margin: 8px 0;
-    }
-    .crit-card {
-      background: var(--light-grey); border-radius: 14px;
-      padding: 16px 20px 18px;
-      border-left: 4px solid var(--mint);
-    }
-    .crit-card.fuzzy { border-left-color: var(--coral); background: var(--coral-light); }
-    .crit-tag {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: #2e7d58; margin-bottom: 6px;
-    }
-    .crit-card.fuzzy .crit-tag { color: #b23a3a; }
-    .crit-text {
-      font-size: 15px; font-weight: 600; color: var(--black);
-      margin-bottom: 6px !important; line-height: 1.4;
-    }
-    .crit-why {
-      font-size: 13.5px; color: var(--grey); line-height: 1.55;
-      margin-bottom: 0 !important;
-    }
-    .crit-fix {
-      background: var(--mint-light);
-      border-left: 4px solid #2e7d58;
-      border-radius: 8px; padding: 16px 20px; margin-top: 14px;
-    }
-    .crit-fix-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #2e7d58; margin-bottom: 6px;
-    }
-    .crit-fix p { font-size: 14.5px; color: var(--black); margin: 0; line-height: 1.55; }
-
-    /* ---- Stages ladder (evolution) ---- */
     .stages { display: flex; flex-direction: column; margin-top: 12px; }
     .stage {
       background: var(--light-grey); border-radius: 16px;
@@ -528,182 +409,102 @@
     <a href="/party/content/" class="back-link">← Back to resources</a>
 
     <div class="eyebrow">Day 2 · Session</div>
-    <h1>Let's build an agent together</h1>
-    <p class="intro">Yesterday you described an app and watched it get built. Today we do the same thing — but the output isn't a webpage, it's a <strong>Skill</strong>: a markdown file you invoke by name from any Claude Code session. It's stage one of building a real agent — <a href="/party/content/build-an-agent-2.html" style="color:inherit;border-bottom:2px solid var(--yellow);">Part 2</a> gives it tools and autonomy.</p>
+    <h1>Build a skill with Claude Code</h1>
+    <p class="intro">A minute ago you made <em>"plan my day"</em> a standing instruction that works when you're at the keyboard, in your context folder. Now we build something different — a <strong>morning briefing</strong> that runs without you answering questions, packaged so it works from anywhere. You'll also meet the tool that makes building these easy: Claude's <strong>skill-creator</strong> skill.</p>
 
-    <!-- ==================== WHAT IS AN AGENT ==================== -->
-    <section>
-      <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:14px;">What's actually different about an agent?</h2>
-      <p style="color:var(--grey);font-size:16px;margin-bottom:20px;">Yesterday was chat. You typed, it replied, you copied the output and did the work yourself. Today we flip that.</p>
+    <!-- ==================== CONCEPT FRAME ==================== -->
+    <section class="concept-frame">
+      <h2>Wait — why not just add this to my CLAUDE.md?</h2>
+      <p>Good instinct. Here's what's different today.</p>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Triggered by</th>
+            <th>Runs where</th>
+            <th>Asks you questions?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><em>Plan my day</em><br><span style="font-weight:400;color:var(--grey);font-size:12px;">(last session)</span></td>
+            <td>You, in this folder</td>
+            <td>Project CLAUDE.md</td>
+            <td>Yes</td>
+          </tr>
+          <tr class="today">
+            <td>Morning briefing skill<br><span style="font-weight:400;color:#2e7d58;font-size:12px;">(today)</span></td>
+            <td>You, from any folder</td>
+            <td>Its own SKILL.md</td>
+            <td>No (by design)</td>
+          </tr>
+          <tr>
+            <td>Autonomous agent<br><span style="font-weight:400;color:var(--grey);font-size:12px;">(Part 2)</span></td>
+            <td>A schedule</td>
+            <td>Sub-agent + trigger</td>
+            <td>No (nobody's there)</td>
+          </tr>
+        </tbody>
+      </table>
 
-      <div class="shift-grid">
-        <div class="shift-card">
-          <div class="shift-from">Replies</div>
-          <div class="shift-arrow">↓</div>
-          <div class="shift-to">Actions</div>
-          <div class="shift-desc">It doesn't just describe what to do — it actually does it. Reads files, calls APIs, delivers output.</div>
-        </div>
-        <div class="shift-card">
-          <div class="shift-from">Stateless</div>
-          <div class="shift-arrow">↓</div>
-          <div class="shift-to">Context-aware</div>
-          <div class="shift-desc">It knows who you are and what you're working on because you set that up once.</div>
-        </div>
-        <div class="shift-card">
-          <div class="shift-from">One-shot</div>
-          <div class="shift-arrow">↓</div>
-          <div class="shift-to">Looped</div>
-          <div class="shift-desc">It keeps going until the goal is met — or it gets stuck and asks you.</div>
-        </div>
-      </div>
-
-      <div class="example-briefing">
-        <div class="ex-label">Our running example today</div>
-        <p>We're building a <strong>morning briefing agent</strong> — something that pulls from your calendar, messages, and weather, reasons over them, and delivers a one-screen summary before your day starts.</p>
-        <p>It's a good first agent because it touches all three shifts: it <strong>acts</strong> (pulls real data), it's <strong>context-aware</strong> (knows your priorities and preferences), and it <strong>loops</strong> on a schedule without you triggering it.</p>
+      <div class="debrief">
+        <div class="debrief-label">Why this matters</div>
+        <p>A Skill is about <strong>packaging</strong> — portable, named, reusable. Skills can be interactive or not. We're shaping this one to be <em>non-interactive</em> on purpose, because in the next session we're going to wrap it in a sub-agent that eventually runs on a schedule.</p>
       </div>
     </section>
-
-    <!-- ==================== AGENDA ==================== -->
-    <div class="agenda" style="margin-top:32px;">
-      <div class="agenda-label">What we'll do</div>
-      <ol class="agenda-list">
-        <li><a href="#step-1"><span class="n">1</span>Set up your workspace</a></li>
-        <li><a href="#step-2"><span class="n">2</span>Write your agent spec</a></li>
-        <li><a href="#step-3"><span class="n">3</span>Package it as a Skill</a></li>
-        <li><a href="#step-4"><span class="n">4</span>Run your Skill</a></li>
-      </ol>
-    </div>
 
     <!-- ==================== SCOPE INPUT ==================== -->
     <div class="scope-card">
       <div class="scope-label">Your agent's one job</div>
-      <p class="scope-hint">One sentence. What should this agent do for you? We've prefilled the morning briefing as our running example — edit it to make it yours.</p>
+      <p class="scope-hint">One sentence. What should this skill do for you? We've prefilled the morning briefing as our running example — edit it to make it yours.</p>
       <textarea id="scope-input">Give me a one-screen morning briefing every weekday so I can start my day without opening five apps.</textarea>
     </div>
 
-    <!-- ==================== STEP 1 ==================== -->
+    <!-- ==================== AGENDA ==================== -->
+    <div class="agenda">
+      <div class="agenda-label">What we'll do</div>
+      <ol class="agenda-list">
+        <li><a href="#step-1"><span class="n">1</span>Describe what a great briefing looks like for you</a></li>
+        <li><a href="#step-2"><span class="n">2</span>Meet the skill-creator skill &amp; build it together</a></li>
+        <li><a href="#step-3"><span class="n">3</span>Write test prompts and try it</a></li>
+        <li><a href="#step-4"><span class="n">4</span>Iterate on what didn't work</a></li>
+        <li><a href="#step-5"><span class="n">5</span>Ship it</a></li>
+      </ol>
+    </div>
+
+    <!-- ==================== STEP 1 — DESCRIBE ==================== -->
     <details class="step" id="step-1" open>
       <summary>
         <span class="step-num">1</span>
-        <h2>Set up your workspace</h2>
+        <h2>Describe what a great briefing looks like for you</h2>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">One folder for this agent. Don't create it yourself — let Claude do it. That's the whole point of having an agent.</p>
-
-        <p class="step-desc" style="margin-bottom:10px;">Open the <strong>Claude Code</strong> desktop app, start a new session, and paste this in:</p>
-
-        <div class="prompt" data-template="scaffold">
-          <div class="prompt-header">
-            <span class="prompt-label">Paste into Claude Code</span>
-            <button class="copy-btn">Copy</button>
-          </div>
-          <div class="prompt-body"></div>
-        </div>
-
-        <p class="step-desc" style="margin-top:20px;margin-bottom:10px;">You should end up with this shape:</p>
-        <div class="folder-tree">~/Desktop/<span class="fname">briefing/</span>
-└── <span class="fname">CLAUDE.md</span>  <span class="fcomment"># everything this agent needs to know</span></div>
-
-        <div class="debrief">
-          <div class="debrief-label">Why this shape — and why not nested</div>
-          <p>Claude Code reads any <code>CLAUDE.md</code> in your working directory (or any parent) at the start of a session. So the moment you open Claude Code inside <code>~/Desktop/briefing/</code>, it already knows what this agent is.</p>
-          <p>You <em>could</em> tuck this under <code>~/Desktop/claude/projects/briefing/</code> if you know you're going to build ten agents and want them all grouped. For a first one, flat is simpler. Claude Code doesn't care about the path — just that the <code>CLAUDE.md</code> is reachable.</p>
-        </div>
-      </div>
-    </details>
-
-
-    <!-- ==================== LESSON: SUCCESS CRITERIA ==================== -->
-    <section class="lesson-section">
-      <h2>What does "good" look like?</h2>
-      <p class="lead">Before you write the spec, know how you'll grade the output. Vague criteria get you vague output. This is your earliest brush with <strong>evals</strong> — the practice of measuring whether your agent is actually working.</p>
-
-      <div class="why-card">
-        <div class="why-label">The test</div>
-        <h3>If you can't describe what "working" looks like, you can't tell when it's broken.</h3>
-        <p>Every criterion should be specific enough that a stranger could read your agent's output and grade it. If words like <em>useful</em>, <em>relevant</em>, or <em>exciting</em> show up without a definition, you're going to get generic output — and no way to improve it.</p>
-      </div>
-
-      <p style="font-size:16px;color:var(--grey);margin-top:24px;margin-bottom:14px;">Here are three criteria for the morning briefing. Two work. One looks fine but hides behind a feeling.</p>
-
-      <div class="crit-list">
-        <div class="crit-card">
-          <div class="crit-tag">Good</div>
-          <p class="crit-text">I know how to dress based on the weather.</p>
-          <p class="crit-why">Testable. Either the briefing gave me enough to decide what to wear, or it didn't. No judgment call.</p>
-        </div>
-        <div class="crit-card">
-          <div class="crit-tag">Good</div>
-          <p class="crit-text">I know what workout I have coming up in the evening.</p>
-          <p class="crit-why">Testable. It's a specific piece of information — it's either in the output or it isn't.</p>
-        </div>
-        <div class="crit-card fuzzy">
-          <div class="crit-tag">Too fuzzy</div>
-          <p class="crit-text">I have one article I'm excited to read.</p>
-          <p class="crit-why">"Excited" means different things to different people — and to the same person on different days. What grade do you give if you skim the article and move on? There's no right answer, so there's no test. The agent can't optimize for a vibe.</p>
-        </div>
-      </div>
-
-      <div class="crit-fix">
-        <div class="crit-fix-label">Fix it — define the feeling</div>
-        <p>"Excited to read" becomes <strong>one article about tech, finance, or politics, under 10 minutes to read, published in the last 24 hours, that I haven't seen yet.</strong> Now a stranger could grade the briefing against that criterion — and so can you, every morning.</p>
-      </div>
-
-      <div class="milestone" style="margin-top:24px;">
-        <div class="milestone-label">The eval rule</div>
-        <p>Every criterion should pass this test: <em>could I teach someone else to grade my agent's output using only this sentence?</em> If no, tighten it until yes.</p>
-      </div>
-    </section>
-
-    <!-- ==================== STEP 2 (merged spec) ==================== -->
-    <details class="step" id="step-2" open>
-      <summary>
-        <span class="step-num">2</span>
-        <h2>Write your agent spec</h2>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </summary>
-      <div class="step-body">
-        <p class="step-desc">This fills in the empty <code>CLAUDE.md</code> Claude Code created for you in Step 1 — the file at <code>~/Desktop/briefing/CLAUDE.md</code>. It's a plain markdown file that tells the agent <strong>who it's for</strong>, <strong>what a great run looks like</strong>, and <strong>what it must never do</strong>. You won't open it yourself — fill in the fields below, then paste the generated prompt into Claude Code and it'll save the file for you.</p>
-
-        <p class="step-desc" style="margin-bottom:16px;">Don't describe inputs and outputs — describe the <em>result you want</em>. If you can picture the ideal output clearly, the agent can work backwards to the data and format it needs.</p>
-
-        <div class="fill-panel">
-          <div class="fill-label">About you</div>
-          <p class="fill-hint">So the output is shaped for you specifically. A few bullets is plenty.</p>
-          <div class="fill-row">
-            <label for="personal-role">What you do (role + what you work on)</label>
-            <input id="personal-role" type="text" value="product designer at Acme, working on our mobile app" />
-          </div>
-          <div class="fill-row">
-            <label for="personal-location">Location &amp; timezone</label>
-            <input id="personal-location" type="text" value="New York, EST" />
-          </div>
-          <div class="fill-row">
-            <label for="personal-tools">Tools you live in</label>
-            <input id="personal-tools" type="text" value="Slack, Linear, Figma, Google Calendar" />
-          </div>
-        </div>
+        <p class="step-desc">This is the only writing you have to do. The skill-creator will turn it into a real Skill for you in the next step. Describe the <em>result you want</em>, not the data sources — picture yourself reading the briefing and what it should tell you.</p>
 
         <div class="fill-panel">
           <div class="fill-label">The ideal outcome</div>
-          <p class="fill-hint">Describe what a <em>perfect</em> run of this agent looks like. Be concrete — format, sources, what you'd do with it. Skip the word "useful."</p>
+          <p class="fill-hint">Describe what a <em>perfect</em> run looks like. Concrete — format, length, what it tells you. Skip the word "useful."</p>
           <div class="fill-row">
             <label for="spec-outcome">What a great run produces</label>
-            <textarea id="spec-outcome" style="min-height:140px;">A one-screen summary I can read in 30 seconds before my day starts. Plain markdown, under 300 words, no greeting or signoff. It tells me what the weather's doing so I know how to dress, what's on my calendar today (including any prep I need), any messages from the last 12 hours that look urgent and haven't been replied to, and the one thing I should probably tackle first. Runs every weekday at 7:30am.</textarea>
+            <textarea id="spec-outcome" style="min-height:140px;">A one-screen summary I can read in 30 seconds before my day starts. Plain markdown, under 300 words, no greeting or signoff. It tells me what the weather's doing so I know how to dress, what's on my calendar today (including any prep I need), any messages from the last 12 hours that look urgent and haven't been replied to, and the one thing I should probably tackle first.</textarea>
           </div>
+        </div>
+
+        <div class="fill-panel">
+          <div class="fill-label">How I'll know it's working</div>
+          <p class="fill-hint">One per line. Each one should be specific enough that a stranger could read the output and grade it.</p>
           <div class="fill-row">
-            <label for="spec-done">How I'll know it's working (one per line)</label>
-            <textarea id="spec-done">I read it once and know what my day looks like
-I know how to dress based on the weather
+            <label for="spec-criteria">Success criteria</label>
+            <textarea id="spec-criteria">I know how to dress based on the weather
+I know what workout I have coming up in the evening
 I don't have to open Slack or Gmail to feel caught up</textarea>
           </div>
         </div>
 
         <div class="fill-panel">
           <div class="fill-label">Guardrails</div>
-          <p class="fill-hint">The single most important section. What data can it see but never surface? What should it never touch at all?</p>
+          <p class="fill-hint">The most important section. What should it never do?</p>
           <div class="fill-row">
             <label for="spec-guardrails">One per line</label>
             <textarea id="spec-guardrails">Never include contents from channels marked private or sensitive
@@ -712,97 +513,174 @@ If a data source is unavailable, say so explicitly. Never fabricate</textarea>
           </div>
         </div>
 
-        <div class="prompt-group-label">Paste into Claude Code (same session as Step 1)</div>
-        <div class="prompt" data-template="project">
+        <div class="prompt-group-label">Paste into Claude Code</div>
+        <div class="prompt" data-template="spec-file">
           <div class="prompt-header">
-            <span class="prompt-label">Paste into Claude Code</span>
+            <span class="prompt-label">Save your spec</span>
             <button class="copy-btn">Copy</button>
           </div>
           <div class="prompt-body"></div>
         </div>
 
-        <details class="alt-path">
-          <summary>Prefer to be interviewed by Claude instead? →</summary>
-          <p>If filling in fields isn't how you think, paste this into a new Claude chat. It'll ask you one or two questions at a time and write the spec at the end. Save what it gives you to the same CLAUDE.md path.</p>
-          <div class="prompt" data-template="spec-interview">
-            <div class="prompt-header">
-              <span class="prompt-label">Paste into Claude</span>
-              <button class="copy-btn">Copy</button>
-            </div>
-            <div class="prompt-body"></div>
-          </div>
-        </details>
-
-        <div class="debrief">
-          <div class="debrief-label">Why outcome-first beats inputs-and-outputs</div>
-          <p>If you lead with data sources and format specs, you end up designing a pipeline. If you lead with what the ideal run <em>looks like</em>, the agent (and you) can reason backwards to the inputs it actually needs. It also makes evals easy: a great outcome description <em>is</em> your eval.</p>
+        <div class="callout">
+          <div class="callout-label">Why not personal details?</div>
+          <p>You don't need to re-describe your role, timezone, or tools here — that's already in your <code>context/Me/</code> folder from the last session. The skill will pull from there automatically.</p>
         </div>
       </div>
     </details>
 
-    <!-- ==================== STEP 3 (package as skill) ==================== -->
+    <!-- ==================== STEP 2 — SKILL-CREATOR ==================== -->
+    <details class="step" id="step-2" open>
+      <summary>
+        <span class="step-num">2</span>
+        <h2>Meet the skill-creator skill</h2>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="step-body">
+        <p class="step-desc">Claude Code ships with a skill for making skills. Its job: interview you for whatever's missing, write the <code>SKILL.md</code> file, help you test it with realistic prompts, and iterate until it's good. Think of it as a colleague who's built a hundred of these.</p>
+
+        <div class="prompt-group-label">What it'll do for you</div>
+        <div class="card-grid">
+          <div class="mini-card">
+            <h4>Interview the gaps</h4>
+            <p>Reads your spec and asks only what's still unclear — usually trigger phrases and output edge cases.</p>
+          </div>
+          <div class="mini-card mint">
+            <h4>Write the SKILL.md</h4>
+            <p>Frontmatter with <code>name</code> and <code>description</code> (that's what makes it trigger), instructions in the body.</p>
+          </div>
+          <div class="mini-card yellow">
+            <h4>Test with you</h4>
+            <p>Runs the skill on realistic prompts, shows you the outputs, iterates until it passes.</p>
+          </div>
+        </div>
+
+        <div class="prompt-group-label">Paste into Claude Code</div>
+        <div class="prompt" data-template="skill-creator">
+          <div class="prompt-header">
+            <span class="prompt-label">Invoke skill-creator</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <div class="prompt-body"></div>
+        </div>
+
+        <div class="debrief">
+          <div class="debrief-label">Heads up</div>
+          <p>The skill-creator is going to ask you things. Answer in your <em>actual voice</em> — "uh, morning thing," "show me today," "what's up." Those real phrases are what go into the description, and the description is what makes the skill trigger when you ask for it later.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== STEP 3 — TEST PROMPTS ==================== -->
     <details class="step" id="step-3" open>
       <summary>
         <span class="step-num">3</span>
-        <h2>Package it as a Skill</h2>
+        <h2>Write test prompts and try it</h2>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">Your spec is the raw material. A <strong>Skill</strong> is the final form — one file Claude Code can invoke by name from any session. Three things make it a Skill:</p>
+        <p class="step-desc">A Skill lives or dies on whether Claude picks it up when you want it. The only way to know is to try phrasings you'd actually use. This is your earliest brush with <strong>evals</strong> — measuring whether the agent works before you trust it.</p>
 
-        <ul style="font-size:15px;color:var(--black);margin:0 0 24px 20px;line-height:1.7;">
-          <li><strong>The location</strong> — <code>~/.claude/skills/briefing/SKILL.md</code></li>
-          <li><strong>The frontmatter</strong> — a <code>name</code> and <code>description</code> so Claude knows when to invoke it</li>
-          <li><strong>The body</strong> — your spec, rewritten as instructions Claude follows when invoked</li>
-        </ul>
+        <div class="fill-panel">
+          <div class="fill-label">Three ways you'd ask for this</div>
+          <p class="fill-hint">Use your actual voice. Typos, lowercase, shorthand — all fine. These become your test cases.</p>
+          <div class="fill-row">
+            <label for="test-phrase-1">Phrasing 1</label>
+            <input id="test-phrase-1" type="text" value="run my morning briefing" />
+          </div>
+          <div class="fill-row">
+            <label for="test-phrase-2">Phrasing 2</label>
+            <input id="test-phrase-2" type="text" value="what's today looking like" />
+          </div>
+          <div class="fill-row">
+            <label for="test-phrase-3">Phrasing 3</label>
+            <input id="test-phrase-3" type="text" value="ok give me the rundown" />
+          </div>
+        </div>
 
-        <p class="step-desc" style="margin-bottom:10px;">Ask Claude Code to do the conversion for you — same conversation, your context is already loaded.</p>
-
-        <div class="prompt-group-label">Paste into Claude Code (inside your briefing folder)</div>
-        <div class="prompt" data-template="build">
+        <div class="prompt-group-label">Hand these to skill-creator</div>
+        <div class="prompt" data-template="test-prompts">
           <div class="prompt-header">
-            <span class="prompt-label">Paste into Claude Code</span>
+            <span class="prompt-label">Test the skill</span>
             <button class="copy-btn">Copy</button>
           </div>
           <div class="prompt-body"></div>
         </div>
 
-        <div class="debrief">
-          <div class="debrief-label">What Claude is doing</div>
-          <p>It's reading your spec, writing a new <code>SKILL.md</code> with YAML frontmatter (a <code>name</code> and <code>description</code> so Claude knows when to invoke it), and rewriting your spec into second-person instructions. If you want to see what it produced, open <code>~/.claude/skills/briefing/SKILL.md</code>.</p>
+        <div class="callout coral">
+          <div class="callout-label">Expect this</div>
+          <p>The first pass will probably miss something — the description doesn't match one of your phrasings, or the output is too long, or it skipped a guardrail. That's the point of testing. The skill-creator will help you fix it in the next step.</p>
         </div>
       </div>
     </details>
 
-    <!-- ==================== STEP 4 (run it) ==================== -->
+    <!-- ==================== STEP 4 — ITERATE ==================== -->
     <details class="step" id="step-4" open>
       <summary>
         <span class="step-num">4</span>
-        <h2>Run your Skill</h2>
+        <h2>Iterate on what didn't work</h2>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="step-body">
-        <p class="step-desc">Your agent exists. Time to use it.</p>
+        <p class="step-desc">You don't need to open the <code>SKILL.md</code> file yourself. Tell the skill-creator what you want different and it'll rewrite.</p>
+
+        <div class="prompt-group-label">Common things to adjust</div>
+        <div class="card-grid two">
+          <div class="mini-card coral">
+            <h4>It didn't trigger on one of my phrasings</h4>
+            <p>The description is too narrow. Tell the skill-creator which phrasing failed and ask it to widen the description.</p>
+          </div>
+          <div class="mini-card yellow">
+            <h4>The output missed a criterion</h4>
+            <p>The instructions are too vague. Tell it which criterion wasn't met and paste what the skill actually produced.</p>
+          </div>
+        </div>
+
+        <div class="prompt-group-label">Tell the skill-creator</div>
+        <div class="prompt" data-template="iterate">
+          <div class="prompt-header">
+            <span class="prompt-label">Iteration template</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <div class="prompt-body"></div>
+        </div>
+
+        <div class="milestone">
+          <div class="milestone-label">Keep going</div>
+          <p>Repeat this loop — tweak, rerun, check — until all three test prompts produce a briefing you'd actually start your day with.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- ==================== STEP 5 — SHIP IT ==================== -->
+    <details class="step" id="step-5" open>
+      <summary>
+        <span class="step-num">5</span>
+        <h2>Ship it</h2>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="step-body">
+        <p class="step-desc">Your Skill exists. Time to prove it works outside this conversation.</p>
 
         <ol style="font-size:15px;color:var(--black);margin:0 0 20px 20px;line-height:1.8;">
-          <li><strong>Quit Claude Code and reopen it</strong>, then start a new conversation — that's how it picks up the new Skill file.</li>
-          <li><strong>Open any session</strong> — doesn't have to be inside the briefing folder. Skills load globally.</li>
-          <li><strong>Ask for it by name.</strong> Try <em>"run my morning briefing,"</em> <em>"give me today's briefing,"</em> or whatever phrasing feels natural.</li>
+          <li><strong>Quit and reopen Claude Code.</strong> That's how it picks up the new Skill file.</li>
+          <li><strong>Open any session — doesn't have to be in your context folder.</strong> Skills work from anywhere.</li>
+          <li><strong>Ask for it by name.</strong> Try one of your test phrasings.</li>
         </ol>
 
         <div class="debrief">
-          <div class="debrief-label">How Claude knows to run it</div>
-          <p>Claude matches your phrasing against the Skill's <code>description</code>. That's why the description should include the words you'd actually say — "morning briefing," "daily summary," "what's happening today." If Claude doesn't pick it up, edit the description in <code>~/.claude/skills/briefing/SKILL.md</code> to be more specific about when it's relevant.</p>
+          <div class="debrief-label">If it doesn't trigger</div>
+          <p>The fix is in the description — edit <code>context/Admin/skills/briefing/SKILL.md</code> and widen the phrasings, or ask the skill-creator to do it for you. This is the same iteration loop from Step 4, just on a real session instead of a test run.</p>
         </div>
 
         <div class="milestone">
           <div class="milestone-label">You're done when</div>
-          <p>You open a fresh Claude Code session, ask for your briefing by name, and get back exactly what your ideal outcome described. If the output misses the mark, the fix is in the spec — tighten it and repackage.</p>
+          <p>You open a fresh Claude Code session, ask for your briefing in your own words, and get back something that passes your success criteria. In the next session we give it real tools and put it on a schedule.</p>
         </div>
       </div>
     </details>
 
-    <!-- ==================== EVOLUTION: SKILL → SUB-AGENT → AUTONOMOUS ==================== -->
+    <!-- ==================== EVOLUTION LADDER ==================== -->
     <section class="lesson-section">
       <h2>Where to take this next</h2>
       <p class="lead">Today you built stage one. Here's the full ladder from Skill → Sub-agent → fully autonomous agent. <a href="/party/content/build-an-agent-2.html" style="color:var(--black);border-bottom:2px solid var(--mint);">Part 2</a> picks up at stage two and carries through stage three.</p>
@@ -818,7 +696,7 @@ If a data source is unavailable, say so explicitly. Never fabricate</textarea>
         <div class="stage stage-1">
           <div class="stage-meta"><span class="stage-num">1</span><span class="stage-tag">Today</span></div>
           <h3>Skill</h3>
-          <div class="stage-file">~/.claude/skills/briefing/SKILL.md</div>
+          <div class="stage-file">~/Desktop/context/Admin/skills/briefing/SKILL.md</div>
           <p class="stage-desc">Instructions + judgment in one markdown file. You invoke it by name in any Claude Code session.</p>
         </div>
 
@@ -853,66 +731,45 @@ If a data source is unavailable, say so explicitly. Never fabricate</textarea>
 
   <script>
     const templates = {
-      scaffold: `Create ~/Desktop/briefing/ with an empty CLAUDE.md inside. Show me the tree when you're done.`,
+      "spec-file": `Create a file at ~/Desktop/context/Admin/briefing-spec.md with the following content. This is scratch paper for the skill we're about to build together — it isn't the Skill itself.
 
-      project: `Save the following as ~/Desktop/briefing/CLAUDE.md, replacing anything that's already there. Then show me the file so I can confirm it saved.
+# Morning briefing — spec
 
----
-
-# {{scope_title}}
-
-## What this is
-{{scope}}
-
-## About me
-- I'm a {{role}}.
-- I live in {{location}}. Default to my timezone for anything time-sensitive.
-- I live in {{tools}}.
-- I prefer terse over thorough. Bullets > paragraphs. Skip the preamble.
-
-## The ideal outcome
+## Ideal outcome
 {{outcome}}
 
 ## How I'll know it's working
-{{done_list}}
+{{criteria_list}}
 
 ## Guardrails
 {{guardrails_list}}`,
 
-      "spec-interview": `You are helping me design an agent. Your job is to interview me — one or two questions at a time — and then write a spec I can hand to Claude Code to build.
+      "skill-creator": `Use the skill-creator skill. I want to build a morning briefing skill.
 
-Don't ask technical questions. Don't mention APIs or infrastructure. My job is to describe what I want; your job is to translate that into something buildable.
+The spec is at ~/Desktop/context/Admin/briefing-spec.md. My personal context is in ~/Desktop/context/Me/ — read that for role, timezone, and tools so the briefing is shaped for me.
 
-My agent's one job: {{scope}}
+Save the final skill at ~/Desktop/context/Admin/skills/briefing/SKILL.md.
 
-Here's how to run the conversation:
+Before you write anything, interview me on anything missing from the spec — especially the trigger phrases I'd actually say when I want this to run, and how to handle cases where a data source isn't available. Ask one or two questions at a time.`,
 
-1. Ask me about what this agent needs to know to do its job well. What information should it pull in? From where?
-2. Ask me what the output should look like — format, length, where it lands, tone.
-3. Ask me when and how it runs — on a schedule, when I trigger it, or both.
-4. Ask me what it should never do — data it can see but shouldn't surface, and data it should never touch at all.
-5. Ask me how I'll know v1 is working. What would I check on day one?
+      "test-prompts": `Here are three prompts I'd realistically use to trigger this skill:
 
-Rules:
-- One or two questions at a time — never a big list.
-- If I'm vague, ask one follow-up to make it concrete.
-- Don't suggest features I didn't ask for.
-- When you have enough, stop asking and write the spec using these sections: Goal, Inputs, Outputs, When it runs, Guardrails, What "working" looks like, Out of scope for v1.
+1. {{phrase_1}}
+2. {{phrase_2}}
+3. {{phrase_3}}
 
-Start by confirming what you understand my agent to do, then ask your first question.`,
+Run each one in a fresh session. For each, tell me: did the skill trigger? Did the output pass my success criteria from the spec? If anything failed, show me exactly what went wrong.`,
 
-      build: `Turn the spec at ~/Desktop/briefing/CLAUDE.md into a Claude Skill at ~/.claude/skills/briefing/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
+      "iterate": `Here's what I want different:
+
+- {{thing_1}}
+- {{thing_2}}
+
+Update the skill and rerun the three test prompts.`
     };
-
-    const PLACEHOLDER_SCOPE = '[your agent\u2019s one job]';
-    const DEFAULT_TITLE = 'My Agent';
 
     function escapeHtml(s) {
       return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function titleCase(s) {
-      return s.trim().replace(/\.$/, '').split(/\s+/).slice(0, 5).join(' ');
     }
 
     function val(id) {
@@ -945,32 +802,19 @@ Start by confirming what you understand my agent to do, then ask your first ques
       const tpl = templates[key];
       const body = promptEl.querySelector('.prompt-body');
 
-      const scopeHas = ctx.scope.trim().length > 0;
-      const scopeSpan = fillSpan(ctx.scope, PLACEHOLDER_SCOPE);
-      const titleSpan = scopeHas
-        ? `<span class="filled">${escapeHtml(titleCase(ctx.scope))}</span>`
-        : `<span class="placeholder">${escapeHtml(DEFAULT_TITLE)}</span>`;
-
-      const personalVars = {
-        role: fillSpan(ctx.role, '[role + what you work on]'),
-        location: fillSpan(ctx.location, '[city, timezone]'),
-        tools: fillSpan(ctx.tools, '[your tools]'),
-      };
-
-      const projectVars = {
+      const vars = {
         outcome: fillSpan(ctx.outcome, '[describe what a perfect run looks like]'),
-        done_list: fillBulletBlock(ctx.done, '[at least one concrete working criterion]'),
+        criteria_list: fillBulletBlock(ctx.criteria, '[at least one concrete success criterion]'),
         guardrails_list: fillBulletBlock(ctx.guardrails, '[at least one guardrail]'),
+        phrase_1: fillSpan(ctx.phrase1, '[how you\u2019d actually ask — phrasing 1]'),
+        phrase_2: fillSpan(ctx.phrase2, '[phrasing 2]'),
+        phrase_3: fillSpan(ctx.phrase3, '[phrasing 3]'),
+        thing_1: `<span class="placeholder">${escapeHtml('[first thing to change]')}</span>`,
+        thing_2: `<span class="placeholder">${escapeHtml('[second thing to change]')}</span>`,
       };
 
       let html = escapeHtml(tpl);
-      html = html.replace(/\{\{scope\}\}/g, scopeSpan);
-      html = html.replace(/\{\{scope_title\}\}/g, titleSpan);
-
-      Object.entries(personalVars).forEach(([k, v]) => {
-        html = html.replace(new RegExp('\\{\\{' + k + '\\}\\}', 'g'), v);
-      });
-      Object.entries(projectVars).forEach(([k, v]) => {
+      Object.entries(vars).forEach(([k, v]) => {
         html = html.replace(new RegExp('\\{\\{' + k + '\\}\\}', 'g'), v);
       });
 
@@ -979,13 +823,12 @@ Start by confirming what you understand my agent to do, then ask your first ques
 
     function renderAll() {
       const ctx = {
-        scope: val('scope-input'),
-        role: val('personal-role'),
-        location: val('personal-location'),
-        tools: val('personal-tools'),
         outcome: val('spec-outcome'),
-        done: val('spec-done'),
+        criteria: val('spec-criteria'),
         guardrails: val('spec-guardrails'),
+        phrase1: val('test-phrase-1'),
+        phrase2: val('test-phrase-2'),
+        phrase3: val('test-phrase-3'),
       };
       document.querySelectorAll('.prompt[data-template]').forEach(p => renderPrompt(p, ctx));
     }
@@ -1011,14 +854,14 @@ Start by confirming what you understand my agent to do, then ask your first ques
 
     const FIELD_IDS = [
       'scope-input',
-      'personal-role', 'personal-location', 'personal-tools',
-      'spec-outcome', 'spec-done', 'spec-guardrails'
+      'spec-outcome', 'spec-criteria', 'spec-guardrails',
+      'test-phrase-1', 'test-phrase-2', 'test-phrase-3'
     ];
 
     FIELD_IDS.forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
-      const storageKey = 'agent-' + id;
+      const storageKey = 'skill-' + id;
       const saved = sessionStorage.getItem(storageKey);
       if (saved !== null) el.value = saved;
       el.addEventListener('input', () => {
