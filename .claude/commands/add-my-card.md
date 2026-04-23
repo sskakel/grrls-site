@@ -128,13 +128,39 @@ Keep it concise. One or two ideas is the norm — don't pad.
 
 Copy their skill files in as-is. Don't modify or reformat.
 
-# Step 5 — Stop here
+# Step 5 — Show them their card preview
 
-Once the files are written, STOP. Do not commit or push. Tell the attendee:
+Once the files are written, show the attendee a preview of how their card will read in the gallery. This is their chance to eyeball it before pushing. Render it inline in the terminal like this:
 
-> Your files are ready. Next, in your workshop guide, follow Step 5 to commit and push them to the gallery.
+```
+┌──────────────────────────────────────────────┐
+│  Here's your card preview:                    │
+└──────────────────────────────────────────────┘
 
-The attendee is going to do the commit and push as a separate, deliberate step — that's part of the lesson. Don't skip ahead for them.
+  <Full Name>
+  <LinkedIn URL, if provided>
+  <GitHub handle, if provided>
+
+  Day 1 · <Day 1 title>
+  <Day 1 description>
+  → <Day 1 URL>
+
+  Day 2 · <Day 2 title>
+  <Day 2 description>
+  Requires: <requires list, comma-separated>
+  📄 Spec included
+  <💡 Other ideas included — if ideas.md was created>
+```
+
+Keep it plain text, no fancy formatting. The goal is "does the information on my card look right?" — not a pixel-perfect mock of the HTML.
+
+# Step 6 — Stop here
+
+After the preview, STOP. Do not commit or push. Tell the attendee:
+
+> If the preview looks right, head back to your workshop guide and follow Step 5 to commit and push. If something's off, tell me what to change.
+
+The attendee is going to do the commit and push as a separate, deliberate step — that's part of the lesson. Don't skip ahead for them. If they ask you to fix something, update the files and re-print the preview.
 
 # Tone
 
