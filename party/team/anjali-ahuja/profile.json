@@ -1,0 +1,17 @@
+{
+  "name": "Anjali Ahuja",
+  "link": "https://www.linkedin.com/in/anjaliahuja/",
+  "day1": {
+    "title": "Roadmap Reviewer",
+    "url": "https://roadmap-muse-84.lovable.app",
+    "description": "A team can collaborate on a roadmap"
+  },
+  "day2": {
+    "title": "Day Planner",
+    "description": "Plans my day by connecting to my calendar and gmail",
+    "spec": true,
+    "skill": false,
+    "requires": ["gmail", "calendar"]
+  },
+  "ideas": true
+}
