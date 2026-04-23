@@ -1,0 +1,17 @@
+{
+  "name": "Bethel Kidane",
+  "link": "https://www.linkedin.com/in/bethelkidane/",
+  "github": "bkidane",
+  "day1": {
+    "title": "Move fast. Keep them in the loop anyway",
+    "description": "Type a thought or paste meeting notes — AI sorts each piece into Now, Next, Blocked, or FYI, and generates a digest when you're ready to share."
+  },
+  "day2": {
+    "title": "Monday Standup + Performance Review Planner",
+    "description": "Every Monday, drafts my Slack update of priorities, wins, and flags — then saves and categorizes those wins for my performance self-reflection.",
+    "spec": true,
+    "skill": false,
+    "requires": ["calendar", "slack", "files"]
+  },
+  "ideas": false
+}
