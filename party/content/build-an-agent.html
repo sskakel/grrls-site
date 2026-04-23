@@ -70,6 +70,159 @@
 
     .intro { font-size: 18px; color: var(--grey); margin-bottom: 40px; line-height: 1.6; }
 
+    /* ---- Takeaways carousel ---- */
+    .carousel {
+      margin: 0 0 48px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--mint-light);
+    }
+    .carousel-viewport { overflow: hidden; }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .carousel-slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      padding: 40px 44px 32px;
+    }
+    .slide-num {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 14px;
+    }
+    .slide-title {
+      font-size: 24px; font-weight: 700; letter-spacing: -0.015em;
+      line-height: 1.2; margin-bottom: 18px;
+    }
+    .slide-body {
+      font-size: 14px; color: var(--grey); line-height: 1.55; margin-top: 18px;
+    }
+
+    /* Slide 1 — folder tree */
+    .folder-tree {
+      background: var(--white); border-radius: 12px; padding: 18px 22px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px;
+      line-height: 1.9; color: var(--black);
+      white-space: pre; overflow-x: auto;
+    }
+    .folder-tree .folder { color: var(--black); font-weight: 700; }
+    .folder-tree .primary { color: #2e7d58; font-weight: 600; }
+    .folder-tree .muted { color: var(--grey); }
+    .folder-tree .indent { color: rgba(0,0,0,0.2); }
+
+    /* Slide 2 — markdown mockup */
+    .md-mock {
+      background: var(--white); border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .md-filename {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      color: var(--grey); background: rgba(0,0,0,0.03);
+      padding: 8px 14px; border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .md-body {
+      font-family: 'JetBrains Mono', monospace; font-size: 13px;
+      line-height: 1.65; padding: 14px 18px; white-space: pre-wrap;
+    }
+    .md-body .frontmatter-rule { color: var(--grey); }
+    .md-body .key { color: #1c5b7a; font-weight: 600; }
+    .md-body .val { color: var(--black); }
+    .md-body .heading { color: var(--black); font-weight: 700; }
+    .md-body .prose { color: var(--grey); }
+
+    /* Slide 3 — description spotlight */
+    .spotlight {
+      background: var(--white); border-radius: 12px; padding: 18px 20px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px;
+      line-height: 1.7; white-space: pre-wrap;
+    }
+    .spotlight .dim { color: rgba(0,0,0,0.35); }
+    .spotlight .hit {
+      background: var(--yellow-light); padding: 2px 6px; border-radius: 4px;
+      color: var(--black); font-weight: 500;
+    }
+    .spotlight-caption {
+      margin-top: 12px; font-size: 12px; color: var(--grey);
+      font-family: 'Inter', sans-serif;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .spotlight-caption::before {
+      content: "↑"; font-size: 14px; color: #8a6f1c; font-weight: 700;
+    }
+
+    /* Slide 4 — pinned vs portable */
+    .portable-compare {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .portable-col {
+      background: var(--white); border-radius: 12px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .portable-col .col-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 2px;
+    }
+    .portable-col.pinned .col-tag { color: #b23a3a; }
+    .portable-col.portable .col-tag { color: #2e7d58; }
+    .portable-col h4 { font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .portable-col p { font-size: 13px; color: var(--grey); line-height: 1.5; margin: 0; }
+    @media (max-width: 600px) {
+      .portable-compare { grid-template-columns: 1fr; }
+    }
+
+    /* Slide 5 — you-to-claude handoff */
+    .handoff {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px;
+      align-items: stretch;
+    }
+    .handoff-box {
+      background: var(--white); border-radius: 12px; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .handoff-who {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey);
+    }
+    .handoff-what { font-size: 14px; font-weight: 600; line-height: 1.4; }
+    .handoff-arrow {
+      align-self: center; color: var(--grey); font-weight: 700; font-size: 18px;
+    }
+    @media (max-width: 600px) {
+      .handoff { grid-template-columns: 1fr; }
+      .handoff-arrow { transform: rotate(90deg); }
+    }
+
+    .carousel-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; background: rgba(0,0,0,0.04);
+    }
+    .carousel-nav {
+      background: var(--white); border: 1px solid rgba(0,0,0,0.1);
+      color: var(--black); border-radius: 50%;
+      width: 36px; height: 36px; font-size: 16px;
+      font-family: inherit; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s ease; padding: 0;
+    }
+    .carousel-nav:hover:not(:disabled) {
+      background: var(--black); color: var(--white); border-color: var(--black);
+    }
+    .carousel-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+    .carousel-dots { display: flex; gap: 10px; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(0,0,0,0.2); border: none; padding: 0;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .dot.active { background: var(--black); transform: scale(1.3); }
+    .dot:hover:not(.active) { background: rgba(0,0,0,0.4); }
+
+    @media (max-width: 600px) {
+      .carousel-slide { padding: 32px 24px 24px; }
+      .slide-title { font-size: 20px; }
+    }
+
     p { font-size: 16px; margin-bottom: 16px; line-height: 1.6; }
     p:last-child { margin-bottom: 0; }
 
@@ -412,6 +565,103 @@
     <h1>Build a skill with Claude Code</h1>
     <p class="intro">A minute ago you made <em>"plan my day"</em> a standing instruction that works when you're at the keyboard, in your context folder. Now we build something different — a <strong>morning briefing</strong> that runs without you answering questions, packaged so it works from anywhere. You'll also meet the tool that makes building these easy: Claude's <strong>skill-creator</strong> skill.</p>
 
+    <!-- ==================== TAKEAWAYS CAROUSEL ==================== -->
+    <div class="carousel" data-carousel role="region" aria-label="Key takeaways">
+      <div class="carousel-viewport">
+        <div class="carousel-track" data-carousel-track>
+
+          <div class="carousel-slide">
+            <div class="slide-num">1 of 5</div>
+            <h3 class="slide-title">A Skill is a packaged task</h3>
+            <div class="folder-tree"><span class="folder">📁 briefing/</span>
+<span class="indent">├─</span> <span class="primary">SKILL.md</span>  <span class="muted">← the instructions</span>
+<span class="indent">├─</span> examples/  <span class="muted">← sample outputs</span>
+<span class="indent">└─</span> fetch_weather.py  <span class="muted">← optional scripts</span></div>
+            <p class="slide-body">A Skill is a folder. It holds instructions, examples, and optional scripts — everything Claude needs to do one repeatable job well. You invoke it by name and Claude loads the folder.</p>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="slide-num">2 of 5</div>
+            <h3 class="slide-title">It's just a markdown file</h3>
+            <div class="md-mock">
+              <div class="md-filename">SKILL.md</div>
+              <div class="md-body"><span class="frontmatter-rule">---</span>
+<span class="key">name:</span> <span class="val">morning-briefing</span>
+<span class="key">description:</span> <span class="val">Generate a one-screen daily briefing with weather, calendar, and urgent messages</span>
+<span class="frontmatter-rule">---</span>
+
+<span class="heading"># Morning briefing</span>
+
+<span class="prose">When the user asks for their briefing, pull from their context folder and produce a 300-word summary...</span></div>
+            </div>
+            <p class="slide-body">No code. A short header with a name and description, then plain-English instructions. If you can write a clear recipe, you can write a SKILL.md.</p>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="slide-num">3 of 5</div>
+            <h3 class="slide-title">The description is everything</h3>
+            <div class="spotlight"><span class="dim">---
+name: morning-briefing</span>
+<span class="hit">description: Generate a one-screen daily briefing — use when the user asks for "my briefing", "the rundown", "what's today looking like"</span>
+<span class="dim">---
+
+# Morning briefing
+...the rest loads only when Claude decides to use this skill.</span>
+              <div class="spotlight-caption">Claude reads only this line to decide whether to fire the skill.</div>
+            </div>
+            <p class="slide-body">Skills use <em>progressive disclosure</em> — Claude scans every skill's description first and only loads the full instructions if the description matches. That's why your description has to include the phrasings you'd actually use.</p>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="slide-num">4 of 5</div>
+            <h3 class="slide-title">Works from anywhere</h3>
+            <div class="portable-compare">
+              <div class="portable-col pinned">
+                <span class="col-tag">CLAUDE.md</span>
+                <h4>Pinned to one folder</h4>
+                <p>Only works when you're in the folder it lives in. Leave, and it's gone.</p>
+              </div>
+              <div class="portable-col portable">
+                <span class="col-tag">Skill</span>
+                <h4>Travels with you</h4>
+                <p>Any session, any folder — just ask for it by name. Portable across Claude Code, Desktop, and the API.</p>
+              </div>
+            </div>
+            <p class="slide-body">This is the real reason to package something as a Skill. Yesterday's "plan my day" instruction only fires in your context folder. A Skill goes wherever you do.</p>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="slide-num">5 of 5</div>
+            <h3 class="slide-title">Claude builds Claude's tools</h3>
+            <div class="handoff">
+              <div class="handoff-box">
+                <span class="handoff-who">You</span>
+                <span class="handoff-what">Describe what a great briefing looks like, in plain English.</span>
+              </div>
+              <span class="handoff-arrow">→</span>
+              <div class="handoff-box">
+                <span class="handoff-who">skill-creator</span>
+                <span class="handoff-what">Interviews the gaps, writes the SKILL.md, and tests it with you.</span>
+              </div>
+            </div>
+            <p class="slide-body">You don't hand-write the file. Claude ships with a <strong>skill-creator</strong> skill — a colleague who's built a hundred of these. You describe; it builds and iterates.</p>
+          </div>
+
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-nav" data-carousel-prev aria-label="Previous takeaway" type="button">←</button>
+        <div class="carousel-dots" role="tablist">
+          <button class="dot" data-carousel-dot aria-label="Takeaway 1" type="button"></button>
+          <button class="dot" data-carousel-dot aria-label="Takeaway 2" type="button"></button>
+          <button class="dot" data-carousel-dot aria-label="Takeaway 3" type="button"></button>
+          <button class="dot" data-carousel-dot aria-label="Takeaway 4" type="button"></button>
+          <button class="dot" data-carousel-dot aria-label="Takeaway 5" type="button"></button>
+        </div>
+        <button class="carousel-nav" data-carousel-next aria-label="Next takeaway" type="button">→</button>
+      </div>
+    </div>
+
     <!-- ==================== CONCEPT FRAME ==================== -->
     <section class="concept-frame">
       <h2>Wait — why not just add this to my CLAUDE.md?</h2>
@@ -439,9 +689,9 @@
             <td>No (by design)</td>
           </tr>
           <tr>
-            <td>Autonomous agent<br><span style="font-weight:400;color:var(--grey);font-size:12px;">(Part 2)</span></td>
+            <td>Scheduled routine<br><span style="font-weight:400;color:var(--grey);font-size:12px;">(Part 2)</span></td>
             <td>A schedule</td>
-            <td>Sub-agent + trigger</td>
+            <td>Anthropic's cloud</td>
             <td>No (nobody's there)</td>
           </tr>
         </tbody>
@@ -449,7 +699,7 @@
 
       <div class="debrief">
         <div class="debrief-label">Why this matters</div>
-        <p>A Skill is about <strong>packaging</strong> — portable, named, reusable. Skills can be interactive or not. We're shaping this one to be <em>non-interactive</em> on purpose, because in the next session we're going to wrap it in a sub-agent that eventually runs on a schedule.</p>
+        <p>A Skill is about <strong>packaging</strong> — portable, named, reusable. Skills can be interactive or not. We're shaping this one to be <em>non-interactive at runtime</em> on purpose, because in the next session we're going to hand it real data via connectors and put it on a schedule.</p>
       </div>
     </section>
 
@@ -683,13 +933,13 @@ If a data source is unavailable, say so explicitly. Never fabricate</textarea>
     <!-- ==================== EVOLUTION LADDER ==================== -->
     <section class="lesson-section">
       <h2>Where to take this next</h2>
-      <p class="lead">Today you built stage one. Here's the full ladder from Skill → Sub-agent → fully autonomous agent. <a href="/party/content/build-an-agent-2.html" style="color:var(--black);border-bottom:2px solid var(--mint);">Part 2</a> picks up at stage two and carries through stage three.</p>
+      <p class="lead">Today you built stage one. Here's the full ladder from Skill → Skill with live data → scheduled routine. <a href="/party/content/build-an-agent-2.html" style="color:var(--black);border-bottom:2px solid var(--mint);">Part 2</a> picks up at stage two and carries through stage three.</p>
 
       <div class="why-card">
         <div class="why-label">What you have now</div>
         <h3>You built a Skill — the recipe.</h3>
-        <p>Your <code class="inline">SKILL.md</code> is a reusable instruction set Claude loads when you invoke it by name. It has judgment. It doesn't yet have tools, its own context, or autonomy.</p>
-        <p class="tip"><strong>A Skill is a recipe. A Sub-agent is a cook with a specific kitchen. An autonomous agent is a cook who works without being told to start.</strong></p>
+        <p>Your <code class="inline">SKILL.md</code> is a reusable instruction set Claude loads when you invoke it by name. It has judgment. It doesn't yet have live data, and it doesn't run on its own.</p>
+        <p class="tip"><strong>A Skill is a recipe. Add connectors and it can shop for its own ingredients. Put it on a schedule and it cooks without being told to start.</strong></p>
       </div>
 
       <div class="stages">
@@ -697,33 +947,33 @@ If a data source is unavailable, say so explicitly. Never fabricate</textarea>
           <div class="stage-meta"><span class="stage-num">1</span><span class="stage-tag">Today</span></div>
           <h3>Skill</h3>
           <div class="stage-file">~/Desktop/context/Admin/skills/briefing/SKILL.md</div>
-          <p class="stage-desc">Instructions + judgment in one markdown file. You invoke it by name in any Claude Code session.</p>
+          <p class="stage-desc">Instructions + judgment in one markdown file. You invoke it by name in any Claude Code session and paste in whatever data it needs.</p>
         </div>
 
-        <div class="stage-arrow">↓ &nbsp;Add scoped tools and its own context window</div>
+        <div class="stage-arrow">↓ &nbsp;Add connectors so it fetches its own data</div>
 
         <div class="stage stage-2">
           <div class="stage-meta"><span class="stage-num">2</span><span class="stage-tag">Part 2</span></div>
-          <h3>Sub-agent</h3>
-          <div class="stage-file">~/.claude/agents/briefing.md</div>
-          <p class="stage-desc">Your Skill, plus a specific tool loadout and permissions, plus its own context window. Claude delegates to it when your request matches its description.</p>
+          <h3>Skill + connectors</h3>
+          <div class="stage-file">Same SKILL.md + Gmail & Calendar connectors</div>
+          <p class="stage-desc">Same Skill, now with live access to Gmail and Calendar. You still invoke it on demand — but it builds the briefing from your real inbox and calendar, not anything you paste in.</p>
         </div>
 
-        <div class="stage-arrow">↓ &nbsp;Add a trigger — schedule, event, or cron</div>
+        <div class="stage-arrow">↓ &nbsp;Put it on a schedule in Anthropic's cloud</div>
 
         <div class="stage stage-3">
           <div class="stage-meta"><span class="stage-num">3</span><span class="stage-tag">Part 2</span></div>
-          <h3>Autonomous agent</h3>
-          <div class="stage-file">Sub-agent + a scheduler</div>
-          <p class="stage-desc">Runs without anyone invoking it. Your briefing lands in your Slack DMs at 7:30am without you opening Claude Code.</p>
+          <h3>Scheduled routine</h3>
+          <div class="stage-file">/schedule routine · runs in Anthropic's cloud</div>
+          <p class="stage-desc">Runs without anyone invoking it. Your briefing lands in your inbox at 7:30am — whether your laptop is open or closed.</p>
         </div>
       </div>
 
       <div class="milestone" style="background:var(--purple-light);border-left-color:var(--purple);margin-top:28px;">
         <div class="milestone-label">Quick decision guide</div>
         <p><strong>Want consistent, high-quality output on demand?</strong> A Skill is enough.<br>
-        <strong>Want scoped tools, live data, or cost control?</strong> Wrap it in a Sub-agent.<br>
-        <strong>Want it to run without you?</strong> Add a trigger.</p>
+        <strong>Want it to work off your real inbox and calendar?</strong> Add connectors.<br>
+        <strong>Want it to run without you?</strong> Put it on a schedule.</p>
       </div>
     </section>
 
@@ -844,6 +1094,46 @@ Update the skill and rerun the three test prompts.`
       btn.textContent = 'Copied!'; btn.classList.add('copied');
       setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
     }
+
+    // ---- Carousel ----
+    function initCarousel(root) {
+      const track = root.querySelector('[data-carousel-track]');
+      if (!track) return;
+      const slides = Array.from(track.children);
+      const count = slides.length;
+      if (count === 0) return;
+      const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));
+      const prev = root.querySelector('[data-carousel-prev]');
+      const next = root.querySelector('[data-carousel-next]');
+      let current = 0;
+
+      function update() {
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+        if (prev) prev.disabled = current === 0;
+        if (next) next.disabled = current === count - 1;
+      }
+
+      if (prev) prev.addEventListener('click', () => { if (current > 0) { current--; update(); } });
+      if (next) next.addEventListener('click', () => { if (current < count - 1) { current++; update(); } });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { current = i; update(); }));
+
+      let touchStartX = null;
+      track.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          if (dx < 0 && current < count - 1) current++;
+          else if (dx > 0 && current > 0) current--;
+          update();
+        }
+        touchStartX = null;
+      });
+
+      update();
+    }
+    document.querySelectorAll('[data-carousel]').forEach(initCarousel);
 
     document.querySelectorAll('.prompt[data-template] .copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
