@@ -1,0 +1,18 @@
+{
+  "name": "Elaine Tanella",
+  "link": "https://www.linkedin.com/in/elainetanella/",
+  "github": "et-builds-stuff",
+  "day1": {
+    "title": "Dog Meet-up",
+    "url": "https://pack-pals-walks.lovable.app",
+    "description": "Connect with nearby neighbors for group pet walks—schedule outings, have others join, and build real community in person."
+  },
+  "day2": {
+    "title": "Anti-Couch Agent",
+    "description": "Surprise date day/night activities based on what's going on in NYC that week and the weather.",
+    "spec": true,
+    "skill": true,
+    "requires": ["calendar"]
+  },
+  "ideas": true
+}

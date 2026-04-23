@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Anti-Couch Agenda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f3ead8;
+    --cream-2: #ebe0c9;
+    --ink: #14213d;
+    --ink-soft: #3a4a6e;
+    --coral: #ff5a3c;
+    --coral-deep: #e23e1f;
+    --mustard: #ecb94a;
+    --plum: #5c2d4e;
+    --mint: #a4d4b4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "kern", "liga", "calt", "ss01";
+    overflow-x: hidden;
+  }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+  ::selection { background: var(--coral); color: var(--cream); }
+
+  /* ───────────── MASTHEAD ───────────── */
+  .masthead {
+    padding: 2.5rem 2rem 0;
+    position: relative;
+  }
+  .top-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 600;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .top-strip .dot { color: var(--coral); margin: 0 0.5em; }
+
+  .title-block {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    position: relative;
+  }
+  .title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 13vw, 11rem);
+    line-height: 0.85;
+    letter-spacing: -0.045em;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    color: var(--ink);
+  }
+  .title .line-1 { display: block; }
+  .title .line-2 {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--coral);
+    font-variation-settings: "opsz" 144;
+  }
+  .title .amp {
+    display: inline-block;
+    color: var(--mustard);
+    font-weight: 400;
+    font-style: italic;
+    transform: translateY(-0.05em);
+  }
+  .dek {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+    max-width: 38rem;
+    margin: 2rem auto 0;
+    line-height: 1.5;
+  }
+  .floating-dot {
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+  }
+  .fd-1 { top: 18%; left: 8%; width: 14px; height: 14px; background: var(--coral); }
+  .fd-2 { top: 62%; right: 10%; width: 20px; height: 20px; background: var(--mustard); }
+  .fd-3 { top: 40%; right: 18%; width: 8px; height: 8px; background: var(--ink); }
+  .fd-4 { bottom: 10%; left: 14%; width: 12px; height: 12px; background: var(--plum); }
+
+  /* ───────────── SURPRISE ───────────── */
+  .surprise-section {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 4rem 2rem 5rem;
+    margin: 3rem 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .surprise-section::before,
+  .surprise-section::after {
+    content: "";
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .surprise-section::before {
+    background: var(--coral);
+    top: -150px; left: -100px;
+  }
+  .surprise-section::after {
+    background: var(--mustard);
+    bottom: -150px; right: -100px;
+  }
+  .surprise-inner {
+    max-width: 60rem;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .surprise-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--mustard);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+  .surprise-btn {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(3rem, 7vw, 5rem);
+    background: transparent;
+    border: none;
+    color: var(--cream);
+    cursor: pointer;
+    padding: 0.5rem 0;
+    position: relative;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    transition: color 0.3s, transform 0.3s;
+    display: inline-block;
+  }
+  .surprise-btn:hover {
+    color: var(--mustard);
+    transform: rotate(-1.5deg);
+  }
+  .surprise-btn .arrow {
+    display: inline-block;
+    font-style: normal;
+    font-weight: 400;
+    color: var(--coral);
+    margin-left: 0.25em;
+    transition: transform 0.3s;
+  }
+  .surprise-btn:hover .arrow { transform: translateX(10px); }
+
+  /* Featured card */
+  #featured {
+    max-width: 46rem;
+    margin: 3rem auto 0;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 3rem 2.75rem;
+    text-align: left;
+    display: none;
+    position: relative;
+    border: 3px solid var(--ink);
+    box-shadow: 16px 16px 0 var(--coral);
+  }
+  #featured.show {
+    display: block;
+    animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .featured-tag {
+    display: inline-block;
+    background: var(--mustard);
+    color: var(--ink);
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .featured-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+  .featured-pitch {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.25rem;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+  .featured-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 2rem;
+    padding: 1.5rem 0;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 2rem;
+  }
+  .meta-item { display: flex; flex-direction: column; }
+  .meta-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+  .meta-value {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .featured-link {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--cream);
+    background: var(--coral);
+    text-decoration: none;
+    padding: 0.85rem 1.5rem;
+    transition: transform 0.2s, background 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .featured-link:hover {
+    background: var(--ink);
+    transform: translate(-3px, -3px);
+    box-shadow: 3px 3px 0 var(--coral);
+  }
+
+  /* ───────────── VIBE SECTION ───────────── */
+  .section { max-width: 80rem; margin: 0 auto; padding: 5rem 2rem 2rem; }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .section-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 0.9;
+    color: var(--mustard);
+    font-style: italic;
+    letter-spacing: -0.03em;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-top: 0.5rem;
+  }
+  .section-sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    max-width: 20rem;
+    text-align: right;
+  }
+
+  .vibes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+  }
+  .vibe {
+    background: transparent;
+    border: 2px solid var(--ink);
+    padding: 0.85rem 1.25rem;
+    cursor: pointer;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .vibe:hover {
+    background: var(--ink);
+    color: var(--cream);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--coral);
+  }
+  .vibe.active {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: var(--cream);
+    font-style: italic;
+  }
+  .vibe.active:hover {
+    background: var(--coral-deep);
+    border-color: var(--coral-deep);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .vibe-icon { font-size: 1rem; }
+
+  /* ───────────── CARDS ───────────── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .card {
+    background: var(--cream-2);
+    border: 2px solid var(--ink);
+    padding: 1.75rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.25s;
+    min-height: 280px;
+  }
+  .card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .card:nth-child(7n+1):hover { box-shadow: 8px 8px 0 var(--coral); }
+  .card:nth-child(7n+2):hover { box-shadow: 8px 8px 0 var(--mustard); }
+  .card:nth-child(7n+3):hover { box-shadow: 8px 8px 0 var(--plum); }
+  .card:nth-child(7n+4):hover { box-shadow: 8px 8px 0 var(--mint); }
+  .card:nth-child(7n+5):hover { box-shadow: 8px 8px 0 var(--coral); }
+  .card:nth-child(7n+6):hover { box-shadow: 8px 8px 0 var(--mustard); }
+  .card:nth-child(7n+7):hover { box-shadow: 8px 8px 0 var(--ink); }
+
+  .card-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 2.25rem;
+    color: var(--coral);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.03em;
+  }
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.45rem;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 0.6rem;
+  }
+  .card .pitch {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin-bottom: 1.25rem;
+    flex: 1;
+  }
+  .card-meta {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.9;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+  .card-meta .dot { color: var(--coral); margin: 0 0.4em; font-weight: 900; }
+  .card-link {
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    align-self: flex-start;
+    padding-bottom: 3px;
+    border-bottom: 2px solid var(--ink);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .card-link:hover { color: var(--coral); border-bottom-color: var(--coral); }
+  .dog-tag {
+    position: absolute;
+    top: -12px;
+    right: 1.25rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--mustard);
+    padding: 0.3rem 0.6rem;
+    border: 2px solid var(--ink);
+  }
+
+  /* ───────────── COLOPHON ───────────── */
+  .colophon {
+    margin-top: 5rem;
+    padding: 4rem 2rem 5rem;
+    text-align: center;
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+  }
+  .colophon::before {
+    content: "✦ ✦ ✦";
+    display: block;
+    color: var(--mustard);
+    font-size: 1.25rem;
+    letter-spacing: 0.6em;
+    margin-bottom: 1.5rem;
+  }
+  .colophon p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: var(--cream);
+    line-height: 1.6;
+    max-width: 36rem;
+    margin: 0 auto;
+  }
+  .colophon .mark {
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--mustard);
+    margin-top: 2.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .section-head { flex-direction: column; align-items: flex-start; }
+    .section-sub { text-align: left; }
+    .featured-meta { grid-template-columns: 1fr; }
+    #featured { padding: 2rem 1.5rem; box-shadow: 8px 8px 0 var(--coral); }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="top-strip">
+    <span>Vol. I</span>
+    <span>Brooklyn <span class="dot">●</span> New York</span>
+    <span id="dateline">—</span>
+  </div>
+  <div class="title-block">
+    <span class="floating-dot fd-1"></span>
+    <span class="floating-dot fd-2"></span>
+    <span class="floating-dot fd-3"></span>
+    <span class="floating-dot fd-4"></span>
+    <h1 class="title">
+      <span class="line-1">The Anti-Couch</span>
+      <span class="line-2"><span class="amp">&amp;</span> Agenda</span>
+    </h1>
+    <p class="dek">Dispatches for Elaine &amp; Damir from the city at large — a weekly case against the cushions.</p>
+  </div>
+</header>
+
+<section class="surprise-section">
+  <div class="surprise-inner">
+    <div class="surprise-label">✦ Oracle of unsolicited plans ✦</div>
+    <button class="surprise-btn" id="surprise">
+      Surprise me<span class="arrow">→</span>
+    </button>
+    <div id="featured"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="section-num">№ 01</div>
+      <h2 class="section-title">Pick a vibe.</h2>
+    </div>
+    <div class="section-sub">Or don't. The oracle is perfectly happy to choose for you.</div>
+  </div>
+
+  <div class="vibes" id="vibes">
+    <button class="vibe active" data-vibe="all"><span class="vibe-icon">✦</span>All</button>
+    <button class="vibe" data-vibe="lowkey"><span class="vibe-icon">◐</span>Low-key</button>
+    <button class="vibe" data-vibe="exploring"><span class="vibe-icon">⟡</span>Exploring</button>
+    <button class="vibe" data-vibe="active"><span class="vibe-icon">▲</span>Active</button>
+    <button class="vibe" data-vibe="offbeat"><span class="vibe-icon">❋</span>Offbeat</button>
+    <button class="vibe" data-vibe="foodie"><span class="vibe-icon">◈</span>Foodie</button>
+    <button class="vibe" data-vibe="splurge"><span class="vibe-icon">✧</span>Splurge</button>
+    <button class="vibe" data-vibe="dog"><span class="vibe-icon">⌇</span>Dog day</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer class="colophon">
+  <p>For live availability &amp; calendar-aware picks, consult the Wednesday dispatch — or ask Claude to run the date-night-planner on command.</p>
+  <div class="mark">— Fin —</div>
+</footer>
+
+<script>
+const ACTIVITIES = [
+  // ── LOWKEY ──
+  { name: "Weather Up", vibe: ["lowkey"], pitch: "Candlelit cocktails, tin ceilings, a block from home.", hood: "Prospect Heights", transit: "Walk", cost: "$$", weather: "indoor", dog: "no", url: "https://weatherupnyc.com/" },
+  { name: "Threes Brewing", vibe: ["lowkey", "dog"], pitch: "Beer hall in Gowanus with a standing invitation for the dog.", hood: "Gowanus", transit: "15 min", cost: "$$", weather: "indoor", dog: "yes", url: "https://threesbrewing.com/" },
+  { name: "61 Local", vibe: ["lowkey", "dog"], pitch: "Cobble Hill beer hall with the friendliness of a screen door.", hood: "Cobble Hill", transit: "20 min", cost: "$$", weather: "indoor", dog: "yes", url: "https://61local.com/" },
+  { name: "Bar Goto", vibe: ["lowkey"], pitch: "Japanese-inspired cocktails, low light, not a drop of pretension.", hood: "Lower East Side", transit: "40 min", cost: "$$$", weather: "indoor", dog: "no", url: "https://www.bargoto.com/" },
+  { name: "Henry Public", vibe: ["lowkey"], pitch: "An old-school tavern. The turkey leg sandwich is a minor religion.", hood: "Cobble Hill", transit: "25 min", cost: "$$", weather: "indoor", dog: "no", url: "https://henrypublic.com/" },
+  { name: "Union Pool", vibe: ["lowkey", "dog"], pitch: "Williamsburg dive with a heated outdoor tiki bar in the back. Live music most nights ~$10–15. Dog welcome out back.", hood: "Williamsburg", transit: "20 min", cost: "$$", weather: "mixed", dog: "yes", url: "https://www.union-pool.com/calendar" },
+  { name: "Barbès", vibe: ["lowkey", "exploring"], pitch: "The best $10 you'll spend: world music, jazz, klezmer, Balkan brass on an intimate Park Slope stage. Walk-in, no fuss.", hood: "Park Slope", transit: "15 min", cost: "$", weather: "indoor", dog: "no", url: "https://www.barbesbrooklyn.com/events" },
+
+  // ── EXPLORING ──
+  { name: "Tenement Museum", vibe: ["exploring"], pitch: "Try a tour you haven't done yet — the building keeps giving.", hood: "Lower East Side", transit: "45 min", cost: "$$", weather: "indoor", dog: "no", url: "https://www.tenement.org/" },
+  { name: "Brooklyn Museum", vibe: ["exploring"], pitch: "Practically in the backyard. First Saturdays are free and loud.", hood: "Prospect Heights", transit: "Walk", cost: "$-$$", weather: "indoor", dog: "no", url: "https://www.brooklynmuseum.org/" },
+  { name: "The Met Cloisters", vibe: ["exploring", "active"], pitch: "Medieval art in Fort Tryon Park. A short exile from the city.", hood: "Washington Heights", transit: "60 min", cost: "$$", weather: "mixed", dog: "no", url: "https://www.metmuseum.org/visit/plan-your-visit/met-cloisters" },
+  { name: "City Reliquary", vibe: ["exploring", "offbeat"], pitch: "A tiny museum devoted to the ephemera of New York itself.", hood: "Williamsburg", transit: "30 min", cost: "$", weather: "indoor", dog: "no", url: "https://cityreliquary.org/" },
+  { name: "Green-Wood Cemetery", vibe: ["exploring", "active"], pitch: "Catacombs, trolley tours, and the quietest corner of Brooklyn.", hood: "Sunset Park", transit: "20 min", cost: "$-$$", weather: "outdoor", dog: "no", url: "https://www.green-wood.com/events/" },
+  { name: "NY Transit Museum", vibe: ["exploring"], pitch: "A decommissioned station packed with vintage subway cars.", hood: "Brooklyn Heights", transit: "25 min", cost: "$", weather: "indoor", dog: "no", url: "https://www.nytransitmuseum.org/" },
+  { name: "BBG Cherry Blossoms", vibe: ["exploring", "active"], pitch: "Peak bloom right now — timed-entry tickets required ($22/adult). One of the best spring things in New York. Through late April.", hood: "Prospect Heights", transit: "10 min walk", cost: "$$", weather: "outdoor", dog: "no", url: "https://www.bbg.org/collections/cherries" },
+  { name: "Markets for Makers", vibe: ["exploring", "foodie"], pitch: "90+ independent makers at Industry City with snacks, DIY stations, a free tote. Returns periodically — check site for next dates.", hood: "Sunset Park / Industry City", transit: "25 min", cost: "$", weather: "indoor", dog: "no", url: "https://industrycity.com/events/" },
+
+  // ── ACTIVE ──
+  { name: "Prospect Park loop", vibe: ["active", "dog"], pitch: "3.3 miles, coffee in one hand, leash in the other.", hood: "Prospect Park", transit: "Walk", cost: "free", weather: "outdoor", dog: "yes", url: "https://www.prospectpark.org/" },
+  { name: "Brooklyn Bridge at golden hour", vibe: ["active"], pitch: "Walk the bridge as the light turns. Pizza in DUMBO after.", hood: "DUMBO", transit: "20 min", cost: "free-$$", weather: "outdoor", dog: "partially", url: "https://www.nycgo.com/attractions/brooklyn-bridge" },
+  { name: "Governors Island", vibe: ["active", "exploring"], pitch: "Ferry over to a car-free island. Seasonal, magical, required.", hood: "Governors Island", transit: "45 min", cost: "$", weather: "outdoor", dog: "partially", url: "https://www.govisland.com/" },
+  { name: "Shirley Chisholm State Park", vibe: ["active"], pitch: "Ten-plus miles of trails on a reclaimed Jamaica Bay landfill.", hood: "East New York", transit: "45 min", cost: "free", weather: "outdoor", dog: "yes", url: "https://parks.ny.gov/parks/shirleychisholm" },
+  { name: "Jacob Riis Beach", vibe: ["active"], pitch: "Take the Q35 or the ferry. Bring sandwiches.", hood: "Rockaway", transit: "60 min", cost: "free", weather: "outdoor", dog: "no", url: "https://www.nycgo.com/attractions/jacob-riis-park" },
+
+  // ── OFFBEAT ──
+  { name: "Morbid Anatomy", vibe: ["offbeat", "exploring"], pitch: "Death, folk magic, and illustrated lectures in Industry City.", hood: "Sunset Park", transit: "25 min", cost: "$-$$", weather: "indoor", dog: "no", url: "https://www.morbidanatomy.org/events" },
+  { name: "House of Yes", vibe: ["offbeat"], pitch: "Circus-cabaret-dance-party chaos. Do dress up.", hood: "Bushwick", transit: "40 min", cost: "$$-$$$", weather: "indoor", dog: "no", url: "https://www.houseofyes.org/" },
+  { name: "Nitehawk Prospect Park", vibe: ["offbeat", "lowkey"], pitch: "Dinner-and-a-movie across from the park. Peculiar pairings.", hood: "Park Slope", transit: "10 min", cost: "$$", weather: "indoor", dog: "no", url: "https://nitehawkcinema.com/prospectpark/" },
+  { name: "Sunny's Bar", vibe: ["offbeat", "lowkey"], pitch: "A Red Hook dive, 140 years in, Saturday bluegrass jams.", hood: "Red Hook", transit: "35 min", cost: "$", weather: "indoor", dog: "partially", url: "https://sunnysredhook.com/" },
+  { name: "Coney Island, off-season", vibe: ["offbeat", "active"], pitch: "Empty boardwalk, Nathan's, melancholy neon, the Mermaid.", hood: "Coney Island", transit: "45 min", cost: "$", weather: "outdoor", dog: "partially", url: "https://www.coneyisland.com/" },
+  { name: "Elsewhere", vibe: ["offbeat", "lowkey"], pitch: "Multi-room Bushwick venue where live music slides into a dance floor. Rooftop opens in summer. Good for a late night out.", hood: "Bushwick", transit: "30 min", cost: "$$", weather: "indoor", dog: "no", url: "https://www.elsewhere.club/events" },
+
+  // ── FOODIE ──
+  { name: "Smorgasburg", vibe: ["foodie", "active", "dog"], pitch: "Open for the season — 70+ vendors Sundays at Prospect Park (11am–6pm). Fifteen-minute walk, free entry. Show up hungry.", hood: "Prospect Park", transit: "Walk", cost: "$$", weather: "outdoor", dog: "yes", url: "https://www.smorgasburg.com/" },
+  { name: "Sunset Park 8th Ave", vibe: ["foodie", "exploring"], pitch: "Dumplings, hand-pulled noodles, bubble tea — a crawl in four acts. Kai Feng Fu: $1 for 4 dumplings. Yun Nan: crossing-the-bridge noodles.", hood: "Sunset Park", transit: "30 min", cost: "$", weather: "mixed", dog: "no", url: "https://ny.eater.com/maps/best-restaurants-sunset-park-brooklyn-chinatown" },
+  { name: "Arthur Avenue", vibe: ["foodie", "exploring"], pitch: "The actual Little Italy, up in the Bronx. Make a day of it.", hood: "Belmont, Bronx", transit: "75 min", cost: "$$", weather: "mixed", dog: "no", url: "https://www.arthuravenuebronx.com/" },
+  { name: "Di Fara Pizza", vibe: ["foodie"], pitch: "The pilgrimage. Square slice. Long line. Yes.", hood: "Midwood", transit: "30 min", cost: "$$", weather: "indoor", dog: "no", url: "https://www.difara.com/" },
+  { name: "Xi'an Famous Foods crawl", vibe: ["foodie"], pitch: "Three locations, one lamb burger bracket to settle.", hood: "Various", transit: "30–60 min", cost: "$", weather: "indoor", dog: "no", url: "https://www.xianfoods.com/" },
+
+  // ── SPLURGE ──
+  { name: "Olfactory NYC", vibe: ["splurge"], pitch: "Blend a bespoke fragrance in Nolita. About two hours, beautifully spent.", hood: "Nolita", transit: "45 min", cost: "$$$", weather: "indoor", dog: "no", url: "https://www.olfactorynyc.com/" },
+  { name: "Sleep No More", vibe: ["splurge", "offbeat"], pitch: "Immersive Macbeth in a five-floor hotel. Check status before going.", hood: "Chelsea", transit: "50 min", cost: "$$$", weather: "indoor", dog: "no", url: "https://sleepnomorenyc.com/" },
+  { name: "Village Vanguard", vibe: ["splurge", "exploring"], pitch: "Jazz in the basement where Coltrane played. Dinner nearby.", hood: "West Village", transit: "50 min", cost: "$$$", weather: "indoor", dog: "no", url: "https://villagevanguard.com/" },
+  { name: "BAM", vibe: ["splurge", "exploring"], pitch: "Whatever is on at Brooklyn Academy of Music — ten minutes away.", hood: "Fort Greene", transit: "15 min", cost: "$$-$$$", weather: "indoor", dog: "no", url: "https://www.bam.org/" },
+  { name: "Atomix", vibe: ["splurge", "foodie"], pitch: "Modern Korean tasting. Book months out, or try bar seats.", hood: "NoMad", transit: "55 min", cost: "$$$$", weather: "indoor", dog: "no", url: "https://www.atomixnyc.com/" },
+
+  // ── DOG DAY ──
+  { name: "Long Meadow at dawn", vibe: ["dog", "active"], pitch: "Before 9 a.m., dogs run free. Bring coffee, and stay.", hood: "Prospect Park", transit: "Walk", cost: "free", weather: "outdoor", dog: "yes", url: "https://www.prospectpark.org/visit-the-park/things-to-do/dogs-in-the-park/" },
+  { name: "Pier 6", vibe: ["dog", "active"], pitch: "A dog run, a harbor, food trucks. Uncomplicated joy.", hood: "Brooklyn Heights", transit: "25 min", cost: "free", weather: "outdoor", dog: "yes", url: "https://www.brooklynbridgepark.org/pier-6/" },
+  { name: "Red Hook waterfront", vibe: ["dog", "exploring"], pitch: "Walk the waterfront; end on the dog-friendly patio at Sunny's.", hood: "Red Hook", transit: "35 min", cost: "$", weather: "outdoor", dog: "yes", url: "https://sunnysredhook.com/" },
+  { name: "Fort Tilden in winter", vibe: ["dog", "active"], pitch: "October through March: off-leash beach. Quiet, windswept, cinematic.", hood: "Rockaway", transit: "60 min", cost: "free", weather: "outdoor", dog: "yes", url: "https://www.nps.gov/gate/planyourvisit/fort-tilden.htm" },
+];
+
+const grid = document.getElementById('grid');
+const featured = document.getElementById('featured');
+const vibeBtns = document.querySelectorAll('.vibe');
+let activeVibe = 'all';
+
+const now = new Date();
+document.getElementById('dateline').textContent =
+  now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+function render() {
+  const list = activeVibe === 'all'
+    ? ACTIVITIES
+    : ACTIVITIES.filter(a => a.vibe.includes(activeVibe));
+  grid.innerHTML = list.map((a, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    const dogBadge = a.dog === 'yes' ? '<span class="dog-tag">Dog ✓</span>' : '';
+    return `
+      <article class="card">
+        ${dogBadge}
+        <div class="card-num">${num}</div>
+        <h3>${a.name}</h3>
+        <p class="pitch">${a.pitch}</p>
+        <div class="card-meta">${a.hood}<span class="dot">●</span>${a.transit}<span class="dot">●</span>${a.cost}</div>
+        <a class="card-link" href="${a.url}" target="_blank" rel="noopener">Read more →</a>
+      </article>
+    `;
+  }).join('');
+}
+
+function surprise() {
+  const list = activeVibe === 'all'
+    ? ACTIVITIES
+    : ACTIVITIES.filter(a => a.vibe.includes(activeVibe));
+  const a = list[Math.floor(Math.random() * list.length)];
+  featured.innerHTML = `
+    <span class="featured-tag">Tonight's assignment</span>
+    <h3 class="featured-name">${a.name}</h3>
+    <p class="featured-pitch">${a.pitch}</p>
+    <div class="featured-meta">
+      <div class="meta-item"><div class="meta-label">Where</div><div class="meta-value">${a.hood}</div></div>
+      <div class="meta-item"><div class="meta-label">Transit</div><div class="meta-value">${a.transit}</div></div>
+      <div class="meta-item"><div class="meta-label">Cost</div><div class="meta-value">${a.cost}</div></div>
+      <div class="meta-item"><div class="meta-label">Setting</div><div class="meta-value">${a.weather}${a.dog === 'yes' ? ' · dog welcome' : ''}</div></div>
+    </div>
+    <a class="featured-link" href="${a.url}" target="_blank" rel="noopener">Proceed →</a>
+  `;
+  featured.classList.add('show');
+  featured.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+vibeBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    vibeBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeVibe = btn.dataset.vibe;
+    render();
+  });
+});
+
+document.getElementById('surprise').addEventListener('click', surprise);
+
+render();
+</script>
+</body>
+</html>
