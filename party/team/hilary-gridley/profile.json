@@ -1,0 +1,18 @@
+{
+  "name": "Hilary Gridley",
+  "link": "https://www.linkedin.com/in/hilarygridley/",
+  "github": "hilgrid",
+  "day1": {
+    "title": "Grrls in the Loop",
+    "url": "https://grrlsintheloop.ai",
+    "description": "Teaches people how to build agents"
+  },
+  "day2": {
+    "title": "Agent Architect",
+    "description": "Helps Claude design and scaffold new skills and sub-agents",
+    "spec": true,
+    "skill": false,
+    "requires": ["filesystem"]
+  },
+  "ideas": false
+}
