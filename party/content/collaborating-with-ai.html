@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon-180.png">
+  <title>Collaborating with others with AI — Grrls in the Loop</title>
+  <meta name="description" content="Push your skill to a shared GitHub repo so it lives next to everyone else's. A module from the Grrls in the Loop workshop.">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grrlsintheloop.ai/party/content/collaborating-with-ai.html">
+  <meta property="og:title" content="Collaborating with others with AI">
+  <meta property="og:description" content="Push your skill to a shared GitHub repo so it lives next to everyone else's.">
+  <meta property="og:image" content="https://grrlsintheloop.ai/images/Grrls_03_blue.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --mint-light: #d8f5e7;
+      --coral: #F08080;
+      --coral-light: #fce4e4;
+      --yellow: #E8C840;
+      --yellow-light: #faf0c8;
+      --purple: #c7a8ea;
+      --purple-light: #ecdffa;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+      --claude-orange: #c96442;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--purple-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 64px 56px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--grey); font-size: 14px;
+      text-decoration: none; margin-bottom: 32px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--black); }
+
+    .eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 44px); font-weight: 800;
+      letter-spacing: -0.025em; margin-bottom: 18px; line-height: 1.1;
+    }
+
+    .intro { font-size: 18px; color: var(--grey); margin-bottom: 32px; line-height: 1.6; }
+
+    p { font-size: 16px; line-height: 1.65; margin-bottom: 14px; }
+
+    strong { font-weight: 700; }
+
+    a { color: var(--black); }
+    a:hover { color: var(--grey); }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      background: var(--light-grey);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Frame banner */
+    .frame {
+      background: linear-gradient(135deg, var(--purple-light), var(--mint-light));
+      border-radius: 18px;
+      padding: 28px 30px;
+      margin-bottom: 40px;
+    }
+    .frame .pull {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+    .frame .pull em { font-style: italic; color: var(--grey); }
+    .frame .cite {
+      font-size: 13px;
+      color: var(--grey);
+    }
+    .frame .cite a {
+      border-bottom: 1px solid rgba(0,0,0,0.2);
+      text-decoration: none;
+    }
+
+    /* Goal card */
+    .goal {
+      background: var(--yellow-light);
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 48px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .goal-icon {
+      font-size: 22px;
+      line-height: 1;
+      padding-top: 2px;
+    }
+    .goal-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #8a6f1c; margin-bottom: 6px;
+    }
+    .goal-text {
+      font-size: 17px; font-weight: 600; line-height: 1.4;
+    }
+
+    /* Steps */
+    .step {
+      border-top: 1px solid rgba(0,0,0,0.08);
+      padding-top: 40px;
+      margin-top: 40px;
+    }
+    .step:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+
+    .step-head {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--purple-light);
+      font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step h2 {
+      font-size: 24px; font-weight: 700;
+      letter-spacing: -0.015em; line-height: 1.2; margin: 0;
+    }
+    .step-time {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--grey);
+      background: var(--light-grey);
+      padding: 4px 10px; border-radius: 100px;
+    }
+    .step-lede {
+      font-size: 15px; color: var(--grey); margin-bottom: 18px;
+    }
+    .step p { margin-bottom: 12px; }
+    .step ul { padding-left: 22px; margin-bottom: 14px; }
+    .step li { font-size: 16px; line-height: 1.6; margin-bottom: 6px; }
+
+    /* Prompt block */
+    .prompt {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.1);
+      margin: 16px 0 14px;
+      overflow: hidden;
+    }
+    .prompt-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: rgba(0,0,0,0.02);
+    }
+    .prompt-dest {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600;
+    }
+    .prompt-dest .dest-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--claude-orange); color: var(--white);
+      font-size: 10px; font-weight: 700;
+    }
+    .prompt-dest .dest-label { color: var(--claude-orange); }
+    .copy-btn {
+      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+      background: var(--black); color: var(--white); border: none;
+      padding: 6px 12px; border-radius: 100px; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn.copied { background: var(--mint); color: var(--black); }
+    .prompt-body {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 13px; line-height: 1.6;
+      padding: 14px 16px; white-space: pre-wrap; color: var(--black);
+    }
+    .prompt-body .placeholder {
+      background: var(--yellow-light);
+      padding: 1px 6px; border-radius: 4px;
+      font-weight: 500; color: #8a6f1c;
+    }
+
+    /* Callout (warm, coaching) */
+    .callout {
+      background: var(--mint-light);
+      border-left: 4px solid var(--mint);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .callout-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #2e7d58; margin-bottom: 4px;
+    }
+    .callout.heads-up {
+      background: var(--coral-light);
+      border-left-color: var(--coral);
+    }
+    .callout.heads-up .callout-label { color: #a84545; }
+
+    /* Celebrate */
+    .celebrate {
+      background: linear-gradient(135deg, var(--yellow-light), var(--coral-light));
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin: 18px 0;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .celebrate .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 6px;
+    }
+
+    /* Closer */
+    .closer {
+      margin-top: 56px;
+      padding: 32px 34px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 20px;
+    }
+    .closer .eyebrow { color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+    .closer h3 {
+      font-size: 24px; font-weight: 700; letter-spacing: -0.015em;
+      line-height: 1.25; margin-bottom: 14px;
+    }
+    .closer p { font-size: 16px; color: rgba(255,255,255,0.85); margin-bottom: 0; }
+    .closer a { color: var(--yellow); border-bottom: 1px solid rgba(232,200,64,0.4); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/party/content/" class="back-link">← Back to resources</a>
+
+    <div class="eyebrow">Day 2 · 4:00–4:30</div>
+    <h1>Collaborating with others with AI</h1>
+    <p class="intro">You built a skill. Now let's get it onto the internet, next to everyone else's, in a place your future teammates — human and AI — can actually find.</p>
+
+    <div class="frame">
+      <p class="pull">AI isn't a tool you use alone. It's a teammate you share context with — and <em>shared context needs a shared place.</em></p>
+      <p class="cite">Paraphrased from Tal Raviv's <a href="https://www.talraviv.co/p/how-to-use-ai-as-a-team" target="_blank" rel="noopener">How to use AI as a team</a>. Read it on the train home.</p>
+    </div>
+
+    <p>That shared place, for most teams that build together, is <strong>GitHub</strong>. Don't let the word "engineer" scare you off — at its heart, GitHub is just a filing cabinet. Every person on the team (and every agent working for them) reads from it and writes to it. Skills, specs, docs, code: all in one place everyone can see.</p>
+
+    <p>In the next 30 minutes, you're going to put your skill in that filing cabinet.</p>
+
+    <div class="goal">
+      <div class="goal-icon">🎯</div>
+      <div>
+        <div class="goal-label">The goal</div>
+        <div class="goal-text">By 4:30, your skill is live on the Grrls team page — in a shared repo, next to everyone else's.</div>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step">
+      <div class="step-head">
+        <div class="step-num">1</div>
+        <h2>Make sure you have a GitHub account</h2>
+        <span class="step-time">2 min</span>
+      </div>
+      <p class="step-lede">If you did the pre-work: skip to Step 2.</p>
+
+      <p>If not: open <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> in a new tab and create an account. Use whichever email you want associated with your public work.</p>
+
+      <div class="callout heads-up">
+        <div class="callout-label">Pick a username you like</div>
+        Your username shows up on every commit, forever. It's also the URL of your profile (<code>github.com/your-username</code>). You don't need to be clever — first name + last initial is totally fine.
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <div class="step-head">
+        <div class="step-num">2</div>
+        <h2>Connect Claude Code to your GitHub</h2>
+        <span class="step-time">3 min</span>
+      </div>
+      <p class="step-lede">We want Claude to be able to clone, commit, and push for you — so you don't have to learn every git command tonight.</p>
+
+      <p>In Claude Code, run:</p>
+
+      <div class="prompt">
+        <div class="prompt-header">
+          <div class="prompt-dest">
+            <span class="dest-icon">C</span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </div>
+          <button class="copy-btn" type="button" data-copy="/install-github-app">Copy</button>
+        </div>
+        <div class="prompt-body">/install-github-app</div>
+      </div>
+
+      <p>Follow the prompts — sign in with GitHub in your browser, authorize the app, and come back to your terminal. When it's done, check that it worked:</p>
+
+      <div class="prompt">
+        <div class="prompt-header">
+          <div class="prompt-dest">
+            <span class="dest-icon">C</span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </div>
+          <button class="copy-btn" type="button" data-copy="List the repos on my GitHub account so I know the connection is working.">Copy</button>
+        </div>
+        <div class="prompt-body">List the repos on my GitHub account so I know the connection is working.</div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">If you get stuck</div>
+        Raise your hand. Auth issues are the most common friction point in this whole session — we'd rather spend two minutes unblocking you now than have you miss the push moment at the end.
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <div class="step-head">
+        <div class="step-num">3</div>
+        <h2>Get the grrls repo onto your computer</h2>
+        <span class="step-time">3 min</span>
+      </div>
+      <p class="step-lede">We've added you as a collaborator to the shared repo. Now pull a copy of it onto your machine so you can add your skill.</p>
+
+      <div class="prompt">
+        <div class="prompt-header">
+          <div class="prompt-dest">
+            <span class="dest-icon">C</span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </div>
+          <button class="copy-btn" type="button" data-copy="Clone the grrlsintheloop/grrls repo from GitHub into my Desktop folder. Then cd into it and tell me what's inside so I know we're in the right place.">Copy</button>
+        </div>
+        <div class="prompt-body">Clone the grrlsintheloop/grrls repo from GitHub into my Desktop folder. Then cd into it and tell me what's inside so I know we're in the right place.</div>
+      </div>
+
+      <p>Claude will ask for permission to run <code>git clone</code>. Say yes. When it's done, it'll tell you the path — that's where your copy of the repo lives on your laptop.</p>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+      <div class="step-head">
+        <div class="step-num">4</div>
+        <h2>Drop your skill into the team folder</h2>
+        <span class="step-time">5 min</span>
+      </div>
+      <p class="step-lede">Everyone gets their own folder under <code>party/team/</code> — no two people are editing the same file, so nothing collides.</p>
+
+      <p>Swap in your name and the path to the skill you built earlier today:</p>
+
+      <div class="prompt" data-template="drop">
+        <div class="prompt-header">
+          <div class="prompt-dest">
+            <span class="dest-icon">C</span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </div>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="prompt-body"></div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">Don't know the path to your skill?</div>
+        Just tell Claude that. Something like: <em>"My skill is in the project I was working on this morning, I don't remember the path — can you find it?"</em> It can look. That's a valid coaching move, not cheating.
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step">
+      <div class="step-head">
+        <div class="step-num">5</div>
+        <h2>Commit and push</h2>
+        <span class="step-time">3 min</span>
+      </div>
+      <p class="step-lede">This is the moment. "Commit" = save a snapshot. "Push" = send it to GitHub so everyone can see it.</p>
+
+      <div class="prompt" data-template="push">
+        <div class="prompt-header">
+          <div class="prompt-dest">
+            <span class="dest-icon">C</span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </div>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="prompt-body"></div>
+      </div>
+
+      <p>Claude will show you what it's about to commit before it pushes. Read it. If it looks right, say yes.</p>
+
+      <div class="celebrate">
+        <div class="label">🎉 When it pushes successfully</div>
+        Claude will give you a GitHub URL. <strong>Paste it in the #day-2 Slack channel.</strong> Then refresh the team page and watch your name appear next to everyone else's.
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step">
+      <div class="step-head">
+        <div class="step-num">6</div>
+        <h2>Go see everyone else's work</h2>
+        <span class="step-time">5 min</span>
+      </div>
+      <p class="step-lede">The point of a shared place is that you can read from it, too.</p>
+
+      <p>Open the <a href="https://github.com/grrlsintheloop/grrls/tree/main/party/team" target="_blank" rel="noopener">team folder on GitHub</a>. Pick someone whose skill sounds interesting. Then, back in Claude Code:</p>
+
+      <div class="prompt" data-template="explore">
+        <div class="prompt-header">
+          <div class="prompt-dest">
+            <span class="dest-icon">C</span>
+            <span class="dest-label">Paste into Claude Code</span>
+          </div>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="prompt-body"></div>
+      </div>
+
+      <p>This is the whole loop, in miniature: someone shared their context, you read it, and now you can build on it. Multiply that by a team of 15 — or 500 — and you start to see what Raviv is getting at.</p>
+    </div>
+
+    <!-- CLOSER -->
+    <div class="closer">
+      <div class="eyebrow">The bigger idea</div>
+      <h3>This is how teams work with AI.</h3>
+      <p>Shared repo. Shared context. Async contributions. A place where every teammate — human or agent — can read what came before and add what's next. You just did it. <a href="/party/content/where-next.html">Where to go from here →</a></p>
+    </div>
+  </div>
+
+  <script>
+    const dropTemplate = `I want to add my skill to the grrls team folder.
+
+1. Create a new folder at party/team/{{name}}/
+2. Copy my skill from {{skill-path}} into that folder
+3. Add a README.md inside it with one or two sentences about what the skill does and my name at the bottom
+
+Ask me if anything is unclear before you run it.`;
+
+    const pushTemplate = `Commit the changes I just made with the message "Add {{name}}'s skill" and push to main. Show me the git status first so I know exactly what's going up.`;
+
+    const exploreTemplate = `Open the folder party/team/{{teammate}}/ in the grrls repo. Read their skill and their README. Tell me:
+
+1. What does this skill do, in one plain-English sentence?
+2. When would I actually reach for it?
+3. What's one small tweak I could make to remix it for myself?`;
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderTemplate(el, template) {
+      const body = el.querySelector('.prompt-body');
+      const btn = el.querySelector('.copy-btn');
+      if (!body || !btn) return;
+      const html = escapeHtml(template).replace(/\{\{([^}]+)\}\}/g, (_, key) =>
+        `<span class="placeholder">[${escapeHtml(key)}]</span>`
+      );
+      body.innerHTML = html;
+      btn.setAttribute('data-copy', template.replace(/\{\{([^}]+)\}\}/g, '[$1]'));
+    }
+
+    document.querySelectorAll('.prompt[data-template="drop"]').forEach(el => renderTemplate(el, dropTemplate));
+    document.querySelectorAll('.prompt[data-template="push"]').forEach(el => renderTemplate(el, pushTemplate));
+    document.querySelectorAll('.prompt[data-template="explore"]').forEach(el => renderTemplate(el, exploreTemplate));
+
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      const text = btn.getAttribute('data-copy') || '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
