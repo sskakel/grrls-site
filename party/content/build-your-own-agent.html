@@ -738,6 +738,51 @@
       margin-bottom: 6px;
     }
 
+    /* ---- Iterate on your idea (expandable prompt) ---- */
+    .iterate-idea {
+      background: var(--light-grey);
+      border-radius: 14px;
+      margin-bottom: 56px;
+      margin-top: -40px;
+      overflow: hidden;
+    }
+    .iterate-idea > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      user-select: none;
+    }
+    .iterate-idea > summary::-webkit-details-marker { display: none; }
+    .iterate-idea-text { flex: 1; min-width: 0; }
+    .iterate-idea-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1.3;
+    }
+    .iterate-idea-hint {
+      display: block;
+      font-size: 13px;
+      color: var(--grey);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .iterate-idea-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--grey);
+      transition: transform 0.2s ease;
+    }
+    .iterate-idea[open] .iterate-idea-chevron { transform: rotate(180deg); }
+    .iterate-idea-body {
+      padding: 0 24px 20px;
+    }
+
     @media (max-width: 600px) {
       .container { padding: 40px 28px; }
     }
@@ -774,6 +819,62 @@
       </ol>
       <a href="/party/content/agent-use-cases.html" class="toc-more">More ideas →</a>
     </div>
+
+    <!-- Iterate on your idea (expandable prompt) -->
+    <details class="iterate-idea">
+      <summary>
+        <span class="iterate-idea-text">
+          <span class="iterate-idea-title">Help me iterate on my idea and scope it</span>
+          <span class="iterate-idea-hint">Not sure what to build? Paste this into Claude and it'll coach you to a scoped idea you can hand off.</span>
+        </span>
+        <svg class="iterate-idea-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="iterate-idea-body">
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">PROMPT</span>
+            <button class="copy-btn" type="button" data-copy-for="iterate-idea">Copy</button>
+          </div>
+          <div class="prompt-body" id="iterate-idea-prompt">You're helping me brainstorm and scope an AI agent I could build. I'm new to this — your job is to coach me to a clear, buildable idea, not judge whether my idea is "good enough." Every idea has a buildable V1; help me find it.
+
+How to run this:
+
+1. Start by asking me ONE question: what's a task in my life or work that feels repetitive, annoying, or eats time I'd rather spend elsewhere? If I already have an idea, skip to step 2.
+
+2. Ask up to 3 short follow-up questions — ONE AT A TIME, waiting for my answer before the next. Only ask what you need to scope the agent:
+   - What does "done" look like today?
+   - Where does the information live that the agent would read? (email, calendar, a doc, a website, my head?)
+   - Where should the output go, or who sees it?
+   Skip anything I've already answered. Stop at 3 max.
+
+3. Then output ONE thing only: a handoff prompt I can copy and paste into a fresh Claude conversation to actually build the agent. Format it exactly like this, inside a code block so I can copy it cleanly:
+
+---
+Can you help me build this agent? Here's what I want it to do:
+
+**What it does:** [one plain-language sentence]
+
+**Why this is agent-shaped:** [1–2 sentences naming what makes this a fit — e.g. repetitive, rules-based, clear inputs and outputs — and flagging any fuzzy parts that may need my judgment in the loop]
+
+**Data the agent needs (its context):**
+- [source 1] — [why it matters]
+- [source 2] — [why it matters]
+
+**Tools the agent uses (what it can do):**
+- [action 1] — [what this lets it do]
+- [action 2] — [what this lets it do]
+
+**V1 scope (build this first):** [the most stripped-down version — one case, one input, one output. Even if I have to click a button to run it.]
+
+**Stretch (later):** [one thing to add once V1 works]
+
+Please help me build the V1. Ask me questions if you need more detail before you start.
+---
+
+Tone throughout: encouraging, specific, concrete. If my idea is fuzzy, offer 2–3 sharper versions I can pick from before writing the spec.</div>
+        </div>
+      </div>
+    </details>
 
     <!-- TEMPLATE 1 -->
     <section class="lesson" id="meeting-prep">
