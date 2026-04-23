@@ -275,7 +275,7 @@
 
     <div class="eyebrow">Day 2 · 4:00–4:30</div>
     <h1>Collaborating with others with AI</h1>
-    <p class="intro">You built a skill. Now let's get it onto the internet, next to everyone else's, in a place your future teammates — human and AI — can actually find.</p>
+    <p class="intro">Two days of building. One shared place. Let's put your work next to everyone else's — in a form your future teammates (human and AI) can actually read and remix.</p>
 
     <div class="frame">
       <p class="pull">AI isn't a tool you use alone. It's a teammate you share context with — and <em>shared context needs a shared place.</em></p>
@@ -284,13 +284,13 @@
 
     <p>That shared place, for most teams that build together, is <strong>GitHub</strong>. Don't let the word "engineer" scare you off — at its heart, GitHub is just a filing cabinet. Every person on the team (and every agent working for them) reads from it and writes to it. Skills, specs, docs, code: all in one place everyone can see.</p>
 
-    <p>In the next 30 minutes, you're going to put your skill in that filing cabinet.</p>
+    <p>In the next 30 minutes, you're going to put a card in that filing cabinet — the app you shipped yesterday, the spec of your skill, and the ideas you're chasing next. Not the runnable code. The <em>context</em>.</p>
 
     <div class="goal">
       <div class="goal-icon">🎯</div>
       <div>
         <div class="goal-label">The goal</div>
-        <div class="goal-text">By 4:30, your skill is live on the Grrls team page — in a shared repo, next to everyone else's.</div>
+        <div class="goal-text">By 4:30, your card is live on the Grrls gallery — next to everyone else's.</div>
       </div>
     </div>
 
@@ -367,9 +367,9 @@
             <span class="dest-icon">C</span>
             <span class="dest-label">Paste into Claude Code</span>
           </div>
-          <button class="copy-btn" type="button" data-copy="Clone the grrlsintheloop/grrls repo from GitHub into my Desktop folder. Then cd into it and tell me what's inside so I know we're in the right place.">Copy</button>
+          <button class="copy-btn" type="button" data-copy="Clone the hilgrid/grrls-site repo from GitHub into my Desktop folder. Then cd into it and tell me what's inside so I know we're in the right place.">Copy</button>
         </div>
-        <div class="prompt-body">Clone the grrlsintheloop/grrls repo from GitHub into my Desktop folder. Then cd into it and tell me what's inside so I know we're in the right place.</div>
+        <div class="prompt-body">Clone the hilgrid/grrls-site repo from GitHub into my Desktop folder. Then cd into it and tell me what's inside so I know we're in the right place.</div>
       </div>
 
       <p>Claude will ask for permission to run <code>git clone</code>. Say yes. When it's done, it'll tell you the path — that's where your copy of the repo lives on your laptop.</p>
@@ -379,27 +379,34 @@
     <div class="step">
       <div class="step-head">
         <div class="step-num">4</div>
-        <h2>Drop your skill into the team folder</h2>
-        <span class="step-time">5 min</span>
+        <h2>Put your two days in the gallery</h2>
+        <span class="step-time">8 min</span>
       </div>
-      <p class="step-lede">Everyone gets their own folder under <code>party/team/</code> — no two people are editing the same file, so nothing collides.</p>
+      <p class="step-lede">We're not pushing runnable code — we're pushing <strong>context</strong>. The app you shipped yesterday, the spec you wrote today, and the ideas you're chasing next.</p>
 
-      <p>Swap in your name and the path to the skill you built earlier today:</p>
+      <div class="callout">
+        <div class="callout-label">Why not the skill folder itself?</div>
+        Your skill probably talks to your Gmail or Calendar. Those connections live on <em>your</em> Claude, not in the skill files — so someone else couldn't just run it anyway. A spec is portable. Anyone can read it in 30 seconds and remix it for their own stack.
+      </div>
 
-      <div class="prompt" data-template="drop">
+      <p>We've shipped a slash command in the repo that does all the heavy lifting. Just run:</p>
+
+      <div class="prompt">
         <div class="prompt-header">
           <div class="prompt-dest">
             <span class="dest-icon">C</span>
             <span class="dest-label">Paste into Claude Code</span>
           </div>
-          <button class="copy-btn" type="button">Copy</button>
+          <button class="copy-btn" type="button" data-copy="/add-my-card">Copy</button>
         </div>
-        <div class="prompt-body"></div>
+        <div class="prompt-body">/add-my-card</div>
       </div>
 
+      <p>Claude will ask you for your name, LinkedIn, GitHub handle, Day 1 Lovable URL, Day 2 skill details, and any other ideas you had. Answer as they come. It'll show you the plan, then write the files into <code>party/team/your-name/</code>.</p>
+
       <div class="callout">
-        <div class="callout-label">Don't know the path to your skill?</div>
-        Just tell Claude that. Something like: <em>"My skill is in the project I was working on this morning, I don't remember the path — can you find it?"</em> It can look. That's a valid coaching move, not cheating.
+        <div class="callout-label">Don't have a spec written down?</div>
+        Tell Claude where your skill files live when it asks. It'll read them and draft the spec for you. If you don't have a skill file at all, just describe what it does — that works too.
       </div>
     </div>
 
@@ -412,22 +419,22 @@
       </div>
       <p class="step-lede">This is the moment. "Commit" = save a snapshot. "Push" = send it to GitHub so everyone can see it.</p>
 
-      <div class="prompt" data-template="push">
+      <div class="prompt">
         <div class="prompt-header">
           <div class="prompt-dest">
             <span class="dest-icon">C</span>
             <span class="dest-label">Paste into Claude Code</span>
           </div>
-          <button class="copy-btn" type="button">Copy</button>
+          <button class="copy-btn" type="button" data-copy="Commit my new gallery card and push to main. Show me the git status first so I know exactly what's going up.">Copy</button>
         </div>
-        <div class="prompt-body"></div>
+        <div class="prompt-body">Commit my new gallery card and push to main. Show me the git status first so I know exactly what's going up.</div>
       </div>
 
       <p>Claude will show you what it's about to commit before it pushes. Read it. If it looks right, say yes.</p>
 
       <div class="celebrate">
         <div class="label">🎉 When it pushes successfully</div>
-        Claude will give you a GitHub URL. <strong>Paste it in the #day-2 Slack channel.</strong> Then refresh the team page and watch your name appear next to everyone else's.
+        Claude will give you a GitHub URL. <strong>Paste it in the #day-2 Slack channel.</strong> Then open the <a href="/party/workshop.html" style="color: var(--black); border-bottom: 2px solid var(--yellow); text-decoration: none;">skill library</a> and watch your card appear next to everyone else's.
       </div>
     </div>
 
@@ -440,7 +447,7 @@
       </div>
       <p class="step-lede">The point of a shared place is that you can read from it, too.</p>
 
-      <p>Open the <a href="https://github.com/grrlsintheloop/grrls/tree/main/party/team" target="_blank" rel="noopener">team folder on GitHub</a>. Pick someone whose skill sounds interesting. Then, back in Claude Code:</p>
+      <p>Open the <a href="/party/workshop.html">skill library</a> or the <a href="https://github.com/hilgrid/grrls-site/tree/main/party/team" target="_blank" rel="noopener">team folder on GitHub</a>. Pick someone whose skill sounds interesting. Then, back in Claude Code:</p>
 
       <div class="prompt" data-template="explore">
         <div class="prompt-header">
@@ -465,19 +472,9 @@
   </div>
 
   <script>
-    const dropTemplate = `I want to add my skill to the grrls team folder.
+    const exploreTemplate = `Open the folder party/team/{{teammate-slug}}/ in the grrls repo. Read their profile.json and day2-spec.md. Tell me:
 
-1. Create a new folder at party/team/{{name}}/
-2. Copy my skill from {{skill-path}} into that folder
-3. Add a README.md inside it with one or two sentences about what the skill does and my name at the bottom
-
-Ask me if anything is unclear before you run it.`;
-
-    const pushTemplate = `Commit the changes I just made with the message "Add {{name}}'s skill" and push to main. Show me the git status first so I know exactly what's going up.`;
-
-    const exploreTemplate = `Open the folder party/team/{{teammate}}/ in the grrls repo. Read their skill and their README. Tell me:
-
-1. What does this skill do, in one plain-English sentence?
+1. What does their Day 2 skill do, in one plain-English sentence?
 2. When would I actually reach for it?
 3. What's one small tweak I could make to remix it for myself?`;
 
@@ -496,8 +493,6 @@ Ask me if anything is unclear before you run it.`;
       btn.setAttribute('data-copy', template.replace(/\{\{([^}]+)\}\}/g, '[$1]'));
     }
 
-    document.querySelectorAll('.prompt[data-template="drop"]').forEach(el => renderTemplate(el, dropTemplate));
-    document.querySelectorAll('.prompt[data-template="push"]').forEach(el => renderTemplate(el, pushTemplate));
     document.querySelectorAll('.prompt[data-template="explore"]').forEach(el => renderTemplate(el, exploreTemplate));
 
     document.addEventListener('click', async (e) => {
