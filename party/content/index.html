@@ -232,6 +232,34 @@
       border-bottom: 2px solid var(--yellow);
     }
 
+    ol li .time {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--grey);
+      min-width: 88px;
+    }
+    ol li .schedule-row {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    ol li .schedule-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    ol li .schedule-note {
+      color: var(--grey);
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
     @media (max-width: 600px) {
       .container {
         padding: 40px 28px;
@@ -278,12 +306,85 @@
 
     <h2>Day 2</h2>
     <ol>
-      <li><a href="/party/content/context-directory.html">Create your context directory</a></li>
-      <li><a href="/party/content/build-an-agent.html">Let's build an agent together — Part 1</a></li>
-      <li><a href="/party/content/build-an-agent-2.html">Let's build an agent together — Part 2</a></li>
+      <li>
+        <div class="schedule-row">
+          <div class="schedule-meta">
+            <span class="time">10:00–10:20</span>
+            <span>Hilary demos Claude context &amp; workflows</span>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="schedule-row">
+          <div class="schedule-meta">
+            <span class="time">10:20–10:45</span>
+            <a href="/party/content/context-directory.html">Build your context directory</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="schedule-row">
+          <div class="schedule-meta">
+            <span class="time">11:00–11:30</span>
+            <a href="/party/content/build-an-agent.html">Creating a morning briefing skill</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="schedule-row">
+          <div class="schedule-meta">
+            <span class="time">11:30–12:15</span>
+            <a href="/party/content/build-an-agent-2.html">Creating a morning briefing agent</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="schedule-row">
+          <div class="schedule-meta">
+            <span class="time">12:00–1:30</span>
+            <a href="/party/content/build-your-own-agent.html">Build your own agent</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="schedule-row">
+          <div class="schedule-meta">
+            <span class="time">12:15–1:00</span>
+            <span>Lunch</span>
+          </div>
+          <div class="schedule-note">Break out into groups based on role function</div>
+        </div>
+      </li>
+      <li>
+        <div class="schedule-row">
+          <div class="schedule-meta">
+            <span class="time">3:30–4:00</span>
+            <span>Share out</span>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="schedule-row">
+          <div class="schedule-meta">
+            <span class="time">4:00–4:30</span>
+            <span>Collaborating with others with AI</span>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="schedule-row">
+          <div class="schedule-meta">
+            <span class="time">4:30–5:00</span>
+            <span>Where to go from here</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <h2>Resources</h2>
+    <ol>
+      <li><a href="/party/content/engineering-habits.html">Work like an engineer</a></li>
       <li><a href="/party/content/agent-use-cases.html">Agent use cases</a></li>
-      <li>Demo: From discrete agents to your AI system <span class="coming-soon">coming soon</span></li>
-      <li><a href="/party/content/build-your-own-agent.html">Build your own agent</a></li>
     </ol>
   </div>
 </body>
