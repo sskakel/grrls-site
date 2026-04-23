@@ -499,12 +499,12 @@
 
       <div class="vocab-card">
         <div class="vocab-label">The analogy · extending the restaurant</div>
-        <h3>If an API is a waiter, a connector is the waiter for a specific restaurant. Tools are what you order. MCP is the training every waiter has.</h3>
+        <h3>If an API is a waiter, a connector is the waiter for a specific restaurant. Tools are items on the menu. MCP is the menu format that lets Claude read any menu.</h3>
 
         <div class="defn">
           <p><strong>Connector</strong> — the <em>waiter</em> for one restaurant. Gmail has its own waiter. Calendar has its own. Slack has its own. You wave one over and it handles that kitchen for you — you never go back there yourself.</p>
-          <p><strong>Tool</strong> — a single thing you can <em>order</em> from the waiter. "Read my inbox." "Put this on my calendar." "Send this reply." One tool, one specific ask.</p>
-          <p><strong>MCP (Model Context Protocol)</strong> — the shared <em>training</em> every waiter goes through. It's why Claude can walk into any restaurant and order without learning a new language each time. You don't write MCP; Anthropic's connectors (and community-built MCP servers) already speak it, so you just turn them on.</p>
+          <p><strong>Tool</strong> — a single <em>item on the menu</em>. "Read my inbox." "Put this on my calendar." "Send this reply." One tool, one specific thing you can order.</p>
+          <p><strong>MCP (Model Context Protocol)</strong> — the shared <em>menu format</em>. Every Claude-compatible service publishes its tools in the same structured way (name, description, inputs, outputs). That's why Claude can walk into a new restaurant and read the menu without anyone teaching it a new convention. You don't write MCP; services already publish in it, and you just turn them on.</p>
         </div>
 
         <p style="margin-top:14px;">For the rest of this session we'll just say <strong>connector</strong> — the waiter for whichever restaurant we're ordering from.</p>
