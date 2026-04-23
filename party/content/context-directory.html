@@ -513,7 +513,30 @@ Throughout every conversation, keep a running log in today's daily note. Add ent
             </div>
             <div class="prompt-body">Plan my day. I haven't given you calendar access yet, so use the calendar screenshot I just pasted in.</div>
           </div>
-          <p>Walk through the flow — tell Claude what you want to prioritize, confirm the schedule, and let it write the daily note. Once you connect calendar access later, you can skip the screenshot and just say "plan my day."</p>
+          <p>Walk through the flow — tell Claude what you want to prioritize, and confirm the schedule. Once you've landed on a schedule you're happy with, paste this so it writes the daily note (since it can't add events to your calendar yet):</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Prompt — after you confirm the schedule</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">You don't have access to my calendar yet, so you can't add this to my calendar. Go ahead and create a daily note with the schedule instead.</div>
+          </div>
+          <p>Once you connect calendar access later, you can skip the screenshot and just say "plan my day."</p>
+        </div>
+      </div>
+
+      <div class="substep">
+        <div class="substep-letter">C</div>
+        <div class="substep-body">
+          <h3>Save your scheduling preferences</h3>
+          <p>Once Claude has landed on a schedule you're happy with, you've just told it a bunch about how you like your day to flow. Capture it now so every future "plan my day" gets it right faster. In the same conversation, paste this:</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">I want to start a schedule-preferences.md file in my Admin folder that tracks how I want you to schedule my day. Are there any preferences you can infer from the conversation we just had? Tell me what they are, and then, once I confirm, create the file and add them.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -552,6 +575,53 @@ Throughout every conversation, keep a running log in today's daily note. Add ent
       <div class="tip">
         <strong>Why this matters</strong>
         Once this file exists, every time you mention this person to Claude — "draft a reply to Sam," "help me prep for my 1:1 with Sam" — it pulls their context in automatically. And because you told it to update the file when you share new things, the file gets richer the more you use it.
+      </div>
+    </section>
+
+    <!-- STEP 6: Bring it all together -->
+    <section class="step" id="bring-it-together">
+      <div class="step-num">6</div>
+      <h2>Bring it all together</h2>
+      <p>You've set up the folders, captured what's on your plate, planned your day, and added a person to your team. Now let's see what all that context actually buys you.</p>
+
+      <div class="substep">
+        <div class="substep-letter">A</div>
+        <div class="substep-body">
+          <h3>Start a fresh Claude Code session</h3>
+          <p>Open a new chat in Claude Code and make sure it's still pointed at your context folder. Starting fresh proves the system works on its own — it's just the files doing the work, not the conversation you've been having.</p>
+        </div>
+      </div>
+
+      <div class="substep">
+        <div class="substep-letter">B</div>
+        <div class="substep-body">
+          <h3>Ask it to draft an email about your day</h3>
+          <p>Paste this:</p>
+          <div class="prompt">
+            <div class="prompt-header">
+              <span class="prompt-label">Prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body">Read my daily note for today, and write an email that tells a hypothetical person what I'm going to be working on today.</div>
+          </div>
+          <p>Look at what comes back. Notice it pulled from your daily note, your reminders, your schedule preferences — without you telling it to.</p>
+        </div>
+      </div>
+
+      <div class="substep">
+        <div class="substep-letter">C</div>
+        <div class="substep-body">
+          <h3>Now make it personal</h3>
+          <p>Same conversation. Paste this:</p>
+          <div class="prompt" data-template="email-rewrite">
+            <div class="prompt-header">
+              <span class="prompt-label">Prompt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="prompt-body"></div>
+          </div>
+          <p>Compare the two versions. The first one knows about your day. The second one knows about your day <em>and</em> who you're writing to. That's what the context layers buy you — every file you add makes every future answer more specific.</p>
+        </div>
       </div>
     </section>
 
@@ -645,6 +715,23 @@ Going forward: whenever I talk about {{name}}, pull this file in for context. If
     });
 
     renderPersonPrompt();
+
+    // Templated email-rewrite prompt (pulls name from Step 5)
+    const emailRewriteTemplate = `I'm writing this email to {{name}}. Rewrite it so it's more aligned with why they should care.`;
+
+    function renderEmailRewritePrompt() {
+      const body = document.querySelector('.prompt[data-template="email-rewrite"] .prompt-body');
+      if (!body) return;
+      const nameInput = document.getElementById('person-name');
+      const name = nameInput ? nameInput.value : '';
+      const nameSpan = fillSpan(name, '[their name]');
+      let html = escapeHtml(emailRewriteTemplate).replace(/\{\{name\}\}/g, nameSpan);
+      body.innerHTML = html;
+    }
+
+    const personNameForEmail = document.getElementById('person-name');
+    if (personNameForEmail) personNameForEmail.addEventListener('input', renderEmailRewritePrompt);
+    renderEmailRewritePrompt();
   </script>
 </body>
 </html>
