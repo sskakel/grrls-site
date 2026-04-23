@@ -1,0 +1,18 @@
+{
+  "name": "Sophia Qadir",
+  "link": "https://www.linkedin.com/in/sophiaqadir/",
+  "github": "SQadir1012",
+  "day1": {
+    "title": "Reel NYC",
+    "url": "https://arthouse-adventures.lovable.app",
+    "description": "A curated guide to arthouse, repertory, and independent film screenings across New York City, gathered into one calm, browsable place"
+  },
+  "day2": {
+    "title": "Thoughtful Gifter",
+    "description": "Prompts me with upcoming birthdays for friends and family and shares thoughtful gift recommendations",
+    "spec": true,
+    "skill": false,
+    "requires": ["gmail", "calendar"]
+  },
+  "ideas": false
+}
