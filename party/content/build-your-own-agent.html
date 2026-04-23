@@ -734,7 +734,7 @@
 
     <div class="eyebrow">Day 2 · Hackathon</div>
     <h1>Build your own agent</h1>
-    <p class="intro">Pick one of six templates, fill in the fields, and you'll have a prompt ready to paste into Claude Code — which will walk you through building it into a working skill you can actually use. Five are ready-to-go ideas. The sixth is a blank canvas — for when you have an idea of your own.</p>
+    <p class="intro">Pick one of six templates, fill in the fields, and you'll have a prompt ready to paste into Claude Code — which will walk you through building it into a working skill you can actually use. Five are ready-to-go ideas. The sixth is a blank canvas — for when you have an idea of your own. Each skill you build lands inside the Admin folder of the context directory you set up earlier today.</p>
 
     <!-- How this works -->
     <div class="how-it-works">
@@ -813,7 +813,7 @@
 
       <div class="agent-prompt">
         <div class="agent-prompt-label">Step A — Set up the folder</div>
-        <p class="step-desc">One folder for this agent. Let Claude Code create it so the spec and skill have a known home.</p>
+        <p class="step-desc">One folder for this agent, added inside your context directory's Admin folder. Let Claude Code create it so the spec and skill live alongside your other skills.</p>
         <div class="prompt">
           <div class="prompt-header">
             <span class="prompt-dest for-claude-code">
@@ -829,7 +829,7 @@
           </div>
           <div class="prompt-body" id="meeting-prep-scaffold-prompt"></div>
         </div>
-        <div class="folder-tree">~/Desktop/<span class="fname">meeting-prep/</span>
+        <div class="folder-tree">~/Desktop/context/Admin/skills/<span class="fname">meeting-prep/</span>
 └── <span class="fname">CLAUDE.md</span>  <span class="fcomment"># the spec, coming in Step B</span></div>
       </div>
 
@@ -889,6 +889,25 @@
             <button class="copy-btn" type="button" data-copy-for="meeting-prep-build">Copy</button>
           </div>
           <div class="prompt-body" id="meeting-prep-build-prompt"></div>
+        </div>
+      </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Step D — Restart Claude and try it</div>
+        <p class="step-desc">Fully quit Claude (⌘Q on Mac, Alt+F4 on Windows) and reopen it so Claude Code picks up the new skill. Then try it:</p>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Slash command</span>
+            <button class="copy-btn" type="button" data-copy-for="meeting-prep-slash">Copy</button>
+          </div>
+          <div class="prompt-body" id="meeting-prep-slash-prompt">/meeting-prep</div>
+        </div>
+        <div class="prompt" style="margin-top:10px;">
+          <div class="prompt-header">
+            <span class="prompt-label">Or try asking</span>
+            <button class="copy-btn" type="button" data-copy-for="meeting-prep-example">Copy</button>
+          </div>
+          <div class="prompt-body" id="meeting-prep-example-prompt">Prep me for tomorrow's meetings.</div>
         </div>
       </div>
 
@@ -955,7 +974,7 @@
 
       <div class="agent-prompt">
         <div class="agent-prompt-label">Step A — Set up the folder</div>
-        <p class="step-desc">One folder for this agent. Let Claude Code create it so the spec and skill have a known home.</p>
+        <p class="step-desc">One folder for this agent, added inside your context directory's Admin folder. Let Claude Code create it so the spec and skill live alongside your other skills.</p>
         <div class="prompt">
           <div class="prompt-header">
             <span class="prompt-dest for-claude-code">
@@ -971,7 +990,7 @@
           </div>
           <div class="prompt-body" id="morning-stylist-scaffold-prompt"></div>
         </div>
-        <div class="folder-tree">~/Desktop/<span class="fname">morning-stylist/</span>
+        <div class="folder-tree">~/Desktop/context/Admin/skills/<span class="fname">morning-stylist/</span>
 └── <span class="fname">CLAUDE.md</span>  <span class="fcomment"># the spec, coming in Step B</span></div>
       </div>
 
@@ -1035,6 +1054,25 @@
             <button class="copy-btn" type="button" data-copy-for="morning-stylist-build">Copy</button>
           </div>
           <div class="prompt-body" id="morning-stylist-build-prompt"></div>
+        </div>
+      </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Step D — Restart Claude and try it</div>
+        <p class="step-desc">Fully quit Claude (⌘Q on Mac, Alt+F4 on Windows) and reopen it so Claude Code picks up the new skill. Then try it:</p>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Slash command</span>
+            <button class="copy-btn" type="button" data-copy-for="morning-stylist-slash">Copy</button>
+          </div>
+          <div class="prompt-body" id="morning-stylist-slash-prompt">/morning-stylist</div>
+        </div>
+        <div class="prompt" style="margin-top:10px;">
+          <div class="prompt-header">
+            <span class="prompt-label">Or try asking</span>
+            <button class="copy-btn" type="button" data-copy-for="morning-stylist-example">Copy</button>
+          </div>
+          <div class="prompt-body" id="morning-stylist-example-prompt">What should I wear today?</div>
         </div>
       </div>
 
@@ -1102,7 +1140,7 @@
 
       <div class="agent-prompt">
         <div class="agent-prompt-label">Step A — Set up the folder</div>
-        <p class="step-desc">One folder for this agent. Let Claude Code create it so the spec and skill have a known home.</p>
+        <p class="step-desc">One folder for this agent, added inside your context directory's Admin folder. Let Claude Code create it so the spec and skill live alongside your other skills.</p>
         <div class="prompt">
           <div class="prompt-header">
             <span class="prompt-dest for-claude-code">
@@ -1118,7 +1156,7 @@
           </div>
           <div class="prompt-body" id="friday-wrap-up-scaffold-prompt"></div>
         </div>
-        <div class="folder-tree">~/Desktop/<span class="fname">friday-wrap-up/</span>
+        <div class="folder-tree">~/Desktop/context/Admin/skills/<span class="fname">friday-wrap-up/</span>
 └── <span class="fname">CLAUDE.md</span>  <span class="fcomment"># the spec, coming in Step B</span></div>
       </div>
 
@@ -1178,6 +1216,25 @@
             <button class="copy-btn" type="button" data-copy-for="friday-wrap-up-build">Copy</button>
           </div>
           <div class="prompt-body" id="friday-wrap-up-build-prompt"></div>
+        </div>
+      </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Step D — Restart Claude and try it</div>
+        <p class="step-desc">Fully quit Claude (⌘Q on Mac, Alt+F4 on Windows) and reopen it so Claude Code picks up the new skill. Then try it:</p>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Slash command</span>
+            <button class="copy-btn" type="button" data-copy-for="friday-wrap-up-slash">Copy</button>
+          </div>
+          <div class="prompt-body" id="friday-wrap-up-slash-prompt">/friday-wrap-up</div>
+        </div>
+        <div class="prompt" style="margin-top:10px;">
+          <div class="prompt-header">
+            <span class="prompt-label">Or try asking</span>
+            <button class="copy-btn" type="button" data-copy-for="friday-wrap-up-example">Copy</button>
+          </div>
+          <div class="prompt-body" id="friday-wrap-up-example-prompt">Write up my Friday wrap-up.</div>
         </div>
       </div>
 
@@ -1246,7 +1303,7 @@
 
       <div class="agent-prompt">
         <div class="agent-prompt-label">Step A — Set up the folder</div>
-        <p class="step-desc">One folder for this agent. Let Claude Code create it so the spec and skill have a known home.</p>
+        <p class="step-desc">One folder for this agent, added inside your context directory's Admin folder. Let Claude Code create it so the spec and skill live alongside your other skills.</p>
         <div class="prompt">
           <div class="prompt-header">
             <span class="prompt-dest for-claude-code">
@@ -1262,7 +1319,7 @@
           </div>
           <div class="prompt-body" id="weekend-planner-scaffold-prompt"></div>
         </div>
-        <div class="folder-tree">~/Desktop/<span class="fname">weekend-planner/</span>
+        <div class="folder-tree">~/Desktop/context/Admin/skills/<span class="fname">weekend-planner/</span>
 └── <span class="fname">CLAUDE.md</span>  <span class="fcomment"># the spec, coming in Step B</span></div>
       </div>
 
@@ -1329,6 +1386,25 @@
         </div>
       </div>
 
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Step D — Restart Claude and try it</div>
+        <p class="step-desc">Fully quit Claude (⌘Q on Mac, Alt+F4 on Windows) and reopen it so Claude Code picks up the new skill. Then try it:</p>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Slash command</span>
+            <button class="copy-btn" type="button" data-copy-for="weekend-planner-slash">Copy</button>
+          </div>
+          <div class="prompt-body" id="weekend-planner-slash-prompt">/weekend-planner</div>
+        </div>
+        <div class="prompt" style="margin-top:10px;">
+          <div class="prompt-header">
+            <span class="prompt-label">Or try asking</span>
+            <button class="copy-btn" type="button" data-copy-for="weekend-planner-example">Copy</button>
+          </div>
+          <div class="prompt-body" id="weekend-planner-example-prompt">Plan my Saturday — I want something outdoorsy and low-key.</div>
+        </div>
+      </div>
+
       <div class="make-yours">
         <div class="make-yours-label">Make it yours</div>
         <ul>
@@ -1391,7 +1467,7 @@
 
       <div class="agent-prompt">
         <div class="agent-prompt-label">Step A — Set up the folder</div>
-        <p class="step-desc">One folder for this agent. Let Claude Code create it so the spec and skill have a known home.</p>
+        <p class="step-desc">One folder for this agent, added inside your context directory's Admin folder. Let Claude Code create it so the spec and skill live alongside your other skills.</p>
         <div class="prompt">
           <div class="prompt-header">
             <span class="prompt-dest for-claude-code">
@@ -1407,7 +1483,7 @@
           </div>
           <div class="prompt-body" id="thoughtful-gifter-scaffold-prompt"></div>
         </div>
-        <div class="folder-tree">~/Desktop/<span class="fname">thoughtful-gifter/</span>
+        <div class="folder-tree">~/Desktop/context/Admin/skills/<span class="fname">thoughtful-gifter/</span>
 └── <span class="fname">CLAUDE.md</span>  <span class="fcomment"># the spec, coming in Step B</span></div>
       </div>
 
@@ -1467,6 +1543,25 @@
             <button class="copy-btn" type="button" data-copy-for="thoughtful-gifter-build">Copy</button>
           </div>
           <div class="prompt-body" id="thoughtful-gifter-build-prompt"></div>
+        </div>
+      </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Step D — Restart Claude and try it</div>
+        <p class="step-desc">Fully quit Claude (⌘Q on Mac, Alt+F4 on Windows) and reopen it so Claude Code picks up the new skill. Then try it:</p>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Slash command</span>
+            <button class="copy-btn" type="button" data-copy-for="thoughtful-gifter-slash">Copy</button>
+          </div>
+          <div class="prompt-body" id="thoughtful-gifter-slash-prompt">/thoughtful-gifter</div>
+        </div>
+        <div class="prompt" style="margin-top:10px;">
+          <div class="prompt-header">
+            <span class="prompt-label">Or try asking</span>
+            <button class="copy-btn" type="button" data-copy-for="thoughtful-gifter-example">Copy</button>
+          </div>
+          <div class="prompt-body" id="thoughtful-gifter-example-prompt">Any gift occasions coming up I should think about?</div>
         </div>
       </div>
 
@@ -1532,7 +1627,7 @@
 
       <div class="agent-prompt">
         <div class="agent-prompt-label">Step A — Set up the folder</div>
-        <p class="step-desc">One folder for this agent. Give it a short, hyphenated name below and Claude Code will create the folder for you.</p>
+        <p class="step-desc">One folder for this agent, added inside your context directory's Admin folder. Give it a short, hyphenated name below and Claude Code will create the folder for you.</p>
         <div class="prompt">
           <div class="prompt-header">
             <span class="prompt-dest for-claude-code">
@@ -1548,7 +1643,7 @@
           </div>
           <div class="prompt-body" id="roll-your-own-scaffold-prompt"></div>
         </div>
-        <div class="folder-tree">~/Desktop/<span class="fname" id="roll-your-own-slug-preview">&lt;your-agent-slug&gt;/</span>
+        <div class="folder-tree">~/Desktop/context/Admin/skills/<span class="fname" id="roll-your-own-slug-preview">&lt;your-agent-slug&gt;/</span>
 └── <span class="fname">CLAUDE.md</span>  <span class="fcomment"># the spec, coming in Step B</span></div>
       </div>
 
@@ -1634,6 +1729,19 @@
         </div>
       </div>
 
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Step D — Restart Claude and try it</div>
+        <p class="step-desc">Fully quit Claude (⌘Q on Mac, Alt+F4 on Windows) and reopen it so Claude Code picks up the new skill. Then invoke it by name:</p>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-label">Slash command</span>
+            <button class="copy-btn" type="button" data-copy-for="roll-your-own-slash">Copy</button>
+          </div>
+          <div class="prompt-body" id="roll-your-own-slash-prompt">/<span id="roll-your-own-slash-preview">&lt;your-agent-slug&gt;</span></div>
+        </div>
+        <p class="step-desc" style="margin-top:12px;">Or just describe what you want in plain English — if your description lines up with what you told Claude this skill does, it'll pick up automatically.</p>
+      </div>
+
       <div class="make-yours">
         <div class="make-yours-label">Tips for filling this in</div>
         <ul>
@@ -1701,12 +1809,13 @@
     }
 
     function updateSlugPreview() {
-      const preview = document.getElementById('roll-your-own-slug-preview');
-      if (!preview) return;
       const el = document.querySelector('[data-template="roll-your-own"][data-token="agent_name"]');
       const raw = el ? el.value.trim() : '';
       const slug = raw ? slugify(raw) : '';
-      preview.textContent = slug ? slug + '/' : '<your-agent-slug>/';
+      const folderPreview = document.getElementById('roll-your-own-slug-preview');
+      if (folderPreview) folderPreview.textContent = slug ? slug + '/' : '<your-agent-slug>/';
+      const slashPreview = document.getElementById('roll-your-own-slash-preview');
+      if (slashPreview) slashPreview.textContent = slug ? slug : '<your-agent-slug>';
     }
 
     // ---- Template definitions ----
@@ -1740,7 +1849,7 @@ How it should work:
 - Produce a one-pager per meeting with: who's there and what they care about, what the meeting is actually about (decode vague titles), 3 talking points aligned to what I prioritize, and any open threads I should close
 - Keep it crisp. Skimmable bullets, no filler.
 
-Save this whole spec as ~/Desktop/meeting-prep/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off, and ask clarifying questions if anything's vague. We'll package it as a Skill in the next step.`
+Save this whole spec as ~/Desktop/context/Admin/skills/meeting-prep/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off, and ask clarifying questions if anything's vague. We'll package it as a Skill in the next step.`
       }
       ,
       'morning-stylist': {
@@ -1774,7 +1883,7 @@ How it should work:
 - Flag anything I should grab on my way out (umbrella, extra layer, swap shoes for later)
 - Talk to me like a chic friend who has opinions — decisive, never "you could try..."
 
-Save this whole spec as ~/Desktop/morning-stylist/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off, and ask clarifying questions if anything's vague. We'll package it as a Skill in the next step.`
+Save this whole spec as ~/Desktop/context/Admin/skills/morning-stylist/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off, and ask clarifying questions if anything's vague. We'll package it as a Skill in the next step.`
       },
 
       'friday-wrap-up': {
@@ -1805,7 +1914,7 @@ How it should work:
 - Suggest 1–3 priorities for next week based on what's unresolved
 - Keep the tone honest. If it was a rough week, capture it cleanly — don't spin
 
-Save this whole spec as ~/Desktop/friday-wrap-up/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off, and ask clarifying questions if anything's vague. We'll package it as a Skill in the next step.`
+Save this whole spec as ~/Desktop/context/Admin/skills/friday-wrap-up/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off, and ask clarifying questions if anything's vague. We'll package it as a Skill in the next step.`
       }
       ,
       'weekend-planner': {
@@ -1838,7 +1947,7 @@ How it should work:
 - Keep it within my usual budget; flag if something's a splurge
 - Speak like a fun friend who actually knows the city — specific, confident, never generic
 
-Save this whole spec as ~/Desktop/weekend-planner/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off, and ask clarifying questions if anything's vague. We'll package it as a Skill in the next step.`
+Save this whole spec as ~/Desktop/context/Admin/skills/weekend-planner/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off, and ask clarifying questions if anything's vague. We'll package it as a Skill in the next step.`
       },
 
       'thoughtful-gifter': {
@@ -1870,49 +1979,49 @@ How it should work:
 - When I ask about a specific person ad-hoc, reference what you know about them and give 3 ideas at different price points
 - Be warm but decisive. Help me show up — don't make me do the work.
 
-Save this whole spec as ~/Desktop/thoughtful-gifter/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off, and ask clarifying questions if anything's vague. We'll package it as a Skill in the next step.`
+Save this whole spec as ~/Desktop/context/Admin/skills/thoughtful-gifter/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off, and ask clarifying questions if anything's vague. We'll package it as a Skill in the next step.`
       },
 
       // ---- Scaffold + build prompts (mirror Part 1's three-step flow) ----
       'meeting-prep-scaffold': {
         required: [], fieldLabels: {}, tokens: {},
-        text: `Create ~/Desktop/meeting-prep/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
+        text: `Add a new skill folder at ~/Desktop/context/Admin/skills/meeting-prep/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
       },
       'meeting-prep-build': {
         required: [], fieldLabels: {}, tokens: {},
-        text: `Turn the spec at ~/Desktop/meeting-prep/CLAUDE.md into a Claude Skill at ~/.claude/skills/meeting-prep/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
+        text: `Turn the spec at ~/Desktop/context/Admin/skills/meeting-prep/CLAUDE.md into a Claude Skill at ~/Desktop/context/Admin/skills/meeting-prep/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
       },
       'morning-stylist-scaffold': {
         required: [], fieldLabels: {}, tokens: {},
-        text: `Create ~/Desktop/morning-stylist/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
+        text: `Add a new skill folder at ~/Desktop/context/Admin/skills/morning-stylist/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
       },
       'morning-stylist-build': {
         required: [], fieldLabels: {}, tokens: {},
-        text: `Turn the spec at ~/Desktop/morning-stylist/CLAUDE.md into a Claude Skill at ~/.claude/skills/morning-stylist/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
+        text: `Turn the spec at ~/Desktop/context/Admin/skills/morning-stylist/CLAUDE.md into a Claude Skill at ~/Desktop/context/Admin/skills/morning-stylist/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
       },
       'friday-wrap-up-scaffold': {
         required: [], fieldLabels: {}, tokens: {},
-        text: `Create ~/Desktop/friday-wrap-up/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
+        text: `Add a new skill folder at ~/Desktop/context/Admin/skills/friday-wrap-up/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
       },
       'friday-wrap-up-build': {
         required: [], fieldLabels: {}, tokens: {},
-        text: `Turn the spec at ~/Desktop/friday-wrap-up/CLAUDE.md into a Claude Skill at ~/.claude/skills/friday-wrap-up/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
+        text: `Turn the spec at ~/Desktop/context/Admin/skills/friday-wrap-up/CLAUDE.md into a Claude Skill at ~/Desktop/context/Admin/skills/friday-wrap-up/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
       },
       'weekend-planner-scaffold': {
         required: [], fieldLabels: {}, tokens: {},
-        text: `Create ~/Desktop/weekend-planner/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
+        text: `Add a new skill folder at ~/Desktop/context/Admin/skills/weekend-planner/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
       },
       'weekend-planner-build': {
         required: [], fieldLabels: {}, tokens: {},
-        text: `Turn the spec at ~/Desktop/weekend-planner/CLAUDE.md into a Claude Skill at ~/.claude/skills/weekend-planner/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
+        text: `Turn the spec at ~/Desktop/context/Admin/skills/weekend-planner/CLAUDE.md into a Claude Skill at ~/Desktop/context/Admin/skills/weekend-planner/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
       },
       'thoughtful-gifter-scaffold': {
         required: [], fieldLabels: {}, tokens: {},
-        text: `Create ~/Desktop/thoughtful-gifter/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
+        text: `Add a new skill folder at ~/Desktop/context/Admin/skills/thoughtful-gifter/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
       },
       'thoughtful-gifter-build': {
         required: [], fieldLabels: {}, tokens: {},
-        text: `Turn the spec at ~/Desktop/thoughtful-gifter/CLAUDE.md into a Claude Skill at ~/.claude/skills/thoughtful-gifter/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
+        text: `Turn the spec at ~/Desktop/context/Admin/skills/thoughtful-gifter/CLAUDE.md into a Claude Skill at ~/Desktop/context/Admin/skills/thoughtful-gifter/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
       },
 
       'roll-your-own': {
@@ -1948,20 +2057,20 @@ How it should work:
 - What it should hand me at the end: {act}
 - Tone and style: {tone}
 
-Save this whole spec as ~/Desktop/{agent_name}/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off. If any part of what I described is vague or could be interpreted more than one way, ask me clarifying questions before you start. We'll package it as a Skill in the next step.`
+Save this whole spec as ~/Desktop/context/Admin/skills/{agent_name}/CLAUDE.md, replacing anything already there. Then sketch how the skill will work so I can push back if anything's off. If any part of what I described is vague or could be interpreted more than one way, ask me clarifying questions before you start. We'll package it as a Skill in the next step.`
       },
 
       'roll-your-own-scaffold': {
         required: ['agent_name'],
         fieldLabels: { agent_name: 'agent name' },
         tokens: { agent_name: '[your-agent-slug]' },
-        text: `Create ~/Desktop/{agent_name}/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
+        text: `Add a new skill folder at ~/Desktop/context/Admin/skills/{agent_name}/ with an empty CLAUDE.md inside. Show me the tree when you're done.`
       },
       'roll-your-own-build': {
         required: ['agent_name'],
         fieldLabels: { agent_name: 'agent name' },
         tokens: { agent_name: '[your-agent-slug]' },
-        text: `Turn the spec at ~/Desktop/{agent_name}/CLAUDE.md into a Claude Skill at ~/.claude/skills/{agent_name}/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
+        text: `Turn the spec at ~/Desktop/context/Admin/skills/{agent_name}/CLAUDE.md into a Claude Skill at ~/Desktop/context/Admin/skills/{agent_name}/SKILL.md. Rewrite my first-person phrasing as second-person instructions for Claude. Don't invent behavior that isn't in the spec.`
       }
     };
 
